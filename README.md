@@ -1,11 +1,26 @@
 # Pierre
 
-Data scientist & AI engineer · Paris · FR / EN  
-Open to CDI / freelance in France — data science, applied ML, AI integration (services, evaluation, LLM serving).
+```text
+◈  PARIS NODE  ·  FR / EN  ·  OPEN TO CDI
+   measure baselines → serve under load → ship testable services
+```
+
+Data scientist & AI engineer. Looking for data science, applied ML, and AI integration roles.
 
 [Portfolio](https://lyftium.github.io) · [Kaggle](https://www.kaggle.com/lyftium)
 
 Formation: Data Scientist program — Liora, with Mines Paris – PSL
+
+<p>
+  <img alt="Python" src="https://img.shields.io/badge/Python-0D1117?style=for-the-badge&logo=python&logoColor=00F0FF" />
+  <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-0D1117?style=for-the-badge&logo=pytorch&logoColor=EE4C2C" />
+  <img alt="vLLM" src="https://img.shields.io/badge/vLLM-0D1117?style=for-the-badge&logo=meta&logoColor=00F0FF" />
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-0D1117?style=for-the-badge&logo=docker&logoColor=2496ED" />
+  <img alt="Kubernetes" src="https://img.shields.io/badge/Kubernetes%20%2F%20Kind-0D1117?style=for-the-badge&logo=kubernetes&logoColor=326CE5" />
+  <img alt="LoRA / PEFT" src="https://img.shields.io/badge/LoRA%20%2F%20PEFT-0D1117?style=for-the-badge&logo=huggingface&logoColor=FFD21E" />
+  <img alt="Evaluation" src="https://img.shields.io/badge/Evaluation-0D1117?style=for-the-badge&logo=scikitlearn&logoColor=F7931E" />
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0D1117?style=for-the-badge&logo=fastapi&logoColor=009688" />
+</p>
 
 ## Featured
 
@@ -23,5 +38,3 @@ Finding: a narrow direct-method interval missed the reference CTR; weighted esti
 - **[lora-finetune-recipe](https://github.com/lyftium/lora-finetune-recipe)** — few-shot baseline reached 0.80 exact match; adapter 0.97 used a different prompt mode (not a matched gain). [Demo](https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/DEMO.md)
 - **[agent-gateway-stack](https://github.com/lyftium/agent-gateway-stack)** — key-hash auth, per-replica quotas, approval-gated tools on Kind (mock LLM). [Demo](https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md)
 - **[road-damage-yolo-evaluation](https://github.com/lyftium/road-damage-yolo-evaluation)** — supporting CV probe; mAP@50 0.526 on 402 images (same split also tuned thresholds).
-
-Stack shown in these repos: Python, scikit-learn, PyTorch, PEFT, FastAPI, Docker, Kubernetes (Kind), vLLM.
