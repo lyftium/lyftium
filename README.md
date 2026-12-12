@@ -34,6 +34,12 @@ This portfolio studies two coupled questions: whether a model or decision policy
 
 ### 2.1 Packaging a drawing-review pipeline
 
+#### Drawing Checker Agent
+
+I built and evaluated a local computer vision system that helps engineers review 2D technical drawings. It combines a fine-tuned YOLO detector, OCR, and engineering rules to locate annotations and link findings to the evidence on the sheet. I evaluated detection, reading, and rule checks separately to identify where the system should defer to an engineer.
+
+#### Public engineering demo
+
 **[drawing-review-service](https://github.com/lyftium/drawing-review-service)** — FastAPI drawing-review service with eval gates and a Kind-tested deploy.
 
 **Finding:** noisy stubs can fail business gates while extraction metrics still look fine. Synthetic stubs only — not real-model quality.
