@@ -20,9 +20,9 @@ Data scientist & AI engineer — [Portfolio](https://lyftium.github.io) · [Kagg
 
 ## Abstract
 
-This portfolio studies two coupled questions: whether a model or decision policy improves on a stated baseline, and whether another engineer can run the service around it. The public artefacts combine experimental evaluation (prompted baselines, off-policy estimators, serving trade-offs) with packaged APIs, containers, and local Kubernetes checks. Reported numbers are taken from the linked repositories; limits are stated with each finding. The author seeks data science, applied ML, and AI integration roles in France.
+This portfolio studies two coupled questions: whether a model or decision policy improves on a stated baseline, and whether another engineer can run the service around it. The public artefacts combine experimental evaluation (prompted baselines, off-policy estimators, serving trade-offs, CAD/2D-3D verification) with packaged APIs, containers, and local Kubernetes checks. Reported numbers are taken from the linked repositories; limits are stated with each finding. The author seeks data science, applied AI engineer (including **AI applied to CAD / computer vision**), and AI integration roles in France.
 
-**Keywords:** evaluation, LLM serving, LoRA / PEFT, FastAPI, Docker, Kubernetes (Kind), off-policy learning, AI integration
+**Keywords:** evaluation, CAD / 2D–3D AI, computer vision, active learning, LLM serving, LoRA / PEFT, MCP, FastAPI, Docker, Kubernetes (Kind), off-policy learning
 
 ## 1. Background
 
@@ -32,13 +32,32 @@ This portfolio studies two coupled questions: whether a model or decision policy
 
 ## 2. Featured results
 
-### 2.1 Packaging a drawing-review pipeline
+### 2.1 CAD AI & drawing-review systems (`VERICAD`)
 
-#### Drawing Checker Agent
+**[VERICAD](https://github.com/lyftium/VERICAD)** — Neuro-symbolic **2D Engineering Drawing & 3D CAD Review Workbench** (`YOLO v27`, `PyMuPDF` vectors, `STEP AP242` / Rust `SolidCraft` B-Rep, 600+ deterministic `ASME Y14.5 / AS9102` rules, 82-tool MCP server suite, and a leak-free `SHA-256` active-learning compiler generating YOLO + ChatML SFT packs).
 
-I built and evaluated a local computer vision system that helps engineers review 2D technical drawings. It combines a fine-tuned YOLO detector, OCR, and engineering rules to locate annotations and link findings to the evidence on the sheet. I evaluated detection, reading, and rule checks separately to identify where the system should defer to an engineer.
+**Finding:** pairing local CV (`YOLO v27` real-PDF headline `mAP@50 ≈ 0.80`; `LLaVA v6` LoRA pilot `F1 = 0.583` — kept `FAIL_CLOSED` for autonomous decisions) with deterministic rules, bounding-box crop proof, and human `TP/FP` zone verdicts eliminates silent tolerance hallucinations while compiling cleaner fine-tuning data.
 
-#### Public engineering demo
+<table>
+  <tr>
+    <td width="50%">
+      <a href="https://github.com/lyftium/VERICAD">
+        <img alt="VERICAD 2D NASA Annotated Drawing & Crop Inspector" src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/02-annotated-drawing.png" />
+      </a>
+      <br /><sub><b>2D Evidence Grounding</b> — NASA GSFC-X-673 assembly bounding boxes & inline TP/FP verification</sub>
+    </td>
+    <td width="50%">
+      <a href="https://github.com/lyftium/VERICAD">
+        <img alt="VERICAD 2D-3D Comparison and SolidCraft B-Rep Studio" src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/04-engineering-3d-suite.png" />
+      </a>
+      <br /><sub><b>2D ↔ 3D STEP AP242 Studio</b> — SolidCraft B-Rep topology & PMI consistency on NIST AP242 CAD</sub>
+    </td>
+  </tr>
+</table>
+
+[Showcase](https://github.com/lyftium/VERICAD) · [CAD AI Architecture](https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md) · [NASA Active-Learning Samples](https://github.com/lyftium/VERICAD/tree/main/examples)
+
+#### Public serving microservice demo
 
 **[drawing-review-service](https://github.com/lyftium/drawing-review-service)** — FastAPI drawing-review service with eval gates and a Kind-tested deploy.
 
