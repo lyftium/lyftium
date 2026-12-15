@@ -44,10 +44,11 @@ I am an **Applied AI Engineer & Data Scientist** (Liora × Mines Paris – PSL) 
 
 ## 1. Research scope & methodology
 
-Work focuses on two design constraints:
+Work follows three engineering and statistical principles:
 
-1. **Decoupling perception from verification.** In safety-critical CAD metrology, learned detectors (`YOLO`, `LoRA`-adapted VLMs) do not adjudicate compliance directly; they propose localized regions or structured candidates that deterministic rules (`ASME Y14.5`, `AS9102`, B-Rep checks) verify or escalate as `Insufficient proof` when evidence is incomplete.
-2. **Leak-free evaluation & negative-result reporting.** Multi-sheet drawings are partitioned strictly by `document_sha256`, false-positive human verdicts are routed to hard-negative sets rather than discarded, and stopped or inconclusive runs (`CADSy` synthetic mix, `Donut R-ARX-4`, low-sample VLM pilots) are recorded alongside positive baselines.
+1. **Neuro-symbolic CAD perception & metrology.** Decouple learned localization (`YOLO`, `LoRA` VLMs, OCR) from deterministic verification (`ASME Y14.5`, `AS9102`, `STEP AP242` B-Rep). Models propose spatially grounded candidates (`sheet · zone · crop`); deterministic rules verify compliance or abstain (`Insufficient proof`) rather than guessing on ambiguous geometry.
+2. **Leak-free evaluation & negative-result reporting.** Partition multi-sheet engineering documents strictly by `document_sha256` ($\text{docs}_{\text{train}} \cap \text{docs}_{\text{val}} = \emptyset$), convert human `FP` (`Wrong zone`) rejections directly into `hard_negatives.jsonl`, and publish stopped or non-promoted baselines (`CADSy` synthetic mix, `Donut R-ARX-4`, `LLaVA v6` below threshold) alongside promoted models.
+3. **Deployment-regime benchmarking & statistical coverage.** Measure how upstream proxies diverge under real operating regimes—quantization throughput inversion under concurrency (`AWQ` vs. `fp16` on `2×T4`), extraction recall vs. downstream rule contracts, and bootstrap CI coverage across counterfactual estimators (`DM`, `IPW`, `SNIPW`, `DR`).
 
 *Training:* Data Scientist program — Liora, with Mines Paris – PSL.
 
