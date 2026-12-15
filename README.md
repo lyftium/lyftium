@@ -1,12 +1,8 @@
-# Verification, Perception, and Serving of Applied ML Systems
+<p align="center">
+  <img alt="Verification, Perception and Serving of Applied ML — lyftium arXiv cyberpunk CAD header" src="assets/cyber-arxiv-header.svg" width="100%" />
+</p>
 
-**Author:** `lyftium` (Paris, France · FR / EN)  
-**Subjects:** Computer Vision (`cs.CV`) · Machine Learning (`cs.LG`) · Software Engineering (`cs.SE`) · CAD / Metrology  
-**Links:** [lyftium.github.io](https://lyftium.github.io) · [VERICAD](https://github.com/lyftium/VERICAD) · [Case study](https://lyftium.github.io/vericad.html) · [Kaggle](https://www.kaggle.com/lyftium)
-
-```text
-◈  PARIS NODE  ·  cs.CV / cs.LG / CAD  ·  measure → verify → serve
-```
+**Author:** `lyftium` (Paris, France · FR / EN) · **Subjects:** `cs.CV` · `cs.LG` · `cs.SE` · `CAD / Metrology` · **Links:** [lyftium.github.io](https://lyftium.github.io) · [VERICAD](https://github.com/lyftium/VERICAD) · [Interactive Tour](https://lyftium.github.io/vericad.html) · [Kaggle](https://www.kaggle.com/lyftium)
 
 <p>
   <img alt="Python" src="https://img.shields.io/badge/Python-0D1117?style=for-the-badge&logo=python&logoColor=00F0FF" />
@@ -24,6 +20,10 @@
 ## Abstract
 
 Upstream proxy metrics—validation `mAP`, token-level recall, batch-1 quantization speedups, and narrow direct-method confidence intervals—routinely diverge from or invert under downstream operational constraints. The repositories indexed here study how those gaps manifest in three settings: neuro-symbolic verification of 2D/3D CAD artefacts, batched LLM inference under memory-bandwidth limits, and off-policy policy evaluation on logged bandits. Reported numbers come from the linked codebases alongside sample sizes, experimental controls, null results, and failure modes.
+
+<p align="center">
+  <img alt="Empirical telemetry across CAD verification, LLM serving, and off-policy evaluation" src="assets/cyber-telemetry.svg" width="100%" />
+</p>
 
 **Table 1: Summary of systems, evaluated regimes, explicit limits, and verification links.**
 
