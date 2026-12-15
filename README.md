@@ -19,7 +19,7 @@
 
 ## Abstract
 
-Upstream proxy metrics—validation `mAP`, token-level recall, batch-1 quantization speedups, and narrow direct-method confidence intervals—routinely diverge from or invert under downstream operational constraints. The repositories indexed here study how those gaps manifest in three settings: neuro-symbolic verification of 2D/3D CAD artefacts, batched LLM inference under memory-bandwidth limits, and off-policy policy evaluation on logged bandits. Reported numbers come from the linked codebases alongside sample sizes, experimental controls, null results, and failure modes.
+I am a Paris-based **Applied AI Engineer & Data Scientist** (Liora × Mines Paris – PSL) working at the intersection of **2D/3D CAD computer vision, multimodal ML, GPU inference, and statistical evaluation**. I build reproducible, end-to-end systems—spanning `YOLO` symbol detection, `STEP AP242` B-Rep geometry, deterministic `ASME Y14.5` verification, `vLLM` serving benchmarks, and Kubernetes-tested `FastAPI` services—and report every metric alongside its sample size, controls, and limits.
 
 <p align="center">
   <img alt="Empirical telemetry across CAD verification, LLM serving, and off-policy evaluation" src="assets/cyber-telemetry.svg" width="100%" />
@@ -30,7 +30,7 @@ Upstream proxy metrics—validation `mAP`, token-level recall, batch-1 quantizat
 | System / Benchmark | Domain | Primary Result (Measured) | Explicit Limit / Gate | Reproduce |
 |---|---|---|---|---|
 | [`VERICAD`](https://github.com/lyftium/VERICAD) | 2D/3D CAD & Metrology | `YOLO v27` real-PDF `mAP@50 ≈ 0.80` (`n=14`); `600+` `ASME Y14.5/AS9102` rules; `82` MCP tools; pure-Python `vericad-compile` (`CI` green) | Held below `0.82` gate (`KEEP_V27`); `CADSy` mix rejected; `LLaVA v6` `r=64` `F1=0.583 < 0.70`; `Donut` stopped | [Code](https://github.com/lyftium/VERICAD) · [Arch](https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md) · [Tour](https://lyftium.github.io/vericad.html) |
-| [`drawing-review-service`](https://github.com/lyftium/drawing-review-service) | Serving & Eval Gates | `FastAPI` service deployed & verified on `Kind`; token recall `0.94` vs. business-defect pass `0.83` (`< 0.95` gate) | Deterministic CPU harness on synthetic stubs only | [Demo](https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md) · [Evidence](https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md) |
+| [`drawing-review-service`](https://github.com/lyftium/drawing-review-service) | ML Serving (FastAPI / K8s) | `FastAPI` service deployed & verified on `Kind`; token recall `0.94` vs. business-defect pass `0.83` (`< 0.95` gate) | Deterministic CPU harness on synthetic stubs only | [Demo](https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md) · [Evidence](https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md) |
 | [`vllm-serving-benchmark-t4`](https://github.com/lyftium/vllm-serving-benchmark-t4) | LLM Inference (`2×T4`) | `Qwen2.5-1.5B` `AWQ` reaches `1.61×` `fp16` throughput at `bs=1`, inverting to `0.50×` at `128` concurrent sequences | Single run per cell; dequantization bottleneck under high concurrency | [Demo](https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md) · [Kaggle](https://www.kaggle.com/code/lyftium/vllm-serving-benchmark-t4) |
 | [`off-policy-bandit-evaluation`](https://github.com/lyftium/off-policy-bandit-evaluation) | Causal / Bandit Eval | `DM` vs. `IPW`/`SNIPW`/`DR` on `1.37M` Open Bandit logs with bootstrap CIs; weighted estimators retain reference CTR coverage | Offline counterfactual estimates only, not online A/B lift | [Demo](https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md) |
 | [`lora-finetune-recipe`](https://github.com/lyftium/lora-finetune-recipe) | PEFT / Reproducibility | Few-shot `0.80` EM vs. LoRA `0.97` EM with checkpoint resume and dataset/artifact lineage | Differing prompt template across modes (flagged unmatched comparison) | [Demo](https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/DEMO.md) |
@@ -42,7 +42,7 @@ Upstream proxy metrics—validation `mAP`, token-level recall, batch-1 quantizat
 
 Work focuses on two design constraints:
 
-1. **Decoupling perception from verification.** In safety-critical CAD metrology, learned detectors (`YOLO`, `LoRA`-adapted VLMs) do not adjudicate compliance directly; they propose localized regions or structured candidates that deterministic rules (`ASME Y14.5`, `AS9102`, B-Rep checks) verify or reject fail-closed (`Insufficient proof`) when evidence is incomplete.
+1. **Decoupling perception from verification.** In safety-critical CAD metrology, learned detectors (`YOLO`, `LoRA`-adapted VLMs) do not adjudicate compliance directly; they propose localized regions or structured candidates that deterministic rules (`ASME Y14.5`, `AS9102`, B-Rep checks) verify or escalate as `Insufficient proof` when evidence is incomplete.
 2. **Leak-free evaluation & negative-result reporting.** Multi-sheet drawings are partitioned strictly by `document_sha256`, false-positive human verdicts are routed to hard-negative sets rather than discarded, and stopped or inconclusive runs (`CADSy` synthetic mix, `Donut R-ARX-4`, low-sample VLM pilots) are recorded alongside positive baselines.
 
 *Training:* Data Scientist program — Liora, with Mines Paris – PSL.
@@ -90,7 +90,7 @@ vericad-compile --input examples/nasa_gsfc_active_learning_sample.json --out /tm
 
 </details>
 
-### 2.2 Metric decoupling & fail-closed serving ([`drawing-review-service`](https://github.com/lyftium/drawing-review-service))
+### 2.2 Decoupled serving & contract testing ([`drawing-review-service`](https://github.com/lyftium/drawing-review-service))
 
 - **Setup:** FastAPI inference microservice with typed contracts, pluggable CV/OCR/VLM backends, and local Kubernetes (`Kind`) deployment verification.
 - **Measured result:** On the deterministic CPU harness, extraction token recall reaches `0.94` while downstream business-defect gates fail (`0.83 < 0.95`), demonstrating why character fidelity cannot substitute for rule-level verification.

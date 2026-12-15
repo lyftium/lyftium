@@ -45,7 +45,7 @@
 
   <!-- Main Title & Research Subtitle -->
   <text x="44" y="102" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="27.5" font-weight="700" letter-spacing="0.3">VERIFICATION, PERCEPTION &amp; SERVING OF APPLIED ML</text>
-  <text x="44" y="133" fill="#7DD3FC" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="500">Neuro-Symbolic 2D/3D CAD Metrology  ·  Fail-Closed Eval Gates  ·  GPU Inference Regimes</text>
+  <text x="44" y="133" fill="#7DD3FC" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15" font-weight="500">Applied AI &amp; 2D/3D CAD Computer Vision  ·  LLM Serving  ·  Statistical ML</text>
 
   <!-- Research methodology equation / invariant line -->
   <rect x="44" y="150" width="675" height="28" rx="4" fill="#0B1324" stroke="#1E3A5F" stroke-width="1" />
@@ -92,7 +92,7 @@
     <!-- Metrology telemetry readout inside schematic panel -->
     <text x="114" y="64" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">YOLO v27  : mAP@50 ≈ 0.80  (gate 0.82)</text>
     <text x="114" y="83" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">STEP AP242: SolidCraft B-Rep + PMI</text>
-    <text x="114" y="102" fill="#10B981" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">RULE ENGINE: 600+ checks · FAIL-CLOSED</text>
+    <text x="114" y="102" fill="#10B981" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">RULE ENGINE: 600+ ASME/ISO checks</text>
     <text x="18" y="114" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5">DATUM -A-</text>
   </g>
 </svg>
