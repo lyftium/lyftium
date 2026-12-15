@@ -19,7 +19,7 @@
 
 ## Abstract
 
-I am a Paris-based **Applied AI Engineer & Data Scientist** (Liora × Mines Paris – PSL) working at the intersection of **2D/3D CAD computer vision, multimodal ML, GPU inference, and statistical evaluation**. I build reproducible, end-to-end systems—spanning `YOLO` symbol detection, `STEP AP242` B-Rep geometry, deterministic `ASME Y14.5` verification, `vLLM` serving benchmarks, and Kubernetes-tested `FastAPI` services—and report every metric alongside its sample size, controls, and limits.
+I am an **Applied AI Engineer & Data Scientist** (Liora × Mines Paris – PSL) working at the intersection of **2D/3D CAD computer vision, multimodal ML, GPU inference, and statistical evaluation**. I build reproducible, end-to-end systems—spanning `YOLO` symbol detection, `STEP AP242` B-Rep geometry, deterministic `ASME Y14.5` verification, `vLLM` serving benchmarks, and Kubernetes-tested `FastAPI` services—and report every metric alongside its sample size, controls, and limits.
 
 <p align="center">
   <img alt="Empirical telemetry across CAD verification, LLM serving, and off-policy evaluation" src="assets/cyber-telemetry.svg" width="100%" />
@@ -36,7 +36,9 @@ I am a Paris-based **Applied AI Engineer & Data Scientist** (Liora × Mines Pari
 | [`lora-finetune-recipe`](https://github.com/lyftium/lora-finetune-recipe) | PEFT / Reproducibility | Few-shot `0.80` EM vs. LoRA `0.97` EM with checkpoint resume and dataset/artifact lineage | Differing prompt template across modes (flagged unmatched comparison) | [Demo](https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/DEMO.md) |
 | [`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack) | AI Platform / Security | Key-hash auth, per-replica quotas, approval-gated MCP execution tested on `Kind` | Verified against mock LLM backend | [Demo](https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md) |
 
----
+<p align="center">
+  <img alt="" src="assets/cyber-divider.svg" width="100%" />
+</p>
 
 ## 1. Research scope & methodology
 
@@ -47,7 +49,9 @@ Work focuses on two design constraints:
 
 *Training:* Data Scientist program — Liora, with Mines Paris – PSL.
 
----
+<p align="center">
+  <img alt="" src="assets/cyber-divider.svg" width="100%" />
+</p>
 
 ## 2. Empirical results & systems
 
@@ -59,6 +63,10 @@ Empirical findings and release gates on evaluated cohorts:
 - **Detector gating (`KEEP_V27`):** `YOLO v27` reaches train peak `mAP@50 = 0.686` and `≈ 0.80` on a frozen real-PDF cohort (`n = 14`), held below the `0.82` promotion threshold; mixing synthetic `CADSy` renders did not improve real-drawing `FCF` performance and was blocked from promotion.
 - **VLM & end-to-end OCR baselines:** `LLaVA v6` (`LoRA`, `r = 64`) achieves aggregate `F1 = 0.5827` (`n = 181` images), held below the `0.70` pilot gate; end-to-end `Donut` (`R-ARX-4`) was stopped (`donut_go = false`) in favor of deterministic vector + OCR extraction.
 - **Leak-free active learning (`vericad-compile`):** Checker verdicts (`TP` / `FP` zone clicks, keyboard triage `J`/`K`/`V`/`G`/`B`/`R`) compile into Ultralytics YOLO and `ChatML SFT` splits grouped by `document_sha256` with rejected `FP` boxes routed to `hard_negatives.jsonl`.
+
+<p align="center">
+  <img alt="VERICAD neuro-symbolic 2D/3D CAD architecture and active-learning feedback loop" src="assets/cyber-pipeline.svg" width="100%" />
+</p>
 
 <table>
   <tr>
@@ -108,7 +116,9 @@ vericad-compile --input examples/nasa_gsfc_active_learning_sample.json --out /tm
 - **Measured result:** Narrow `DM` intervals miss the reference CTR under model misspecification, whereas weighted and doubly-robust estimators preserve coverage.
 - **Limit:** Offline counterfactual estimates only, not online A/B lift. · [Demo](https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md)
 
----
+<p align="center">
+  <img alt="" src="assets/cyber-divider.svg" width="100%" />
+</p>
 
 ## 3. Supporting probes & infrastructure
 
@@ -116,7 +126,9 @@ vericad-compile --input examples/nasa_gsfc_active_learning_sample.json --out /tm
 - **[`road-damage-yolo-evaluation`](https://github.com/lyftium/road-damage-yolo-evaluation)** — `YOLO11n` detection probe (`mAP@50 = 0.526`, `n = 402` images) with per-class AP and threshold diagnostics; noted caveat that confidence thresholds were tuned on the evaluation split.
 - **[`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack)** — Tool-calling gateway on `Kind` with key-hash authentication, per-replica quotas, and approval-gated MCP execution (mock LLM backend). [Demo](https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md)
 
----
+<p align="center">
+  <img alt="" src="assets/cyber-divider.svg" width="100%" />
+</p>
 
 ## 4. Implementation & fixtures
 
@@ -124,7 +136,9 @@ Implementations use `Python`, `PyTorch`, `Ultralytics`, `PEFT (LoRA)`, `vLLM`, `
 
 All public repositories, benchmarks, and figures run on open fixtures (**NASA GSFC**, **NIST STEP AP242**, **Open Bandit Dataset**, and deterministic synthetic harnesses).
 
----
+<p align="center">
+  <img alt="" src="assets/cyber-divider.svg" width="100%" />
+</p>
 
 ## 5. Availability
 

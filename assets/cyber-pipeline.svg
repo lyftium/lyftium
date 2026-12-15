@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 132" width="1200" height="132" role="img" aria-label="VERICAD neuro-symbolic 2D/3D CAD verification and active-learning pipeline">
+  <defs>
+    <linearGradient id="pipeBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#060913" />
+      <stop offset="50%" stop-color="#0A1020" />
+      <stop offset="100%" stop-color="#060913" />
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#00F0FF" />
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#10B981" />
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="130" rx="10" fill="url(#pipeBg)" stroke="#1E293B" stroke-width="1.2" />
+
+  <!-- Stage 01: INGEST -->
+  <g transform="translate(22, 16)">
+    <rect x="0" y="0" width="256" height="72" rx="7" fill="#0D1117" stroke="#00F0FF" stroke-opacity="0.45" stroke-width="1.2" />
+    <rect x="0" y="0" width="256" height="4" rx="2" fill="#00F0FF" />
+    <text x="14" y="23" fill="#00F0FF" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.6">01 · INGEST</text>
+    <text x="14" y="43" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">2D PDF / DXF / Raster</text>
+    <text x="14" y="60" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">+ 3D STEP AP242 / CATIA V5</text>
+  </g>
+
+  <line x1="284" y1="52" x2="314" y2="52" stroke="#00F0FF" stroke-width="1.5" marker-end="url(#arrowCyan)" />
+
+  <!-- Stage 02: PERCEPTION -->
+  <g transform="translate(320, 16)">
+    <rect x="0" y="0" width="264" height="72" rx="7" fill="#0D1117" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.2" />
+    <rect x="0" y="0" width="264" height="4" rx="2" fill="#38BDF8" />
+    <text x="14" y="23" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.6">02 · PERCEPTION</text>
+    <text x="14" y="43" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">YOLO v27 + PyMuPDF + OCR</text>
+    <text x="14" y="60" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">+ Rust SolidCraft B-Rep</text>
+  </g>
+
+  <line x1="590" y1="52" x2="620" y2="52" stroke="#00F0FF" stroke-width="1.5" marker-end="url(#arrowCyan)" />
+
+  <!-- Stage 03: METROLOGY -->
+  <g transform="translate(626, 16)">
+    <rect x="0" y="0" width="264" height="72" rx="7" fill="#0D1117" stroke="#FFD21E" stroke-opacity="0.5" stroke-width="1.2" />
+    <rect x="0" y="0" width="264" height="4" rx="2" fill="#FFD21E" />
+    <text x="14" y="23" fill="#FFD21E" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.6">03 · METROLOGY</text>
+    <text x="14" y="43" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">600+ ASME Y14.5 / AS9102</text>
+    <text x="14" y="60" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">+ 82 MCP Tools · Proof Crops</text>
+  </g>
+
+  <line x1="896" y1="52" x2="926" y2="52" stroke="#00F0FF" stroke-width="1.5" marker-end="url(#arrowCyan)" />
+
+  <!-- Stage 04: ACTIVE LOOP -->
+  <g transform="translate(932, 16)">
+    <rect x="0" y="0" width="246" height="72" rx="7" fill="#0D1117" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.2" />
+    <rect x="0" y="0" width="246" height="4" rx="2" fill="#10B981" />
+    <text x="14" y="23" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.6">04 · ACTIVE LOOP</text>
+    <text x="14" y="43" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600">Inline TP / FP Verdicts</text>
+    <text x="14" y="60" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">+ SHA-256 YOLO &amp; ChatML SFT</text>
+  </g>
+
+  <!-- Active-Learning Feedback Return Path -->
+  <path d="M 1055 88 L 1055 110 L 452 110 L 452 94" fill="none" stroke="#10B981" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#arrowEmerald)" />
+  <rect x="572" y="100" width="366" height="20" rx="4" fill="#070D19" />
+  <text x="755" y="114" text-anchor="middle" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5">hard_negatives.jsonl + leak-free document_sha256 split</text>
+</svg>
