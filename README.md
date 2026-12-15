@@ -110,6 +110,11 @@ vericad-compile --input examples/nasa_gsfc_active_learning_sample.json --out /tm
 - **Measured result:** On `Qwen2.5-1.5B-Instruct`, `AWQ` achieves `1.61×` `fp16` throughput at `batch = 1` (memory-bandwidth bound) but inverts to `0.50×` at `128` concurrent sequences as compute/dequantization overhead dominates.
 - **Limit:** Single run per cell (`2×T4`). · [Demo](https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md) · [Kaggle](https://www.kaggle.com/code/lyftium/vllm-serving-benchmark-t4)
 
+<p align="center">
+  <img alt="Figure 3: Empirical regimes in vLLM quantization and proxy vs downstream defect evaluation" src="assets/cyber-benchmarks.svg" width="100%" />
+  <br /><sub><b>Figure 3:</b> (A) AWQ throughput inversion under concurrency on <code>2×T4</code>; (B) extraction token recall vs. downstream rule check pass rate on the deterministic CPU harness.</sub>
+</p>
+
 ### 2.4 Off-policy estimator coverage ([`off-policy-bandit-evaluation`](https://github.com/lyftium/off-policy-bandit-evaluation))
 
 - **Setup:** Comparison of Direct Method (`DM`), Inverse Propensity Weighting (`IPW`/`SNIPW`), and Doubly Robust (`DR`) estimators on `1.37M` Open Bandit Platform logs using chronological holdouts and bootstrap confidence intervals.
@@ -132,7 +137,12 @@ vericad-compile --input examples/nasa_gsfc_active_learning_sample.json --out /tm
 
 ## 4. Implementation & fixtures
 
-Implementations use `Python`, `PyTorch`, `Ultralytics`, `PEFT (LoRA)`, `vLLM`, `PyMuPDF`, `CadQuery`, `STEP AP242`, `ezdxf`, `FastAPI`, `Docker`, `Kubernetes (Kind)`, and `scikit-learn`.
+| Layer | Core Stack & Tooling |
+|---|---|
+| **2D/3D CAD & Metrology** | `STEP AP242`, `SolidCraft (Rust B-Rep)`, `CadQuery`, `PyMuPDF`, `ezdxf`, `ASME Y14.5 / AS9102`, `CATIA V5` |
+| **Computer Vision & Multimodal** | `PyTorch`, `Ultralytics YOLO`, `OpenCV`, `LLaVA`, `PEFT (LoRA)`, `ChatML SFT`, `Active Learning` |
+| **Serving, Platform & MLOps** | `vLLM (AWQ / TP)`, `FastAPI`, `Docker`, `Kubernetes (Kind)`, `MCP (82 tools)`, `GitHub Actions CI` |
+| **Statistics & Evaluation** | `scikit-learn`, `Off-Policy Eval (DM / IPW / DR)`, `Bootstrap CIs`, `SHA-256 Group Splits` |
 
 All public repositories, benchmarks, and figures run on open fixtures (**NASA GSFC**, **NIST STEP AP242**, **Open Bandit Dataset**, and deterministic synthetic harnesses).
 
@@ -144,3 +154,18 @@ All public repositories, benchmarks, and figures run on open fixtures (**NASA GS
 
 Open to **Applied AI Engineer (CAD / Computer Vision / Industrial ML)**, **Data Scientist**, and **ML Systems Engineer** roles — CDI / Freelance (Paris, France · Europe · Remote).  
 Index: [lyftium.github.io](https://lyftium.github.io/) · Case study: [lyftium.github.io/vericad.html](https://lyftium.github.io/vericad.html) · CAD workbench: [github.com/lyftium/VERICAD](https://github.com/lyftium/VERICAD) · Notebooks: [kaggle.com/lyftium](https://www.kaggle.com/lyftium)
+
+<details>
+<summary>Cite / Profile BibTeX</summary>
+
+```bibtex
+@misc{lyftium2026appliedml,
+  author = {lyftium},
+  title  = {Verification, Perception, and Serving of Applied ML Systems},
+  year   = {2026},
+  url    = {https://github.com/lyftium},
+  note   = {2D/3D CAD Computer Vision, GPU LLM Serving, Off-Policy Evaluation}
+}
+```
+
+</details>
