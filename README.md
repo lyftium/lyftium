@@ -4,9 +4,37 @@
 **Subjects:** Computer Vision (`cs.CV`) · Machine Learning (`cs.LG`) · Software Engineering (`cs.SE`) · CAD / Metrology  
 **Links:** [lyftium.github.io](https://lyftium.github.io) · [VERICAD](https://github.com/lyftium/VERICAD) · [Case study](https://lyftium.github.io/vericad.html) · [Kaggle](https://www.kaggle.com/lyftium)
 
+```text
+◈  PARIS NODE  ·  cs.CV / cs.LG / CAD  ·  measure → verify → serve
+```
+
+<p>
+  <img alt="Python" src="https://img.shields.io/badge/Python-0D1117?style=for-the-badge&logo=python&logoColor=00F0FF" />
+  <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-0D1117?style=for-the-badge&logo=pytorch&logoColor=EE4C2C" />
+  <img alt="OpenCV / YOLO" src="https://img.shields.io/badge/OpenCV%20%2F%20YOLO-0D1117?style=for-the-badge&logo=opencv&logoColor=00F0FF" />
+  <img alt="STEP AP242 / B-Rep" src="https://img.shields.io/badge/STEP%20AP242%20%2F%20B--Rep-0D1117?style=for-the-badge&logoColor=FFD21E" />
+  <img alt="LoRA / PEFT" src="https://img.shields.io/badge/LoRA%20%2F%20PEFT-0D1117?style=for-the-badge&logo=huggingface&logoColor=FFD21E" />
+  <img alt="vLLM" src="https://img.shields.io/badge/vLLM-0D1117?style=for-the-badge&logo=lightning&logoColor=00F0FF" />
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0D1117?style=for-the-badge&logo=fastapi&logoColor=009688" />
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-0D1117?style=for-the-badge&logo=docker&logoColor=2496ED" />
+  <img alt="Kubernetes / Kind" src="https://img.shields.io/badge/Kubernetes%20%2F%20Kind-0D1117?style=for-the-badge&logo=kubernetes&logoColor=326CE5" />
+  <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-0D1117?style=for-the-badge&logo=scikitlearn&logoColor=F7931E" />
+</p>
+
 ## Abstract
 
 Upstream proxy metrics—validation `mAP`, token-level recall, batch-1 quantization speedups, and narrow direct-method confidence intervals—routinely diverge from or invert under downstream operational constraints. The repositories indexed here study how those gaps manifest in three settings: neuro-symbolic verification of 2D/3D CAD artefacts, batched LLM inference under memory-bandwidth limits, and off-policy policy evaluation on logged bandits. Reported numbers come from the linked codebases alongside sample sizes, experimental controls, null results, and failure modes.
+
+**Table 1: Summary of systems, evaluated regimes, and explicit failure or gate boundaries.**
+
+| System / Benchmark | Domain | Primary Result (Measured) | Explicit Limit / Gate |
+|---|---|---|---|
+| [`VERICAD`](https://github.com/lyftium/VERICAD) | 2D/3D CAD & Metrology | `YOLO v27` real-PDF `mAP@50 ≈ 0.80` (`n=14`); `600+` `ASME Y14.5/AS9102` rules; `82` MCP tools; pure-Python `vericad-compile` (`CI` green) | Held below `0.82` gate (`KEEP_V27`); `CADSy` mix rejected; `LLaVA v6` `r=64` `F1=0.583 < 0.70`; `Donut` stopped |
+| [`drawing-review-service`](https://github.com/lyftium/drawing-review-service) | Serving & Eval Gates | `FastAPI` service deployed & verified on `Kind`; token recall `0.94` vs. business-defect pass `0.83` (`< 0.95` gate) | Deterministic CPU harness on synthetic stubs only |
+| [`vllm-serving-benchmark-t4`](https://github.com/lyftium/vllm-serving-benchmark-t4) | LLM Inference (`2×T4`) | `Qwen2.5-1.5B` `AWQ` reaches `1.61×` `fp16` throughput at `bs=1`, inverting to `0.50×` at `128` concurrent sequences | Single run per cell; dequantization bottleneck under high concurrency |
+| [`off-policy-bandit-evaluation`](https://github.com/lyftium/off-policy-bandit-evaluation) | Causal / Bandit Eval | `DM` vs. `IPW`/`SNIPW`/`DR` on `1.37M` Open Bandit logs with bootstrap CIs; weighted estimators retain reference CTR coverage | Offline counterfactual estimates only, not online A/B lift |
+| [`lora-finetune-recipe`](https://github.com/lyftium/lora-finetune-recipe) | PEFT / Reproducibility | Few-shot `0.80` EM vs. LoRA `0.97` EM with checkpoint resume and dataset/artifact lineage | Differing prompt template across modes (flagged unmatched comparison) |
+| [`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack) | AI Platform / Security | Key-hash auth, per-replica quotas, approval-gated MCP execution tested on `Kind` | Verified against mock LLM backend |
 
 ---
 
@@ -86,5 +114,5 @@ To protect proprietary aerospace rulebooks and partner drawings, the production 
 
 ## 5. Availability
 
-Open to applied AI engineering, CAD/geometry ML, and data science roles (France, Europe, or remote).  
-Index: [lyftium.github.io](https://lyftium.github.io/) · CAD workbench: [github.com/lyftium/VERICAD](https://github.com/lyftium/VERICAD) · Notebooks: [kaggle.com/lyftium](https://www.kaggle.com/lyftium)
+Open to **Applied AI Engineer (CAD / Computer Vision / Industrial ML)**, **Data Scientist**, and **ML Systems Engineer** roles — CDI / Freelance (Paris, France · Europe · Remote).  
+Index: [lyftium.github.io](https://lyftium.github.io/) · Case study: [lyftium.github.io/vericad.html](https://lyftium.github.io/vericad.html) · CAD workbench: [github.com/lyftium/VERICAD](https://github.com/lyftium/VERICAD) · Notebooks: [kaggle.com/lyftium](https://www.kaggle.com/lyftium)
