@@ -25,16 +25,16 @@
 
 Upstream proxy metrics—validation `mAP`, token-level recall, batch-1 quantization speedups, and narrow direct-method confidence intervals—routinely diverge from or invert under downstream operational constraints. The repositories indexed here study how those gaps manifest in three settings: neuro-symbolic verification of 2D/3D CAD artefacts, batched LLM inference under memory-bandwidth limits, and off-policy policy evaluation on logged bandits. Reported numbers come from the linked codebases alongside sample sizes, experimental controls, null results, and failure modes.
 
-**Table 1: Summary of systems, evaluated regimes, and explicit failure or gate boundaries.**
+**Table 1: Summary of systems, evaluated regimes, explicit limits, and verification links.**
 
-| System / Benchmark | Domain | Primary Result (Measured) | Explicit Limit / Gate |
-|---|---|---|---|
-| [`VERICAD`](https://github.com/lyftium/VERICAD) | 2D/3D CAD & Metrology | `YOLO v27` real-PDF `mAP@50 ≈ 0.80` (`n=14`); `600+` `ASME Y14.5/AS9102` rules; `82` MCP tools; pure-Python `vericad-compile` (`CI` green) | Held below `0.82` gate (`KEEP_V27`); `CADSy` mix rejected; `LLaVA v6` `r=64` `F1=0.583 < 0.70`; `Donut` stopped |
-| [`drawing-review-service`](https://github.com/lyftium/drawing-review-service) | Serving & Eval Gates | `FastAPI` service deployed & verified on `Kind`; token recall `0.94` vs. business-defect pass `0.83` (`< 0.95` gate) | Deterministic CPU harness on synthetic stubs only |
-| [`vllm-serving-benchmark-t4`](https://github.com/lyftium/vllm-serving-benchmark-t4) | LLM Inference (`2×T4`) | `Qwen2.5-1.5B` `AWQ` reaches `1.61×` `fp16` throughput at `bs=1`, inverting to `0.50×` at `128` concurrent sequences | Single run per cell; dequantization bottleneck under high concurrency |
-| [`off-policy-bandit-evaluation`](https://github.com/lyftium/off-policy-bandit-evaluation) | Causal / Bandit Eval | `DM` vs. `IPW`/`SNIPW`/`DR` on `1.37M` Open Bandit logs with bootstrap CIs; weighted estimators retain reference CTR coverage | Offline counterfactual estimates only, not online A/B lift |
-| [`lora-finetune-recipe`](https://github.com/lyftium/lora-finetune-recipe) | PEFT / Reproducibility | Few-shot `0.80` EM vs. LoRA `0.97` EM with checkpoint resume and dataset/artifact lineage | Differing prompt template across modes (flagged unmatched comparison) |
-| [`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack) | AI Platform / Security | Key-hash auth, per-replica quotas, approval-gated MCP execution tested on `Kind` | Verified against mock LLM backend |
+| System / Benchmark | Domain | Primary Result (Measured) | Explicit Limit / Gate | Reproduce |
+|---|---|---|---|---|
+| [`VERICAD`](https://github.com/lyftium/VERICAD) | 2D/3D CAD & Metrology | `YOLO v27` real-PDF `mAP@50 ≈ 0.80` (`n=14`); `600+` `ASME Y14.5/AS9102` rules; `82` MCP tools; pure-Python `vericad-compile` (`CI` green) | Held below `0.82` gate (`KEEP_V27`); `CADSy` mix rejected; `LLaVA v6` `r=64` `F1=0.583 < 0.70`; `Donut` stopped | [Code](https://github.com/lyftium/VERICAD) · [Arch](https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md) · [Tour](https://lyftium.github.io/vericad.html) |
+| [`drawing-review-service`](https://github.com/lyftium/drawing-review-service) | Serving & Eval Gates | `FastAPI` service deployed & verified on `Kind`; token recall `0.94` vs. business-defect pass `0.83` (`< 0.95` gate) | Deterministic CPU harness on synthetic stubs only | [Demo](https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md) · [Evidence](https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md) |
+| [`vllm-serving-benchmark-t4`](https://github.com/lyftium/vllm-serving-benchmark-t4) | LLM Inference (`2×T4`) | `Qwen2.5-1.5B` `AWQ` reaches `1.61×` `fp16` throughput at `bs=1`, inverting to `0.50×` at `128` concurrent sequences | Single run per cell; dequantization bottleneck under high concurrency | [Demo](https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md) · [Kaggle](https://www.kaggle.com/code/lyftium/vllm-serving-benchmark-t4) |
+| [`off-policy-bandit-evaluation`](https://github.com/lyftium/off-policy-bandit-evaluation) | Causal / Bandit Eval | `DM` vs. `IPW`/`SNIPW`/`DR` on `1.37M` Open Bandit logs with bootstrap CIs; weighted estimators retain reference CTR coverage | Offline counterfactual estimates only, not online A/B lift | [Demo](https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md) |
+| [`lora-finetune-recipe`](https://github.com/lyftium/lora-finetune-recipe) | PEFT / Reproducibility | Few-shot `0.80` EM vs. LoRA `0.97` EM with checkpoint resume and dataset/artifact lineage | Differing prompt template across modes (flagged unmatched comparison) | [Demo](https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/DEMO.md) |
+| [`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack) | AI Platform / Security | Key-hash auth, per-replica quotas, approval-gated MCP execution tested on `Kind` | Verified against mock LLM backend | [Demo](https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md) |
 
 ---
 
@@ -79,20 +79,34 @@ Empirical findings and release gates on evaluated cohorts:
 
 Artifacts: [`CAD_AI_ARCHITECTURE.md`](https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md) · [`examples/`](https://github.com/lyftium/VERICAD/tree/main/examples) · [`vericad_active_learning/`](https://github.com/lyftium/VERICAD/tree/main/src/vericad_active_learning)
 
+<details>
+<summary>Quick verify: run the leak-free YOLO + ChatML SFT compiler on the public NASA GSFC-X-673 record</summary>
+
+```bash
+git clone https://github.com/lyftium/VERICAD.git && cd VERICAD
+pip install -e .
+vericad-compile --input examples/nasa_gsfc_active_learning_sample.json --out /tmp/vericad_pack
+```
+
+</details>
+
 ### 2.2 Metric decoupling & fail-closed serving ([`drawing-review-service`](https://github.com/lyftium/drawing-review-service))
 
-FastAPI inference service with typed request/response contracts, pluggable CV/OCR/VLM backends, and local Kubernetes (`Kind`) deployment checks.  
-**Result:** On a deterministic CPU harness, extraction token recall reaches `0.94` while downstream business-defect gates fail (`0.83 < 0.95`), illustrating that character-level fidelity does not imply rule-level reliability. Evaluated on synthetic stubs only. · [Demo](https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md) · [Evidence](https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md)
+- **Setup:** FastAPI inference microservice with typed contracts, pluggable CV/OCR/VLM backends, and local Kubernetes (`Kind`) deployment verification.
+- **Measured result:** On the deterministic CPU harness, extraction token recall reaches `0.94` while downstream business-defect gates fail (`0.83 < 0.95`), demonstrating why character fidelity cannot substitute for rule-level verification.
+- **Limit:** Evaluated on synthetic stubs only. · [Demo](https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md) · [Evidence](https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md)
 
 ### 2.3 Quantization inversion under concurrency ([`vllm-serving-benchmark-t4`](https://github.com/lyftium/vllm-serving-benchmark-t4))
 
-Throughput study of `vLLM` on `2×T4` GPUs (`AWQ` 4-bit vs. `fp16`, tensor parallelism, prefix caching).  
-**Result:** On `Qwen2.5-1.5B-Instruct`, `AWQ` reaches `1.61×` `fp16` throughput at `batch = 1` (memory-bandwidth bound) but inverts to `0.50×` at `128` concurrent sequences as compute/dequantization overhead dominates (single run per cell). · [Demo](https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md) · [Kaggle](https://www.kaggle.com/code/lyftium/vllm-serving-benchmark-t4)
+- **Setup:** `vLLM` throughput study on `2×T4` GPUs (`AWQ` 4-bit vs. `fp16`, tensor parallelism, prefix caching).
+- **Measured result:** On `Qwen2.5-1.5B-Instruct`, `AWQ` achieves `1.61×` `fp16` throughput at `batch = 1` (memory-bandwidth bound) but inverts to `0.50×` at `128` concurrent sequences as compute/dequantization overhead dominates.
+- **Limit:** Single run per cell (`2×T4`). · [Demo](https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md) · [Kaggle](https://www.kaggle.com/code/lyftium/vllm-serving-benchmark-t4)
 
 ### 2.4 Off-policy estimator coverage ([`off-policy-bandit-evaluation`](https://github.com/lyftium/off-policy-bandit-evaluation))
 
-Comparison of Direct Method (`DM`), Inverse Propensity Weighting (`IPW`/`SNIPW`), and Doubly Robust (`DR`) estimators on `1.37M` Open Bandit Platform logs using chronological holdouts and bootstrap confidence intervals.  
-**Result:** Narrow `DM` confidence intervals fail to cover the reference CTR under model misspecification, whereas weighted and doubly-robust estimators preserve coverage. Offline evaluation only, not online A/B lift. · [Demo](https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md)
+- **Setup:** Comparison of Direct Method (`DM`), Inverse Propensity Weighting (`IPW`/`SNIPW`), and Doubly Robust (`DR`) estimators on `1.37M` Open Bandit Platform logs using chronological holdouts and bootstrap confidence intervals.
+- **Measured result:** Narrow `DM` intervals miss the reference CTR under model misspecification, whereas weighted and doubly-robust estimators preserve coverage.
+- **Limit:** Offline counterfactual estimates only, not online A/B lift. · [Demo](https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md)
 
 ---
 
@@ -104,11 +118,11 @@ Comparison of Direct Method (`DM`), Inverse Propensity Weighting (`IPW`/`SNIPW`)
 
 ---
 
-## 4. Implementation & boundaries
+## 4. Implementation & fixtures
 
 Implementations use `Python`, `PyTorch`, `Ultralytics`, `PEFT (LoRA)`, `vLLM`, `PyMuPDF`, `CadQuery`, `STEP AP242`, `ezdxf`, `FastAPI`, `Docker`, `Kubernetes (Kind)`, and `scikit-learn`.
 
-To protect proprietary aerospace rulebooks and partner drawings, the production codebase remains private; public repositories ship only non-proprietary code alongside **NASA**, **NIST AP242**, **Open Bandit**, and synthetic fixtures.
+All public repositories, benchmarks, and figures run on open fixtures (**NASA GSFC**, **NIST STEP AP242**, **Open Bandit Dataset**, and deterministic synthetic harnesses).
 
 ---
 
