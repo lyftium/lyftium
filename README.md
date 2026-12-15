@@ -2,7 +2,7 @@
   <img alt="Verification, Perception and Serving of Applied ML — lyftium arXiv cyberpunk CAD header" src="assets/cyber-arxiv-header.svg" width="100%" />
 </p>
 
-**Author:** `lyftium` (Paris, France · FR / EN) · **Subjects:** `cs.CV` · `cs.LG` · `cs.SE` · `CAD / Metrology` · **Links:** [lyftium.github.io](https://lyftium.github.io) · [VERICAD](https://github.com/lyftium/VERICAD) · [Interactive Tour](https://lyftium.github.io/vericad.html) · [Kaggle](https://www.kaggle.com/lyftium)
+**Links:** [Portfolio](https://lyftium.github.io) · [VERICAD](https://github.com/lyftium/VERICAD) · [Interactive Tour](https://lyftium.github.io/vericad.html) · [Kaggle](https://www.kaggle.com/lyftium) · FR / EN
 
 <p>
   <img alt="Python" src="https://img.shields.io/badge/Python-0D1117?style=for-the-badge&logo=python&logoColor=00F0FF" />
@@ -17,9 +17,11 @@
   <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-0D1117?style=for-the-badge&logo=scikitlearn&logoColor=F7931E" />
 </p>
 
-## Abstract
+## About me
 
-I am an **Applied AI Engineer & Data Scientist** (Liora × Mines Paris – PSL) working at the intersection of **2D/3D CAD computer vision, multimodal ML, GPU inference, and statistical evaluation**. I build reproducible, end-to-end systems—spanning `YOLO` symbol detection, `STEP AP242` B-Rep geometry, deterministic `ASME Y14.5` verification, `vLLM` serving benchmarks, and Kubernetes-tested `FastAPI` services—and report every metric alongside its sample size, controls, and limits.
+I am an **Applied AI Engineer & Data Scientist** (Liora × Mines Paris – PSL) specializing in **2D/3D CAD computer vision, multimodal ML, GPU LLM inference, and statistical evaluation**. I design and ship reproducible, end-to-end systems—spanning `YOLO` symbol detection, `STEP AP242` B-Rep geometry, 600+ deterministic `ASME Y14.5 / AS9102` checks, `vLLM` quantization benchmarks, and Kubernetes-tested `FastAPI` services—backed by CI, explicit sample sizes, and documented limits.
+
+**Focus & Roles:** Open to **Applied AI Engineer (CAD / Computer Vision / Industrial ML)**, **Data Scientist**, and **ML Systems Engineer** roles (CDI / Freelance · Europe / Remote).
 
 <p align="center">
   <img alt="Empirical telemetry across CAD verification, LLM serving, and off-policy evaluation" src="assets/cyber-telemetry.svg" width="100%" />
