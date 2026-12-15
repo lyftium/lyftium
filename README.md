@@ -1,4 +1,4 @@
-# Pierre Hegelen — AI Engineer (CAD, Computer Vision & Industrial ML)
+# lyftium — Applied AI Engineer & Data Scientist (CAD, Computer Vision & Industrial ML)
 
 **Paris, France · FR / EN · Open to CDI / Freelance (France · Europe · Remote)**  
 [Portfolio](https://lyftium.github.io) · [VERICAD Showcase](https://lyftium.github.io/vericad.html) · [VERICAD Repo](https://github.com/lyftium/VERICAD) · [Kaggle](https://www.kaggle.com/lyftium)
@@ -18,12 +18,21 @@
   <img alt="Kubernetes / Kind" src="https://img.shields.io/badge/Kubernetes%20%2F%20Kind-0D1117?style=for-the-badge&logo=kubernetes&logoColor=326CE5" />
 </p>
 
-> Building **neuro-symbolic CAD AI, industrial computer vision, and fail-closed ML serving systems** — from 2D engineering drawings & 3D `STEP AP242` B-Rep inspection to GPU-benchmarked `vLLM`/`LoRA` pipelines and Kubernetes-tested FastAPI services.  
+> Designing **neuro-symbolic CAD AI, industrial computer vision, and fail-closed ML systems** — from 2D engineering drawings & 3D `STEP AP242` B-Rep geometry to GPU-benchmarked `vLLM`/`LoRA` pipelines, statistical evaluation, and Kubernetes-tested FastAPI services.  
 > *Education: Data Scientist program — Liora, with Mines Paris – PSL.*
 
-## Flagship Showcase: [VERICAD](https://github.com/lyftium/VERICAD) (AI Applied to 2D/3D CAD)
+## Capabilities at a Glance
 
-**[VERICAD](https://github.com/lyftium/VERICAD)** — Neuro-symbolic **2D Engineering Drawing & 3D CAD Review Workbench** combining `YOLO v27`, `PyMuPDF` vector parsing, `STEP AP242` / Rust `SolidCraft` 3D B-Rep geometry, **600+ deterministic `ASME Y14.5 / AS9102` rules**, an **82-tool MCP server platform**, and an **open-source CI-verified active-learning compiler** (`YOLO + ChatML SFT`, `SHA-256` leak-free group splits).
+| Pillar | Applied Stack & Measured Proof |
+|---|---|
+| **CAD & 3D Geometry AI** | `STEP AP242`, `B-Rep` topology, `ASME Y14.5 / GD&T`, `MBD / PMI`, `DFM`, `PyMuPDF` vectors, `CadQuery`, `ezdxf`, `CATIA V5` / `SmarTeam`, 82-tool `MCP` platform |
+| **Computer Vision & Multimodal ML** | `Ultralytics YOLO v27`, `LLaVA` (`LoRA / PEFT`), active learning (`TP/FP` hard-negative mining, `ChatML SFT`), `SHA-256` leak-free dataset splitting |
+| **Data Science & Statistical Eval** | Fail-closed eval gates (`refuse_ready`), off-policy causal estimators (`IPW` / `DR` / `DM` on 1.37M logs), bootstrap confidence intervals, error diagnostics |
+| **Serving & Production MLOps** | `vLLM` quantization (`AWQ`, TP, prefix caching on 2×T4), `FastAPI`, `Docker`, `Kubernetes (Kind)`, GitHub Actions CI |
+
+## Flagship Showcase: [VERICAD](https://github.com/lyftium/VERICAD) (Applied AI for 2D/3D CAD)
+
+**[VERICAD](https://github.com/lyftium/VERICAD)** — Neuro-symbolic **2D Engineering Drawing & 3D CAD Review Workbench** combining `YOLO v27`, `PyMuPDF` vector parsing, `STEP AP242` / Rust `SolidCraft` 3D B-Rep geometry, **600+ deterministic `ASME Y14.5 / AS9102` rules**, an **82-tool MCP server suite**, and an **open-source CI-verified active-learning compiler** (`YOLO + ChatML SFT`, `SHA-256` leak-free group splits).
 
 **Engineering & Verification Finding:** Pairing local CV (`YOLO v27` real-PDF headline `mAP@50 ≈ 0.80`; `LLaVA v6` LoRA pilot `F1 = 0.583` — kept strictly `FAIL_CLOSED` for autonomous sign-off) with deterministic rules, cropped visual proof, and inline human `TP/FP` verdicts prevents tolerance hallucinations while generating clean hard negatives.
 
@@ -56,17 +65,13 @@ FastAPI microservice companion for drawing-review inference with typed schemas, 
 Quantization & batching study for `vLLM` on `2×T4` (`AWQ`, tensor parallelism, prefix caching).  
 **Finding:** On `Qwen2.5-1.5B-Instruct`, AWQ delivered `1.61×` fp16 throughput at batch `1` vs `0.50×` at `128` concurrent sequences. · [Demo](https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md) · [Kaggle](https://www.kaggle.com/code/lyftium/vllm-serving-benchmark-t4)
 
-### 3. Policy & Model Evaluation Probes
+### 3. Data Science, Policy & Vision Benchmarks
 - **[`off-policy-bandit-evaluation`](https://github.com/lyftium/off-policy-bandit-evaluation)** — Off-policy estimators (`IPW` / `DR` / `DM`) on `1.37M` Open Bandit logs verifying confidence-interval calibration before online A/B testing. [Demo](https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md)
 - **[`lora-finetune-recipe`](https://github.com/lyftium/lora-finetune-recipe)** — Reproducible PyTorch + Hugging Face LoRA/PEFT fine-tuning recipe with few-shot baseline (`0.80` EM), checkpoint resume, and artifact lineage. [Demo](https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/DEMO.md)
 - **[`road-damage-yolo-evaluation`](https://github.com/lyftium/road-damage-yolo-evaluation)** — `YOLO11n` object-detection evaluation probe (`mAP@50 = 0.526` on 402 images) with per-class AP and confidence-threshold error diagnostics.
 - **[`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack)** — Production AI tool-calling gateway with key-hash auth, per-replica quotas, and approval-gated MCP execution on Kind. [Demo](https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md)
 
-## Tech Stack
-- **CAD & Industrial AI:** `STEP AP242`, `B-Rep`, `ASME Y14.5 / GD&T`, `MBD / PMI`, `DFM`, `PyMuPDF`, `CadQuery`, `ezdxf`, `CATIA V5` / `SmarTeam` integrations, `MCP` (82 tools)
-- **ML, Vision & Serving:** `Python`, `PyTorch`, `Ultralytics YOLO`, `LoRA / PEFT`, `vLLM`, `scikit-learn`, `FastAPI`, `Docker`, `Kubernetes (Kind)`
-
-## Contact & Availability
+## Target Roles & Links
 - **Portfolio & Case Study:** [lyftium.github.io](https://lyftium.github.io/) · [lyftium.github.io/vericad.html](https://lyftium.github.io/vericad.html)
 - **GitHub & Notebooks:** [github.com/lyftium](https://github.com/lyftium) · [kaggle.com/lyftium](https://www.kaggle.com/lyftium)
-- **Roles:** Applied AI Engineer · Computer Vision Engineer · Data Scientist (CAD, 3D Geometry, Industrial AI) — Paris / France / Europe / Remote.
+- **Roles:** Applied AI Engineer · Data Scientist · Computer Vision Engineer (CAD, 3D Geometry, Industrial ML) — Paris / France / Europe / Remote.
