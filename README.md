@@ -1,77 +1,90 @@
-# Applied AI Engineer & Data Scientist (CAD, Computer Vision & Industrial ML)
+# Verification, Perception, and Serving of Applied ML Systems
 
-**Paris, France · FR / EN · Open to CDI / Freelance (France · Europe · Remote)**  
-[Portfolio](https://lyftium.github.io) · [VERICAD Showcase](https://lyftium.github.io/vericad.html) · [VERICAD Repo](https://github.com/lyftium/VERICAD) · [Kaggle](https://www.kaggle.com/lyftium)
+**Author:** `lyftium` (Paris, France · FR / EN)  
+**Subjects:** Computer Vision (`cs.CV`) · Machine Learning (`cs.LG`) · Software Engineering (`cs.SE`) · CAD / Metrology  
+**Links:** [lyftium.github.io](https://lyftium.github.io) · [VERICAD](https://github.com/lyftium/VERICAD) · [Case study](https://lyftium.github.io/vericad.html) · [Kaggle](https://www.kaggle.com/lyftium)
 
-```text
-◈  PARIS NODE  ·  cad ai · measure → serve → ship
-```
+## Abstract
 
-<p>
-  <img alt="Python" src="https://img.shields.io/badge/Python-0D1117?style=for-the-badge&logo=python&logoColor=00F0FF" />
-  <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-0D1117?style=for-the-badge&logo=pytorch&logoColor=EE4C2C" />
-  <img alt="Computer Vision / YOLO" src="https://img.shields.io/badge/YOLO%20%2F%20CV-0D1117?style=for-the-badge&logo=opencv&logoColor=00F0FF" />
-  <img alt="3D CAD / STEP AP242" src="https://img.shields.io/badge/STEP%20AP242%20%2F%20B--Rep-0D1117?style=for-the-badge&logoColor=FFD21E" />
-  <img alt="LoRA / PEFT" src="https://img.shields.io/badge/LoRA%20%2F%20PEFT-0D1117?style=for-the-badge&logo=huggingface&logoColor=FFD21E" />
-  <img alt="vLLM" src="https://img.shields.io/badge/vLLM-0D1117?style=for-the-badge&logo=lightning&logoColor=00F0FF" />
-  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0D1117?style=for-the-badge&logo=fastapi&logoColor=009688" />
-  <img alt="Kubernetes / Kind" src="https://img.shields.io/badge/Kubernetes%20%2F%20Kind-0D1117?style=for-the-badge&logo=kubernetes&logoColor=326CE5" />
-</p>
+Upstream proxy metrics—validation `mAP`, token-level recall, batch-1 quantization speedups, and narrow direct-method confidence intervals—routinely diverge from or invert under downstream operational constraints. The repositories indexed here study how those gaps manifest in three settings: neuro-symbolic verification of 2D/3D CAD artefacts, batched LLM inference under memory-bandwidth limits, and off-policy policy evaluation on logged bandits. Reported numbers come from the linked codebases alongside sample sizes, experimental controls, null results, and failure modes.
 
-> Designing **neuro-symbolic CAD AI, industrial computer vision, and fail-closed ML systems** — from 2D engineering drawings & 3D `STEP AP242` B-Rep geometry to GPU-benchmarked `vLLM`/`LoRA` pipelines, statistical evaluation, and Kubernetes-tested FastAPI services.  
-> *Education: Data Scientist program — Liora, with Mines Paris – PSL.*
+---
 
-## Capabilities at a Glance
+## 1. Research scope & methodology
 
-| Pillar | Applied Stack & Measured Proof |
-|---|---|
-| **CAD & 3D Geometry AI** | `STEP AP242`, `B-Rep` topology, `ASME Y14.5 / GD&T`, `MBD / PMI`, `DFM`, `PyMuPDF` vectors, `CadQuery`, `ezdxf`, `CATIA V5` / `SmarTeam`, 82-tool `MCP` platform |
-| **Computer Vision & Multimodal ML** | `Ultralytics YOLO v27`, `LLaVA` (`LoRA / PEFT`), active learning (`TP/FP` hard-negative mining, `ChatML SFT`), `SHA-256` leak-free dataset splitting |
-| **Data Science & Statistical Eval** | Fail-closed eval gates (`refuse_ready`), off-policy causal estimators (`IPW` / `DR` / `DM` on 1.37M logs), bootstrap confidence intervals, error diagnostics |
-| **Serving & Production MLOps** | `vLLM` quantization (`AWQ`, TP, prefix caching on 2×T4), `FastAPI`, `Docker`, `Kubernetes (Kind)`, GitHub Actions CI |
+Work focuses on two design constraints:
 
-## Flagship Showcase: [VERICAD](https://github.com/lyftium/VERICAD) (Applied AI for 2D/3D CAD)
+1. **Decoupling perception from verification.** In safety-critical CAD metrology, learned detectors (`YOLO`, `LoRA`-adapted VLMs) do not adjudicate compliance directly; they propose localized regions or structured candidates that deterministic rules (`ASME Y14.5`, `AS9102`, B-Rep checks) verify or reject fail-closed (`Insufficient proof`) when evidence is incomplete.
+2. **Leak-free evaluation & negative-result reporting.** Multi-sheet drawings are partitioned strictly by `document_sha256`, false-positive human verdicts are routed to hard-negative sets rather than discarded, and stopped or inconclusive runs (`CADSy` synthetic mix, `Donut R-ARX-4`, low-sample VLM pilots) are recorded alongside positive baselines.
 
-**[VERICAD](https://github.com/lyftium/VERICAD)** — Neuro-symbolic **2D Engineering Drawing & 3D CAD Review Workbench** combining `YOLO v27`, `PyMuPDF` vector parsing, `STEP AP242` / Rust `SolidCraft` 3D B-Rep geometry, **600+ deterministic `ASME Y14.5 / AS9102` rules**, an **82-tool MCP server suite**, and an **open-source CI-verified active-learning compiler** (`YOLO + ChatML SFT`, `SHA-256` leak-free group splits).
+*Training:* Data Scientist program — Liora, with Mines Paris – PSL.
 
-**Engineering & Verification Finding:** Pairing local CV (`YOLO v27` real-PDF headline `mAP@50 ≈ 0.80`; `LLaVA v6` LoRA pilot `F1 = 0.583` — kept strictly `FAIL_CLOSED` for autonomous sign-off) with deterministic rules, cropped visual proof, and inline human `TP/FP` verdicts prevents tolerance hallucinations while generating clean hard negatives.
+---
+
+## 2. Empirical results & systems
+
+### 2.1 Evidence-grounded 2D/3D CAD verification ([`VERICAD`](https://github.com/lyftium/VERICAD))
+
+Neuro-symbolic 2D engineering drawing and 3D CAD workbench combining `YOLO v27` localization, `PyMuPDF` vector parsing, classical OCR, `STEP AP242` / Rust `SolidCraft` B-Rep geometry, 600+ deterministic `ASME Y14.5 / AS9102` rules, and a pure-Python active-learning compiler (`vericad-compile`).
+
+Empirical findings and release gates on evaluated cohorts:
+- **Detector gating (`KEEP_V27`):** `YOLO v27` reaches train peak `mAP@50 = 0.686` and `≈ 0.80` on a frozen real-PDF cohort (`n = 14`), held below the `0.82` promotion threshold; mixing synthetic `CADSy` renders did not improve real-drawing `FCF` performance and was blocked from promotion.
+- **VLM & end-to-end OCR baselines:** `LLaVA v6` (`LoRA`, `r = 64`) achieves aggregate `F1 = 0.5827` (`n = 181` images), held below the `0.70` pilot gate; end-to-end `Donut` (`R-ARX-4`) was stopped (`donut_go = false`) in favor of deterministic vector + OCR extraction.
+- **Leak-free active learning (`vericad-compile`):** Checker verdicts (`TP` / `FP` zone clicks, keyboard triage `J`/`K`/`V`/`G`/`B`/`R`) compile into Ultralytics YOLO and `ChatML SFT` splits grouped by `document_sha256` with rejected `FP` boxes routed to `hard_negatives.jsonl`.
 
 <table>
   <tr>
-    <td width="50%">
+    <td width="50%" valign="top">
       <a href="https://lyftium.github.io/vericad.html">
-        <img alt="VERICAD 2D NASA Annotated Drawing & Crop Inspector" src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/02-annotated-drawing.png" />
+        <img alt="VERICAD 2D NASA Annotated Drawing and Crop Inspector" src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/02-annotated-drawing.png" />
       </a>
-      <br /><sub><b>2D Evidence Grounding</b> — NASA GSFC-X-673 assembly bounding boxes & inline TP/FP verification</sub>
+      <br /><sub><b>Figure 1:</b> Sheet localization and cropped evidence audit on public assembly <code>NASA GSFC-X-673</code> with inline <code>TP/FP</code> zone verification.</sub>
     </td>
-    <td width="50%">
+    <td width="50%" valign="top">
       <a href="https://lyftium.github.io/vericad.html">
         <img alt="VERICAD 2D-3D Comparison and SolidCraft B-Rep Studio" src="https://raw.githubusercontent.com/lyftium/VERICAD/main/docs/screenshots/04-engineering-3d-suite.png" />
       </a>
-      <br /><sub><b>2D ↔ 3D STEP AP242 & MBD Studio</b> — SolidCraft B-Rep topology & PMI checks on NIST AP242 CAD</sub>
+      <br /><sub><b>Figure 2:</b> 2D ↔ 3D <code>STEP AP242</code> B-Rep topology and PMI cross-check rendered on public fixture <code>nist_ctc_02_asme1_ap242-e2.stp</code>.</sub>
     </td>
   </tr>
 </table>
 
-[Interactive Tour (`vericad.html`)](https://lyftium.github.io/vericad.html) · [VERICAD Repo (`ci: green`)](https://github.com/lyftium/VERICAD) · [CAD AI Architecture](https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md) · [NASA Active-Learning Samples](https://github.com/lyftium/VERICAD/tree/main/examples)
+Artifacts: [`CAD_AI_ARCHITECTURE.md`](https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md) · [`examples/`](https://github.com/lyftium/VERICAD/tree/main/examples) · [`vericad_active_learning/`](https://github.com/lyftium/VERICAD/tree/main/src/vericad_active_learning)
 
-## Supporting Benchmarks & Production Serving
+### 2.2 Metric decoupling & fail-closed serving ([`drawing-review-service`](https://github.com/lyftium/drawing-review-service))
 
-### 1. Decoupled Serving & Eval Gates ([`drawing-review-service`](https://github.com/lyftium/drawing-review-service))
-FastAPI microservice companion for drawing-review inference with typed schemas, pluggable CV/OCR/VLM backends, and local Kubernetes (Kind) deployment verification.  
-**Verification Discipline:** Deterministic CPU harness proving why token-extraction recall (`0.94`) can look green while downstream business-defect gates fail (`0.83` vs `0.95`). · [Demo](https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md) · [Evidence](https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md)
+FastAPI inference service with typed request/response contracts, pluggable CV/OCR/VLM backends, and local Kubernetes (`Kind`) deployment checks.  
+**Result:** On a deterministic CPU harness, extraction token recall reaches `0.94` while downstream business-defect gates fail (`0.83 < 0.95`), illustrating that character-level fidelity does not imply rule-level reliability. Evaluated on synthetic stubs only. · [Demo](https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md) · [Evidence](https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md)
 
-### 2. LLM Serving Trade-Offs ([`vllm-serving-benchmark-t4`](https://github.com/lyftium/vllm-serving-benchmark-t4))
-Quantization & batching study for `vLLM` on `2×T4` (`AWQ`, tensor parallelism, prefix caching).  
-**Finding:** On `Qwen2.5-1.5B-Instruct`, AWQ delivered `1.61×` fp16 throughput at batch `1` vs `0.50×` at `128` concurrent sequences. · [Demo](https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md) · [Kaggle](https://www.kaggle.com/code/lyftium/vllm-serving-benchmark-t4)
+### 2.3 Quantization inversion under concurrency ([`vllm-serving-benchmark-t4`](https://github.com/lyftium/vllm-serving-benchmark-t4))
 
-### 3. Data Science, Policy & Vision Benchmarks
-- **[`off-policy-bandit-evaluation`](https://github.com/lyftium/off-policy-bandit-evaluation)** — Off-policy estimators (`IPW` / `DR` / `DM`) on `1.37M` Open Bandit logs verifying confidence-interval calibration before online A/B testing. [Demo](https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md)
-- **[`lora-finetune-recipe`](https://github.com/lyftium/lora-finetune-recipe)** — Reproducible PyTorch + Hugging Face LoRA/PEFT fine-tuning recipe with few-shot baseline (`0.80` EM), checkpoint resume, and artifact lineage. [Demo](https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/DEMO.md)
-- **[`road-damage-yolo-evaluation`](https://github.com/lyftium/road-damage-yolo-evaluation)** — `YOLO11n` object-detection evaluation probe (`mAP@50 = 0.526` on 402 images) with per-class AP and confidence-threshold error diagnostics.
-- **[`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack)** — Production AI tool-calling gateway with key-hash auth, per-replica quotas, and approval-gated MCP execution on Kind. [Demo](https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md)
+Throughput study of `vLLM` on `2×T4` GPUs (`AWQ` 4-bit vs. `fp16`, tensor parallelism, prefix caching).  
+**Result:** On `Qwen2.5-1.5B-Instruct`, `AWQ` reaches `1.61×` `fp16` throughput at `batch = 1` (memory-bandwidth bound) but inverts to `0.50×` at `128` concurrent sequences as compute/dequantization overhead dominates (single run per cell). · [Demo](https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md) · [Kaggle](https://www.kaggle.com/code/lyftium/vllm-serving-benchmark-t4)
 
-## Target Roles & Links
-- **Portfolio & Case Study:** [lyftium.github.io](https://lyftium.github.io/) · [lyftium.github.io/vericad.html](https://lyftium.github.io/vericad.html)
-- **GitHub & Notebooks:** [github.com/lyftium](https://github.com/lyftium) · [kaggle.com/lyftium](https://www.kaggle.com/lyftium)
-- **Roles:** Applied AI Engineer · Data Scientist · Computer Vision Engineer (CAD, 3D Geometry, Industrial ML) — Paris / France / Europe / Remote.
+### 2.4 Off-policy estimator coverage ([`off-policy-bandit-evaluation`](https://github.com/lyftium/off-policy-bandit-evaluation))
+
+Comparison of Direct Method (`DM`), Inverse Propensity Weighting (`IPW`/`SNIPW`), and Doubly Robust (`DR`) estimators on `1.37M` Open Bandit Platform logs using chronological holdouts and bootstrap confidence intervals.  
+**Result:** Narrow `DM` confidence intervals fail to cover the reference CTR under model misspecification, whereas weighted and doubly-robust estimators preserve coverage. Offline evaluation only, not online A/B lift. · [Demo](https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md)
+
+---
+
+## 3. Supporting probes & infrastructure
+
+- **[`lora-finetune-recipe`](https://github.com/lyftium/lora-finetune-recipe)** — Reproducible PyTorch + PEFT LoRA pipeline with checkpoint resume and artifact lineage; few-shot baseline (`0.80` EM) vs. adapter (`0.97` EM) differs in prompt formatting and is explicitly flagged as an unmatched comparison. [Demo](https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/DEMO.md)
+- **[`road-damage-yolo-evaluation`](https://github.com/lyftium/road-damage-yolo-evaluation)** — `YOLO11n` detection probe (`mAP@50 = 0.526`, `n = 402` images) with per-class AP and threshold diagnostics; noted caveat that confidence thresholds were tuned on the evaluation split.
+- **[`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack)** — Tool-calling gateway on `Kind` with key-hash authentication, per-replica quotas, and approval-gated MCP execution (mock LLM backend). [Demo](https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md)
+
+---
+
+## 4. Implementation & boundaries
+
+Implementations use `Python`, `PyTorch`, `Ultralytics`, `PEFT (LoRA)`, `vLLM`, `PyMuPDF`, `CadQuery`, `STEP AP242`, `ezdxf`, `FastAPI`, `Docker`, `Kubernetes (Kind)`, and `scikit-learn`.
+
+To protect proprietary aerospace rulebooks and partner drawings, the production codebase remains private; public repositories ship only non-proprietary code alongside **NASA**, **NIST AP242**, **Open Bandit**, and synthetic fixtures.
+
+---
+
+## 5. Availability
+
+Open to applied AI engineering, CAD/geometry ML, and data science roles (France, Europe, or remote).  
+Index: [lyftium.github.io](https://lyftium.github.io/) · CAD workbench: [github.com/lyftium/VERICAD](https://github.com/lyftium/VERICAD) · Notebooks: [kaggle.com/lyftium](https://www.kaggle.com/lyftium)
