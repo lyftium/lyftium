@@ -1,4 +1,4 @@
-# lyftium — Applied AI Engineer & Data Scientist (CAD, Computer Vision & Industrial ML)
+# Applied AI Engineer & Data Scientist (CAD, Computer Vision & Industrial ML)
 
 **Paris, France · FR / EN · Open to CDI / Freelance (France · Europe · Remote)**  
 [Portfolio](https://lyftium.github.io) · [VERICAD Showcase](https://lyftium.github.io/vericad.html) · [VERICAD Repo](https://github.com/lyftium/VERICAD) · [Kaggle](https://www.kaggle.com/lyftium)
