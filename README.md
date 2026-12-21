@@ -21,16 +21,16 @@
 
 ## About me
 
-**Applied AI & Computer Vision Engineer · Data Scientist** (Liora / Mines Paris - PSL). I build local-first computer vision pipelines, AI automation & human-in-the-loop (HITL) verification workflows, live `CATIA V5` / `STEP AP242` / B-Rep CAD tools, and containerized GPU inference & MLOps pipelines.
+**Applied AI & Computer Vision Engineer · Data Scientist** (Liora / Mines Paris - PSL). I ship end-to-end internal AI tools, classical + deep computer vision pipelines, live `CATIA V5` / PLM (`SmarTeam`) & API integrations, and containerized GPU inference & MLOps pipelines.
 
-Open to **Applied AI / Computer Vision Engineer**, **AI Automation / ML Engineer**, **MLOps**, and **Data Scientist** roles in **Aerospace, Defense, Robotics & CAD** (CDI or freelance, Europe / remote).
+Open to **AI Automation Engineer**, **Computer Vision / Applied AI Engineer**, **MLOps Engineer**, and **Data Scientist** roles in **Aerospace, Defense, Robotics & CAD** (CDI or freelance, Europe / remote).
 
 | Domain | Capabilities & Tooling |
 |---|---|
-| **Computer Vision & Dataset Curation** | `PyTorch`, `Ultralytics YOLO` (`v27`, `YOLO11n`), `OpenCV`, `PyMuPDF` vector parsing, synthetic-vs-real domain-shift audits, hard-negative mining (`hard_negatives.jsonl`), per-class AP & error diagnostics |
-| **AI Automation & HITL Workflows** | `82` MCP tools, approval-gated agent/tool gateways (`agent-gateway-stack`), local-first zero-cloud execution, inline `TP/FP` human verification loops, deterministic safety checks (`ASME Y14.5 / AS9102 Rev C`) |
-| **Aerospace CAD, 3D B-Rep & PLM** | `CATIA V5 R21` COM / `.CATScript` skeletons, `STEP AP242`, `.3dxml`, Rust `SolidCraft` B-Rep, `CadQuery`, `ENOVIA SmarTeam` part-number-only BOM reconciliation |
-| **Inference, MLOps & Serving** | `vLLM` (`AWQ` 4-bit quantization / `TP` latency-throughput regimes), `LoRA / PEFT` with artifact lineage & checkpoint resume, `FastAPI`, `Docker`, `Kubernetes (Kind)`, `document_sha256` leak-free splits, GitHub Actions CI |
+| **Classical + Deep Computer Vision** | `PyTorch`, `Ultralytics YOLO` (`v27`, `YOLO11n`), `OpenCV` & vector geometry fusion, custom visual inspection UIs, dataset curation, synthetic-vs-real domain-shift audits, `hard_negatives.jsonl`, per-class AP diagnostics |
+| **AI Agents, Internal Tooling & PLM/APIs** | `82` MCP tools, approval-gated agent/tool gateways (`agent-gateway-stack`), `ENOVIA SmarTeam` PLM & `CATIA V5 R21` COM/API sync, local-first zero-cloud web apps, HITL `TP/FP` verification loops |
+| **Aerospace CAD, 3D B-Rep & Metrology** | `CATIA V5 R21` (`.CATScript` skeletons), `STEP AP242`, `.3dxml`, Rust `SolidCraft` B-Rep, `CadQuery`, `600+` `ASME Y14.5 / AS9102 Rev C` checks (Forms 1–3, Delta FAIR, redline PDF) |
+| **MLOps, Quantization & Serving** | `vLLM` (`AWQ` 4-bit quantization / `TP` latency-throughput regimes), `LoRA / PEFT` with artifact lineage & checkpoint resume, `FastAPI`, `Docker`, `Kubernetes (Kind)`, `document_sha256` leak-free splits, CI contract gates |
 
 | Repo | Focus | Key result | Links |
 |---|---|---|---|
