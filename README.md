@@ -9,8 +9,10 @@
   <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-0D1117?style=for-the-badge&logo=pytorch&logoColor=EE4C2C" />
   <img alt="OpenCV / YOLO" src="https://img.shields.io/badge/OpenCV%20%2F%20YOLO-0D1117?style=for-the-badge&logo=opencv&logoColor=00F0FF" />
   <img alt="STEP AP242 / B-Rep" src="https://img.shields.io/badge/STEP%20AP242%20%2F%20B--Rep-0D1117?style=for-the-badge&logoColor=FFD21E" />
+  <img alt="CATIA V5 / 3DXML" src="https://img.shields.io/badge/CATIA%20V5%20%2F%203DXML-0D1117?style=for-the-badge&logoColor=00F0FF" />
   <img alt="LoRA / PEFT" src="https://img.shields.io/badge/LoRA%20%2F%20PEFT-0D1117?style=for-the-badge&logo=huggingface&logoColor=FFD21E" />
   <img alt="vLLM" src="https://img.shields.io/badge/vLLM-0D1117?style=for-the-badge&logo=lightning&logoColor=00F0FF" />
+  <img alt="MCP · 82 Tools" src="https://img.shields.io/badge/MCP%20%C2%B7%2082%20Tools-0D1117?style=for-the-badge&logoColor=00FF9D" />
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0D1117?style=for-the-badge&logo=fastapi&logoColor=009688" />
   <img alt="Docker" src="https://img.shields.io/badge/Docker-0D1117?style=for-the-badge&logo=docker&logoColor=2496ED" />
   <img alt="Kubernetes / Kind" src="https://img.shields.io/badge/Kubernetes%20%2F%20Kind-0D1117?style=for-the-badge&logo=kubernetes&logoColor=326CE5" />
@@ -25,14 +27,14 @@ Open to **Applied AI Engineer** (Computer Vision, CAD, Industrial ML), **Data Sc
 
 | Repo | Focus | Key result | Links |
 |---|---|---|---|
-| [`VERICAD`](https://github.com/lyftium/VERICAD) | 2D/3D CAD & Metrology | `YOLO v27` real-PDF `mAP@50 ≈ 0.80` (`n=14`, below `0.82` gate); `600+` `ASME Y14.5 / AS9102` rules; `82` MCP tools; CI-tested `vericad-compile` | [Code](https://github.com/lyftium/VERICAD) · [Arch](https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md) · [Tour](https://lyftium.github.io/vericad.html) |
+| [`VERICAD`](https://github.com/lyftium/VERICAD) | 2D/3D CAD, PLM & Metrology | `YOLO v27` real-PDF `mAP@50 ≈ 0.80` (`n=14`, below `0.82` gate); `600+` `ASME Y14.5 / AS9102 Rev C` rules; `CATIA V5 R21` + `SmarTeam` P/N-only BOM reconciliation; `82` MCP tools | [Code](https://github.com/lyftium/VERICAD) · [Arch](https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md) · [Tour](https://lyftium.github.io/vericad.html) |
 | [`drawing-review-service`](https://github.com/lyftium/drawing-review-service) | FastAPI / K8s Serving | Deployed & checked on `Kind`; token recall `0.94` vs. defect check pass `0.83` (`< 0.95` target, synthetic stubs) | [Demo](https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md) · [Evidence](https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md) |
 | [`vllm-serving-benchmark-t4`](https://github.com/lyftium/vllm-serving-benchmark-t4) | LLM Inference (`2×T4`) | On `Qwen2.5-1.5B-Instruct`, `AWQ` hits `1.61×` `fp16` throughput at `bs=1` and drops to `0.50×` at `128` concurrent sequences | [Demo](https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md) · [Kaggle](https://www.kaggle.com/code/lyftium/vllm-serving-benchmark-t4) |
 | [`off-policy-bandit-evaluation`](https://github.com/lyftium/off-policy-bandit-evaluation) | Off-Policy Evaluation | `DM` vs. `IPW`/`SNIPW`/`DR` across `1.37M` Open Bandit logs; weighted CIs cover reference CTR where narrow `DM` CIs miss | [Demo](https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md) |
 
 ## 1. Research scope & methodology
 
-In engineering drawing review, vision models (`YOLO`, `LoRA` VLMs, OCR) should not output final compliance decisions directly. Learned detectors locate candidate regions (`sheet · zone · crop`), while deterministic rules (`ASME Y14.5`, `AS9102`, `STEP AP242` B-Rep checks) verify geometry or return `Insufficient proof` when evidence is incomplete.
+In engineering drawing review, vision models (`YOLO`, `LoRA` VLMs, OCR) should not output final compliance decisions directly. Learned detectors locate candidate regions (`sheet · zone · crop`), while deterministic rules (`ASME Y14.5`, `AS9102 Rev C`, `STEP AP242` B-Rep checks) verify geometry or return `Insufficient proof` when evidence is incomplete.
 
 On the data and evaluation side, multi-sheet documents are split strictly by `document_sha256` ($\text{docs}_{\text{train}} \cap \text{docs}_{\text{val}} = \emptyset$) to prevent sheet leakage. Human `Wrong zone` (`FP`) rejections feed directly into `hard_negatives.jsonl`, and negative or stopped runs (`CADSy` synthetic mix, `Donut R-ARX-4`, `LLaVA v6` below threshold) stay documented alongside promoted baselines.
 
@@ -40,7 +42,7 @@ On the data and evaluation side, multi-sheet documents are split strictly by `do
 
 ### 2.1 `VERICAD`: 2D/3D CAD verification & active learning ([repo](https://github.com/lyftium/VERICAD))
 
-A neuro-symbolic workbench pairing `YOLO v27`, `PyMuPDF` vector extraction, classical OCR, and `STEP AP242` / Rust `SolidCraft` 3D B-Rep rendering with `600+` deterministic drafting checks and a pure-Python dataset compiler (`vericad-compile`). On evaluated cohorts, `YOLO v27` (`KEEP_V27`) reaches `mAP@50 = 0.686` on train peak and `≈ 0.80` on frozen real PDFs (`n = 14`, held below the `0.82` promotion threshold). Mixing synthetic `CADSy` renders hurt real `FCF` precision and was rejected, `LLaVA v6` (`LoRA r = 64`) scored `F1 = 0.5827` (`n = 181`, below `0.70`), and `Donut` (`R-ARX-4`) was stopped in favor of vector + OCR extraction.
+A neuro-symbolic workbench pairing `YOLO v27`, `PyMuPDF` vector extraction, classical OCR, and `STEP AP242` / `.3dxml` / Rust `SolidCraft` 3D B-Rep rendering with `600+` deterministic drafting checks and a pure-Python dataset compiler (`vericad-compile`). Production workflows cover live **`CATIA V5 R21` COM + `ENOVIA SmarTeam`** part-number-only BOM reconciliation (flattening internal CATIA Components), **Design Brief → `AS9102 Rev C` Forms 1–3 (`.xlsx`) / `Delta FAIR` / ballooned PDF / `.CATScript` & `SolidCraft` 3D skeletons**, multi-sheet **Drawing Set Search**, and a **SmartBox** Designer/Checker Accept/Reject & Redline PDF loop. On evaluated cohorts, `YOLO v27` (`KEEP_V27`) reaches `mAP@50 = 0.686` on train peak and `≈ 0.80` on frozen real PDFs (`n = 14`, held below the `0.82` promotion threshold). Mixing synthetic `CADSy` renders hurt real `FCF` precision and was rejected, `LLaVA v6` (`LoRA r = 64`) scored `F1 = 0.5827` (`n = 181`, below `0.70`), and `Donut` (`R-ARX-4`) was stopped in favor of vector + OCR extraction.
 
 <table>
   <tr>
@@ -97,7 +99,7 @@ Evaluated Direct Method (`DM`), Inverse Propensity Weighting (`IPW`/`SNIPW`), an
 
 | Layer | Tools |
 |---|---|
-| **CAD & 3D** | `STEP AP242`, `SolidCraft (Rust B-Rep)`, `CadQuery`, `PyMuPDF`, `ezdxf`, `ASME Y14.5 / AS9102`, `CATIA V5` |
+| **CAD & 3D** | `STEP AP242`, `3DXML`, `CATIA V5 R21`, `ENOVIA SmarTeam`, `SolidCraft (Rust B-Rep)`, `CadQuery`, `PyMuPDF`, `ezdxf`, `ASME Y14.5 / AS9102 Rev C` |
 | **Vision & ML** | `PyTorch`, `Ultralytics YOLO`, `OpenCV`, `LLaVA`, `PEFT (LoRA)`, `ChatML SFT`, `Active Learning` |
 | **Serving & Infra** | `vLLM (AWQ / TP)`, `FastAPI`, `Docker`, `Kubernetes (Kind)`, `MCP (82 tools)`, `GitHub Actions CI` |
 | **Evaluation** | `scikit-learn`, `DM / IPW / SNIPW / DR`, `Bootstrap CIs`, `SHA-256 Group Splits` |
