@@ -8,6 +8,7 @@
   <img alt="Python" src="https://img.shields.io/badge/Python-0D1117?style=for-the-badge&logo=python&logoColor=00F0FF" />
   <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-0D1117?style=for-the-badge&logo=pytorch&logoColor=EE4C2C" />
   <img alt="OpenCV / YOLO" src="https://img.shields.io/badge/OpenCV%20%2F%20YOLO-0D1117?style=for-the-badge&logo=opencv&logoColor=00F0FF" />
+  <img alt="ONNX Runtime / INT8" src="https://img.shields.io/badge/ONNX%20Runtime%20%2F%20INT8-0D1117?style=for-the-badge&logo=onnx&logoColor=00FF9D" />
   <img alt="STEP AP242 / B-Rep" src="https://img.shields.io/badge/STEP%20AP242%20%2F%20B--Rep-0D1117?style=for-the-badge&logoColor=FFD21E" />
   <img alt="CATIA V5 / 3DXML" src="https://img.shields.io/badge/CATIA%20V5%20%2F%203DXML-0D1117?style=for-the-badge&logoColor=00F0FF" />
   <img alt="LoRA / PEFT" src="https://img.shields.io/badge/LoRA%20%2F%20PEFT-0D1117?style=for-the-badge&logo=huggingface&logoColor=FFD21E" />
@@ -30,14 +31,15 @@ Open to **AI Automation Engineer**, **Computer Vision / Applied AI Engineer**, *
 | **Classical + Deep Computer Vision** | `PyTorch`, `Ultralytics YOLO` (`v27`, `YOLO11n`), `OpenCV` & vector geometry fusion, custom visual inspection UIs, dataset curation, synthetic-vs-real domain-shift audits, `hard_negatives.jsonl`, per-class AP diagnostics |
 | **AI Agents, Internal Tooling & PLM/APIs** | `82` MCP tools, approval-gated agent/tool gateways (`agent-gateway-stack`), `ENOVIA SmarTeam` PLM & `CATIA V5 R21` COM/API sync, local-first zero-cloud web apps, HITL `TP/FP` verification loops |
 | **Aerospace CAD, 3D B-Rep & Metrology** | `CATIA V5 R21` (`.CATScript` skeletons), `STEP AP242`, `.3dxml`, Rust `SolidCraft` B-Rep, `CadQuery`, `600+` `ASME Y14.5 / AS9102 Rev C` checks (Forms 1–3, Delta FAIR, redline PDF) |
-| **MLOps, Quantization & Serving** | `vLLM` (`AWQ` 4-bit quantization / `TP` latency-throughput regimes), `LoRA / PEFT` with artifact lineage & checkpoint resume, `FastAPI`, `Docker`, `Kubernetes (Kind)`, `document_sha256` leak-free splits, CI contract gates |
+| **MLOps, Quantization & Serving** | `ONNX Runtime` (`FP32` / `INT8 PTQ` / `CoreML`, `4.55×` speedup to `170 FPS` + box-IoU parity), `vLLM` (`AWQ` 4-bit / `TP`), `LoRA / PEFT` lineage & resume, `FastAPI`, `Docker`, `Kubernetes (Kind)`, CI contract gates |
 
 | Repo | Focus | Key result | Links |
 |---|---|---|---|
 | [`VERICAD`](https://github.com/lyftium/VERICAD) | 2D/3D CAD, PLM & Metrology | `YOLO v27` real-PDF `mAP@50 ≈ 0.80` (`n=14`, below `0.82` gate); `600+` `ASME Y14.5 / AS9102 Rev C` rules; `CATIA V5 R21` + `SmarTeam` P/N-only BOM reconciliation; `82` MCP tools | [Code](https://github.com/lyftium/VERICAD) · [Arch](https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md) · [Tour](https://lyftium.github.io/vericad.html) |
 | [`drawing-review-service`](https://github.com/lyftium/drawing-review-service) | FastAPI / K8s Serving | Deployed & checked on `Kind`; token recall `0.94` vs. defect check pass `0.83` (`< 0.95` target, synthetic stubs) | [Demo](https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md) · [Evidence](https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md) |
 | [`vllm-serving-benchmark-t4`](https://github.com/lyftium/vllm-serving-benchmark-t4) | LLM Inference (`2×T4`) | On `Qwen2.5-1.5B-Instruct`, `AWQ` hits `1.61×` `fp16` throughput at `bs=1` and drops to `0.50×` at `128` concurrent sequences | [Demo](https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md) · [Kaggle](https://www.kaggle.com/code/lyftium/vllm-serving-benchmark-t4) |
-| [`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack) | AI Automation / K8s | Approval-gated MCP tool loop on `Kind` with key-hash auth, per-replica quotas & failover (mock LLM backend) | [Demo](https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md) |
+| [`yolo-onnx-edge-benchmark`](https://github.com/lyftium/yolo-onnx-edge-benchmark) | Edge CV / ONNX INT8 | `YOLO11n` on M1 Pro: `CoreML` hits `4.55×` (`170.3 FPS` at `320²`, IoU `0.997`); dynamic `INT8` cuts size `3.5×` (`2.89 MB`) without ARM latency gain | [Code](https://github.com/lyftium/yolo-onnx-edge-benchmark) · [Results](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/edge_benchmark.json) |
+| [`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack) | AI Automation / K8s | Hardened K8s (`Kind`) gateway (`+1.65 ms` p50, SSE relay `+16.1→+7.78 ms` / `401 req/s`), `isa_atmosphere` tool & approval-gated MCP loop | [Demo](https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md) |
 
 ## 1. Research scope & methodology
 
@@ -92,9 +94,13 @@ Benchmarked `vLLM` (`AWQ` 4-bit vs. `fp16`, tensor parallelism, prefix caching) 
   <br /><sub><b>Figure 3:</b> (A) AWQ throughput inversion under concurrency on <code>2×T4</code>; (B) extraction token recall vs. downstream rule check pass rate on the deterministic CPU harness.</sub>
 </p>
 
-### 2.4 `agent-gateway-stack`: approval-gated AI automation & tool gateway ([repo](https://github.com/lyftium/agent-gateway-stack))
+### 2.4 `yolo-onnx-edge-benchmark`: ONNX Runtime FP32 / INT8 PTQ / CoreML edge latency & parity ([repo](https://github.com/lyftium/yolo-onnx-edge-benchmark))
 
-OpenAI-compatible FastAPI gateway deployed and tested on local Kubernetes (`Kind`) with key-hash authentication, per-replica rate quotas, upstream failover, and an approval-gated MCP tool-calling loop for human-in-the-loop automation workflows (verified against a deterministic mock LLM backend; [demo](https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md)).
+Reproducible edge-deployment benchmark for `YOLO11n` across `640×640` and `320×320` measuring artifact footprint, `p50`/`p95` latency, `FPS`, raw head cosine similarity, and class-aware NMS box-IoU parity against PyTorch FP32 (`results/edge_benchmark.json`). On Apple M1 Pro (4 threads), ONNX Runtime CPU FP32 reaches `1.65×–2.06×` speedup (`mean IoU = 1.0000`) and `CoreML` offload (`314/320` nodes) reaches **`4.55×`** (`58.7 FPS` at `640²`, **`170.3 FPS`** at `320²`, `mean IoU ≥ 0.9966`). Dynamic `INT8` PTQ cuts model size **`3.5×–3.6×`** (`2.89 MB` / `2.77 MB`) but yields no latency win at `640²` (`p95` regresses `48.2→62.4 ms`) and runs `6.6%` slower at `320²`—demonstrating why static QDQ calibration or TensorRT is needed for INT8 latency gains on Conv-heavy detectors.
+
+### 2.5 `agent-gateway-stack`: approval-gated AI automation & hardened K8s tool gateway ([repo](https://github.com/lyftium/agent-gateway-stack))
+
+OpenAI-compatible FastAPI gateway + bounded MCP tool-calling agent (including aerospace `isa_atmosphere` and `tolerance_stackup` tools) deployed on local Kubernetes (`Kind`) with non-root/read-only rootfs/seccomp hardening, SHA-256 key-hash auth, per-replica quotas, failover, and an accept-once approval boundary. Measured overhead on M1 Pro against an instant mock: **`+1.65 ms`** p50 at concurrency 1, and replacing JSON SSE re-serialization with zero-parse byte forwarding cut concurrency-8 streaming overhead from **`+16.1 ms` → `+7.78 ms`** while lifting throughput **`206 → 401 req/s`** ([demo](https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md)).
 
 ## 3. Other repos
 
@@ -108,7 +114,7 @@ OpenAI-compatible FastAPI gateway deployed and tested on local Kubernetes (`Kind
 |---|---|
 | **CAD & 3D** | `STEP AP242`, `3DXML`, `CATIA V5 R21`, `ENOVIA SmarTeam`, `SolidCraft (Rust B-Rep)`, `CadQuery`, `PyMuPDF`, `ezdxf`, `ASME Y14.5 / AS9102 Rev C` |
 | **Vision & ML** | `PyTorch`, `Ultralytics YOLO`, `OpenCV`, `LLaVA`, `PEFT (LoRA)`, `ChatML SFT`, `Active Learning` |
-| **Serving & Infra** | `vLLM (AWQ / TP)`, `FastAPI`, `Docker`, `Kubernetes (Kind)`, `MCP (82 tools)`, `GitHub Actions CI` |
+| **Serving & Infra** | `ONNX Runtime (FP32 / INT8 / CoreML)`, `vLLM (AWQ / TP)`, `FastAPI`, `Docker`, `Kubernetes (Kind)`, `MCP (82 tools)`, `GitHub Actions CI` |
 | **Evaluation** | `SHA-256 Group Splits`, `Hard-Negative Mining`, `Per-Class AP Diagnostics`, `CI Contract Gates`, `scikit-learn` |
 
 All public repos and figures run on open fixtures (**NASA GSFC**, **NIST STEP AP242**, **Open Bandit Dataset**, synthetic harnesses).
