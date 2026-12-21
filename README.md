@@ -6,6 +6,7 @@
 
 <p>
   <img alt="Python" src="https://img.shields.io/badge/Python-0D1117?style=for-the-badge&logo=python&logoColor=00F0FF" />
+  <img alt="C++17" src="https://img.shields.io/badge/C%2B%2B17-0D1117?style=for-the-badge&logo=cplusplus&logoColor=38BDF8" />
   <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-0D1117?style=for-the-badge&logo=pytorch&logoColor=EE4C2C" />
   <img alt="OpenCV / YOLO" src="https://img.shields.io/badge/OpenCV%20%2F%20YOLO-0D1117?style=for-the-badge&logo=opencv&logoColor=00F0FF" />
   <img alt="ONNX Runtime / INT8" src="https://img.shields.io/badge/ONNX%20Runtime%20%2F%20INT8-0D1117?style=for-the-badge&logo=onnx&logoColor=00FF9D" />
@@ -31,14 +32,14 @@ Open to **AI Automation Engineer**, **Computer Vision / Applied AI Engineer**, *
 | **Classical + Deep Computer Vision** | `PyTorch`, `Ultralytics YOLO` (`v27`, `YOLO11n`), `OpenCV` & vector geometry fusion, custom visual inspection UIs, dataset curation, synthetic-vs-real domain-shift audits, `hard_negatives.jsonl`, per-class AP diagnostics |
 | **AI Agents, Internal Tooling & PLM/APIs** | `82` MCP tools, approval-gated agent/tool gateways (`agent-gateway-stack`), `ENOVIA SmarTeam` PLM & `CATIA V5 R21` COM/API sync, local-first zero-cloud web apps, HITL `TP/FP` verification loops |
 | **Aerospace CAD, 3D B-Rep & Metrology** | `CATIA V5 R21` (`.CATScript` skeletons), `STEP AP242`, `.3dxml`, Rust `SolidCraft` B-Rep, `CadQuery`, `600+` `ASME Y14.5 / AS9102 Rev C` checks (Forms 1–3, Delta FAIR, redline PDF) |
-| **MLOps, Registry & Quantization** | Model lifecycle registry (`sandbox_rejected` → `candidate_verified`, `config_sha256` CI drift gate), `ONNX Runtime` (Mixed `INT8 QDQ` FP32 head, `CoreML` `233 FPS` + `0.19 ms` Kalman tracker), `vLLM` (`AWQ` / `TP`), `LoRA` lineage, `Docker` / `K8s (Kind)` |
+| **MLOps, Registry & Quantization** | Model lifecycle registry (`sandbox_rejected` → `candidate_verified`, `config_sha256` CI drift gate), `ONNX Runtime` (Mixed `INT8 QDQ` FP32 head, `CoreML` `233 FPS`), `C++17` Kalman tracker (`0.88 µs/frame`, `218×` vs Python), `vLLM` (`AWQ` / `TP`), `Docker` / `K8s` |
 
 | Repo | Focus | Key result | Links |
 |---|---|---|---|
 | [`VERICAD`](https://github.com/lyftium/VERICAD) | 2D/3D CAD, PLM & Metrology | `YOLO v27` real-PDF `mAP@50 ≈ 0.80` (`n=14`, below `0.82` gate); `600+` `ASME Y14.5 / AS9102 Rev C` rules; `CATIA V5 R21` + `SmarTeam` P/N-only BOM reconciliation; `82` MCP tools | [Code](https://github.com/lyftium/VERICAD) · [Arch](https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md) · [Tour](https://lyftium.github.io/vericad.html) |
 | [`drawing-review-service`](https://github.com/lyftium/drawing-review-service) | FastAPI / K8s Serving | Deployed & checked on `Kind`; token recall `0.94` vs. defect check pass `0.83` (`< 0.95` target, synthetic stubs) | [Demo](https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md) · [Evidence](https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md) |
 | [`vllm-serving-benchmark-t4`](https://github.com/lyftium/vllm-serving-benchmark-t4) | LLM Inference (`2×T4`) | On `Qwen2.5-1.5B-Instruct`, `AWQ` hits `1.61×` `fp16` throughput at `bs=1` and drops to `0.50×` at `128` concurrent sequences | [Demo](https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md) · [Kaggle](https://www.kaggle.com/code/lyftium/vllm-serving-benchmark-t4) |
-| [`yolo-onnx-edge-benchmark`](https://github.com/lyftium/yolo-onnx-edge-benchmark) | Edge CV / Track / MLOps | Mixed `INT8 QDQ` (FP32 head) recovered `5/5` boxes (`2.46×–3.11×` CPU) where full QDQ collapsed (`0/5`); `CoreML` `233 FPS` + `0.19 ms` Kalman tracker; CI model registry (`yolo-edge-gate`) | [Code](https://github.com/lyftium/yolo-onnx-edge-benchmark) · [Registry](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/model_registry.json) |
+| [`yolo-onnx-edge-benchmark`](https://github.com/lyftium/yolo-onnx-edge-benchmark) | Edge CV / C++17 Track / MLOps | Mixed `INT8 QDQ` (FP32 head) recovered `5/5` boxes (`2.46×–3.11×` CPU) where full QDQ collapsed (`0/5`); `CoreML` `233 FPS`; `C++17` Kalman tracker **`0.88 µs/frame`** (`218×` vs Python, `0` ID switches); CI model registry | [Code](https://github.com/lyftium/yolo-onnx-edge-benchmark) · [Registry](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/model_registry.json) |
 | [`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack) | AI Automation / K8s | Hardened K8s (`Kind`) gateway (`+1.65 ms` p50, SSE relay `+16.1→+7.78 ms` / `401 req/s`), `isa_atmosphere` tool & approval-gated MCP loop | [Demo](https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md) |
 
 ## 1. Research scope & methodology
@@ -96,7 +97,7 @@ Benchmarked `vLLM` (`AWQ` 4-bit vs. `fp16`, tensor parallelism, prefix caching) 
 
 ### 2.4 `yolo-onnx-edge-benchmark`: Mixed-precision INT8 QDQ, CoreML & Kalman tracking ([repo](https://github.com/lyftium/yolo-onnx-edge-benchmark))
 
-Reproducible Detect + Track edge benchmark for `YOLO11n` (`640×640` and `320×320`) across 6 runtimes plus a 6-state constant-velocity Kalman + IoU multi-target tracker (`results/edge_benchmark.json`). Full-graph MinMax Static `INT8 QDQ` cut CPU latency `3.13×` (`24.4 ms`) with `cosine_sim = 0.9984`, yet collapsed box/confidence decoding to **`0/5` detections** by quantizing the DFL head. Excluding the 84 `/model.23/` Detect/DFL head nodes in FP32 recovered **`5/5` detections** (`mean IoU = 0.9707` at `640²`, `0.9654` at `320²`) at **`2.46×–3.11×` CPU speedup** (`32.2` / `112.0 FPS`, `4.2 MB`). `CoreML` offload (`314/320` nodes) hits **`232.9 FPS`** at `320²` (`4.29 ms`), and the Kalman+IoU tracker adds **`0.191 ms/frame`** with **`0` ID switches** across a 3-frame occlusion dropout. An automated CI promotion gate (`yolo-edge-gate` → [`results/model_registry.json`](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/model_registry.json)) hashes code/hardware/config (`config_sha256`) and blocks full-graph QDQ in `sandbox_rejected` while promoting the 4 parity-verified variants to `candidate_verified`.
+Reproducible Detect + Track edge benchmark for `YOLO11n` (`640×640` and `320×320`) across 6 runtimes plus a 6-state constant-velocity Kalman + IoU multi-target tracker (`results/edge_benchmark.json`). Full-graph MinMax Static `INT8 QDQ` cut CPU latency `3.13×` (`24.4 ms`) with `cosine_sim = 0.9984`, yet collapsed box/confidence decoding to **`0/5` detections** by quantizing the DFL head. Excluding the 84 `/model.23/` Detect/DFL head nodes in FP32 recovered **`5/5` detections** (`mean IoU = 0.9707` at `640²`, `0.9654` at `320²`) at **`2.46×–3.11×` CPU speedup** (`32.2` / `112.0 FPS`, `4.2 MB`). `CoreML` offload (`314/320` nodes) hits **`232.9 FPS`** at `320²` (`4.29 ms`), and the 6-state Kalman+IoU tracker runs in `191 µs/frame` in Python/NumPy and **`0.875 µs/frame`** (**`218×`** faster, zero-heap-alloc header-only **`C++17 -O3`** compiled in CI with `-Wall -Wextra -Werror`) with **`0` ID switches** across a 3-frame occlusion dropout. An automated CI promotion gate (`yolo-edge-gate` → [`results/model_registry.json`](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/model_registry.json)) hashes code/hardware/config (`config_sha256`) and blocks full-graph QDQ in `sandbox_rejected` while promoting the 4 parity-verified variants to `candidate_verified`.
 
 <p align="center">
   <img alt="Figure 4: YOLO11n Edge Latency and Mixed-Precision INT8 QDQ Detection Recovery" src="https://raw.githubusercontent.com/lyftium/yolo-onnx-edge-benchmark/main/assets/edge-benchmark-chart.svg" width="100%" />
@@ -118,7 +119,7 @@ OpenAI-compatible FastAPI gateway + bounded MCP tool-calling agent (including ae
 | Layer | Tools |
 |---|---|
 | **CAD & 3D** | `STEP AP242`, `3DXML`, `CATIA V5 R21`, `ENOVIA SmarTeam`, `SolidCraft (Rust B-Rep)`, `CadQuery`, `PyMuPDF`, `ezdxf`, `ASME Y14.5 / AS9102 Rev C` |
-| **Vision & ML** | `PyTorch`, `Ultralytics YOLO`, `OpenCV`, `LLaVA`, `PEFT (LoRA)`, `ChatML SFT`, `Active Learning` |
+| **Vision & ML** | `Python`, `C++17`, `PyTorch`, `Ultralytics YOLO`, `OpenCV`, `Kalman Tracking`, `LLaVA`, `PEFT (LoRA)`, `ChatML SFT`, `Active Learning` |
 | **Serving & Infra** | `ONNX Runtime (FP32 / INT8 / CoreML)`, `vLLM (AWQ / TP)`, `FastAPI`, `Docker`, `Kubernetes (Kind)`, `MCP (82 tools)`, `GitHub Actions CI` |
 | **Evaluation** | `SHA-256 Group Splits`, `Hard-Negative Mining`, `Per-Class AP Diagnostics`, `CI Contract Gates`, `scikit-learn` |
 
