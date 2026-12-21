@@ -21,9 +21,16 @@
 
 ## About me
 
-Applied AI engineer and data scientist (Liora / Mines Paris - PSL). I build 2D/3D CAD vision tools, benchmark GPU LLM serving, and test off-policy estimators on logged data.
+**Applied AI Engineer for CAD & 2D/3D Geometric Systems** (Liora / Mines Paris - PSL). I build neuro-symbolic perception pipelines for aerospace and mechanical drawings, live `CATIA V5` / `STEP AP242` / Rust B-Rep integrations, and reproducible ML evaluation harnesses.
 
-Open to **Applied AI Engineer** (Computer Vision, CAD, Industrial ML), **Data Scientist**, and **ML Systems Engineer** roles (CDI or freelance, Europe / remote).
+Targeting **Applied AI Engineer (CAD / PLM / Geometric AI / Industrial CV)** and **ML Systems Engineer** roles (CDI or freelance, Europe / remote).
+
+| Domain | Capabilities & Tooling |
+|---|---|
+| **2D Drawing Perception** | `YOLO v27`, `PyMuPDF` vector parsing, classical OCR, GD&T FCF / datum / `STA/WL/BL` frame & balloon extraction |
+| **3D B-Rep, CAD & PLM** | `STEP AP242`, `.3dxml`, `CATIA V5 R21` COM / `.CATScript` skeletons, Rust `SolidCraft` B-Rep, `CadQuery`, `ENOVIA SmarTeam` part-number-only BOM reconciliation |
+| **Deterministic Metrology** | `600+` `ASME Y14.5 / ISO / AS9102 Rev C` checks (Forms 1–3, Delta FAIR, ballooned/redline PDF), `B14-NL-MM` notes, `DFM`, `Drawing Set Search` |
+| **ML Systems & Eval** | `document_sha256` leak-free active learning (`vericad-compile`), `LoRA / PEFT`, `vLLM` (`AWQ / TP`), `FastAPI / K8s`, `82` MCP tools |
 
 | Repo | Focus | Key result | Links |
 |---|---|---|---|
