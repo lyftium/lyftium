@@ -21,16 +21,16 @@
 
 ## About me
 
-**Applied AI Engineer for CAD & 2D/3D Geometric Systems** (Liora / Mines Paris - PSL). I build neuro-symbolic perception pipelines for aerospace and mechanical drawings, live `CATIA V5` / `STEP AP242` / Rust B-Rep integrations, and reproducible ML evaluation harnesses.
+**Applied AI Engineer (CAD / 2D–3D Vision) & Data Scientist** (Liora / Mines Paris - PSL). I build neuro-symbolic perception pipelines for aerospace and mechanical drawings, live `CATIA V5` / `STEP AP242` / Rust B-Rep integrations, GPU serving benchmarks, and statistically rigorous ML evaluation harnesses.
 
-Targeting **Applied AI Engineer (CAD / PLM / Geometric AI / Industrial CV)** and **ML Systems Engineer** roles (CDI or freelance, Europe / remote).
+Open to **Applied AI Engineer (CAD / PLM / Geometric AI / Industrial CV)**, **Data Scientist (Statistical ML, Off-Policy Evaluation & Experimentation)**, and **ML Systems Engineer** roles (CDI or freelance, Europe / remote).
 
 | Domain | Capabilities & Tooling |
 |---|---|
 | **2D Drawing Perception** | `YOLO v27`, `PyMuPDF` vector parsing, classical OCR, GD&T FCF / datum / `STA/WL/BL` frame & balloon extraction |
 | **3D B-Rep, CAD & PLM** | `STEP AP242`, `.3dxml`, `CATIA V5 R21` COM / `.CATScript` skeletons, Rust `SolidCraft` B-Rep, `CadQuery`, `ENOVIA SmarTeam` part-number-only BOM reconciliation |
-| **Deterministic Metrology** | `600+` `ASME Y14.5 / ISO / AS9102 Rev C` checks (Forms 1–3, Delta FAIR, ballooned/redline PDF), `B14-NL-MM` notes, `DFM`, `Drawing Set Search` |
-| **ML Systems & Eval** | `document_sha256` leak-free active learning (`vericad-compile`), `LoRA / PEFT`, `vLLM` (`AWQ / TP`), `FastAPI / K8s`, `82` MCP tools |
+| **Data Science & Evaluation** | Off-policy evaluation (`DM / IPW / SNIPW / DR`) on `1.37M` logs, bootstrap confidence intervals, chronological & `document_sha256` leak-free splits, hard-negative mining, per-class error diagnostics |
+| **Metrology, Serving & MCP** | `600+` `ASME Y14.5 / AS9102 Rev C` checks (Forms 1–3, Delta FAIR, redline PDF), `LoRA / PEFT`, `vLLM` (`AWQ / TP`), `FastAPI / K8s`, `82` MCP tools |
 
 | Repo | Focus | Key result | Links |
 |---|---|---|---|
