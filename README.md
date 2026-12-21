@@ -21,23 +21,23 @@
 
 ## About me
 
-**Applied AI Engineer (CAD / 2D–3D Vision) & Data Scientist** (Liora / Mines Paris - PSL). I build neuro-symbolic perception pipelines for aerospace and mechanical drawings, live `CATIA V5` / `STEP AP242` / Rust B-Rep integrations, GPU serving benchmarks, and statistically rigorous ML evaluation harnesses.
+**Applied AI & Computer Vision Engineer · Data Scientist** (Liora / Mines Paris - PSL). I build local-first computer vision pipelines, AI automation & human-in-the-loop (HITL) verification workflows, live `CATIA V5` / `STEP AP242` / B-Rep CAD tools, and containerized GPU inference & MLOps pipelines.
 
-Open to **Applied AI Engineer (CAD / PLM / Geometric AI / Industrial CV)**, **Data Scientist (Statistical ML, Off-Policy Evaluation & Experimentation)**, and **ML Systems Engineer** roles (CDI or freelance, Europe / remote).
+Open to **Applied AI / Computer Vision Engineer**, **AI Automation / ML Engineer**, **MLOps**, and **Data Scientist** roles in **Aerospace, Defense, Robotics & CAD** (CDI or freelance, Europe / remote).
 
 | Domain | Capabilities & Tooling |
 |---|---|
-| **2D Drawing Perception** | `YOLO v27`, `PyMuPDF` vector parsing, classical OCR, GD&T FCF / datum / `STA/WL/BL` frame & balloon extraction |
-| **3D B-Rep, CAD & PLM** | `STEP AP242`, `.3dxml`, `CATIA V5 R21` COM / `.CATScript` skeletons, Rust `SolidCraft` B-Rep, `CadQuery`, `ENOVIA SmarTeam` part-number-only BOM reconciliation |
-| **Data Science & Evaluation** | Off-policy evaluation (`DM / IPW / SNIPW / DR`) on `1.37M` logs, bootstrap confidence intervals, chronological & `document_sha256` leak-free splits, hard-negative mining, per-class error diagnostics |
-| **Metrology, Serving & MCP** | `600+` `ASME Y14.5 / AS9102 Rev C` checks (Forms 1–3, Delta FAIR, redline PDF), `LoRA / PEFT`, `vLLM` (`AWQ / TP`), `FastAPI / K8s`, `82` MCP tools |
+| **Computer Vision & Dataset Curation** | `PyTorch`, `Ultralytics YOLO` (`v27`, `YOLO11n`), `OpenCV`, `PyMuPDF` vector parsing, synthetic-vs-real domain-shift audits, hard-negative mining (`hard_negatives.jsonl`), per-class AP & error diagnostics |
+| **AI Automation & HITL Workflows** | `82` MCP tools, approval-gated agent/tool gateways (`agent-gateway-stack`), local-first zero-cloud execution, inline `TP/FP` human verification loops, deterministic safety checks (`ASME Y14.5 / AS9102 Rev C`) |
+| **Aerospace CAD, 3D B-Rep & PLM** | `CATIA V5 R21` COM / `.CATScript` skeletons, `STEP AP242`, `.3dxml`, Rust `SolidCraft` B-Rep, `CadQuery`, `ENOVIA SmarTeam` part-number-only BOM reconciliation |
+| **Inference, MLOps & Serving** | `vLLM` (`AWQ` 4-bit quantization / `TP` latency-throughput regimes), `LoRA / PEFT` with artifact lineage & checkpoint resume, `FastAPI`, `Docker`, `Kubernetes (Kind)`, `document_sha256` leak-free splits, GitHub Actions CI |
 
 | Repo | Focus | Key result | Links |
 |---|---|---|---|
 | [`VERICAD`](https://github.com/lyftium/VERICAD) | 2D/3D CAD, PLM & Metrology | `YOLO v27` real-PDF `mAP@50 ≈ 0.80` (`n=14`, below `0.82` gate); `600+` `ASME Y14.5 / AS9102 Rev C` rules; `CATIA V5 R21` + `SmarTeam` P/N-only BOM reconciliation; `82` MCP tools | [Code](https://github.com/lyftium/VERICAD) · [Arch](https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md) · [Tour](https://lyftium.github.io/vericad.html) |
 | [`drawing-review-service`](https://github.com/lyftium/drawing-review-service) | FastAPI / K8s Serving | Deployed & checked on `Kind`; token recall `0.94` vs. defect check pass `0.83` (`< 0.95` target, synthetic stubs) | [Demo](https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md) · [Evidence](https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md) |
 | [`vllm-serving-benchmark-t4`](https://github.com/lyftium/vllm-serving-benchmark-t4) | LLM Inference (`2×T4`) | On `Qwen2.5-1.5B-Instruct`, `AWQ` hits `1.61×` `fp16` throughput at `bs=1` and drops to `0.50×` at `128` concurrent sequences | [Demo](https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md) · [Kaggle](https://www.kaggle.com/code/lyftium/vllm-serving-benchmark-t4) |
-| [`off-policy-bandit-evaluation`](https://github.com/lyftium/off-policy-bandit-evaluation) | Off-Policy Evaluation | `DM` vs. `IPW`/`SNIPW`/`DR` across `1.37M` Open Bandit logs; weighted CIs cover reference CTR where narrow `DM` CIs miss | [Demo](https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md) |
+| [`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack) | AI Automation / K8s | Approval-gated MCP tool loop on `Kind` with key-hash auth, per-replica quotas & failover (mock LLM backend) | [Demo](https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md) |
 
 ## 1. Research scope & methodology
 
