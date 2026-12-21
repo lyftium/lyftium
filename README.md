@@ -49,7 +49,7 @@ On the data and evaluation side, multi-sheet documents are split strictly by `do
 
 ### 2.1 `VERICAD`: 2D/3D CAD verification & active learning ([repo](https://github.com/lyftium/VERICAD))
 
-A neuro-symbolic workbench pairing `YOLO v27`, `PyMuPDF` vector extraction, classical OCR, and `STEP AP242` / `.3dxml` / Rust `SolidCraft` 3D B-Rep rendering with `600+` deterministic drafting checks and a pure-Python dataset compiler (`vericad-compile`). Production workflows cover live **`CATIA V5 R21` COM + `ENOVIA SmarTeam`** part-number-only BOM reconciliation (flattening internal CATIA Components), **Design Brief → `AS9102 Rev C` Forms 1–3 (`.xlsx`) / `Delta FAIR` / ballooned PDF / `.CATScript` & `SolidCraft` 3D skeletons**, multi-sheet **Drawing Set Search**, and a **SmartBox** Designer/Checker Accept/Reject & Redline PDF loop. On evaluated cohorts, `YOLO v27` (`KEEP_V27`) reaches `mAP@50 = 0.686` on train peak and `≈ 0.80` on frozen real PDFs (`n = 14`, held below the `0.82` promotion threshold). Mixing synthetic `CADSy` renders hurt real `FCF` precision and was rejected, `LLaVA v6` (`LoRA r = 64`) scored `F1 = 0.5827` (`n = 181`, below `0.70`), and `Donut` (`R-ARX-4`) was stopped in favor of vector + OCR extraction.
+A neuro-symbolic workbench pairing `YOLO v27`, `PyMuPDF` vector extraction, classical OCR, and `STEP AP242` / `.3dxml` / Rust `SolidCraft` 3D B-Rep rendering with `600+` deterministic drafting checks and a pure-Python dataset compiler (`vericad-compile`). Production workflows cover live **`CATIA V5 R21` COM + `ENOVIA SmarTeam`** part-number-only BOM reconciliation (flattening internal CATIA Components), **Design Brief → `AS9102 Rev C` Forms 1–3 (`.xlsx`) / `Delta FAIR` / ballooned PDF / `.CATScript` & `SolidCraft` 3D skeletons**, multi-sheet **Drawing Set Search**, and a **SmartBox** Designer/Checker Accept/Reject & Redline PDF loop. On evaluated cohorts, `YOLO v27` reaches `mAP@50 = 0.686` on train peak and `≈ 0.80` on frozen real PDFs (`n = 14`, held below the `0.82` promotion threshold). Mixing synthetic `CADSy` renders hurt real `FCF` precision and was rejected, `LLaVA v6` (`LoRA r = 64`) scored `F1 = 0.5827` (`n = 181`, below `0.70`), and `Donut` (`R-ARX-4`) was stopped in favor of vector + OCR extraction.
 
 <table>
   <tr>
@@ -92,15 +92,15 @@ Benchmarked `vLLM` (`AWQ` 4-bit vs. `fp16`, tensor parallelism, prefix caching) 
   <br /><sub><b>Figure 3:</b> (A) AWQ throughput inversion under concurrency on <code>2×T4</code>; (B) extraction token recall vs. downstream rule check pass rate on the deterministic CPU harness.</sub>
 </p>
 
-### 2.4 `off-policy-bandit-evaluation`: estimator coverage on `1.37M` logs ([repo](https://github.com/lyftium/off-policy-bandit-evaluation))
+### 2.4 `agent-gateway-stack`: approval-gated AI automation & tool gateway ([repo](https://github.com/lyftium/agent-gateway-stack))
 
-Evaluated Direct Method (`DM`), Inverse Propensity Weighting (`IPW`/`SNIPW`), and Doubly Robust (`DR`) estimators on `1.37M` Open Bandit Platform logs using chronological holdouts and bootstrap confidence intervals. Narrow `DM` intervals missed the reference CTR under model misspecification, while weighted and doubly-robust estimators kept coverage. Offline counterfactual estimates only, not online A/B lift ([demo](https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md)).
+OpenAI-compatible FastAPI gateway deployed and tested on local Kubernetes (`Kind`) with key-hash authentication, per-replica rate quotas, upstream failover, and an approval-gated MCP tool-calling loop for human-in-the-loop automation workflows (verified against a deterministic mock LLM backend; [demo](https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md)).
 
 ## 3. Other repos
 
 - **[`lora-finetune-recipe`](https://github.com/lyftium/lora-finetune-recipe)** : PyTorch + PEFT LoRA fine-tuning pipeline with checkpoint resume and artifact lineage; `0.80` EM few-shot vs. `0.97` EM adapter uses different prompt formatting and is flagged as unmatched ([demo](https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/DEMO.md)).
 - **[`road-damage-yolo-evaluation`](https://github.com/lyftium/road-damage-yolo-evaluation)** : `YOLO11n` detection probe (`mAP@50 = 0.526`, `n = 402` images) with per-class AP and error diagnostics; confidence thresholds were tuned on the evaluation split.
-- **[`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack)** : Tool-calling gateway tested on `Kind` with key-hash auth, per-replica quotas, and approval-gated MCP calls against a mock LLM backend ([demo](https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md)).
+- **[`off-policy-bandit-evaluation`](https://github.com/lyftium/off-policy-bandit-evaluation)** : Compared `DM`, `IPW`/`SNIPW`, and `DR` estimators on `1.37M` Open Bandit logs with chronological holdouts and bootstrap CIs; offline counterfactual estimates only, not online A/B lift ([demo](https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md)).
 
 ## 4. Stack
 
@@ -109,7 +109,7 @@ Evaluated Direct Method (`DM`), Inverse Propensity Weighting (`IPW`/`SNIPW`), an
 | **CAD & 3D** | `STEP AP242`, `3DXML`, `CATIA V5 R21`, `ENOVIA SmarTeam`, `SolidCraft (Rust B-Rep)`, `CadQuery`, `PyMuPDF`, `ezdxf`, `ASME Y14.5 / AS9102 Rev C` |
 | **Vision & ML** | `PyTorch`, `Ultralytics YOLO`, `OpenCV`, `LLaVA`, `PEFT (LoRA)`, `ChatML SFT`, `Active Learning` |
 | **Serving & Infra** | `vLLM (AWQ / TP)`, `FastAPI`, `Docker`, `Kubernetes (Kind)`, `MCP (82 tools)`, `GitHub Actions CI` |
-| **Evaluation** | `scikit-learn`, `DM / IPW / SNIPW / DR`, `Bootstrap CIs`, `SHA-256 Group Splits` |
+| **Evaluation** | `SHA-256 Group Splits`, `Hard-Negative Mining`, `Per-Class AP Diagnostics`, `CI Contract Gates`, `scikit-learn` |
 
 All public repos and figures run on open fixtures (**NASA GSFC**, **NIST STEP AP242**, **Open Bandit Dataset**, synthetic harnesses).
 
