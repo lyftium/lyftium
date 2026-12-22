@@ -20,6 +20,7 @@
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0D1117?style=for-the-badge&logo=fastapi&logoColor=009688" />
   <img alt="Docker" src="https://img.shields.io/badge/Docker-0D1117?style=for-the-badge&logo=docker&logoColor=2496ED" />
   <img alt="Kubernetes / Helm / ArgoCD" src="https://img.shields.io/badge/K8s%20%2F%20Helm%20%2F%20ArgoCD-0D1117?style=for-the-badge&logo=kubernetes&logoColor=326CE5" />
+  <img alt="MLflow" src="https://img.shields.io/badge/MLflow-0D1117?style=for-the-badge&logo=mlflow&logoColor=0194E2" />
   <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-0D1117?style=for-the-badge&logo=scikitlearn&logoColor=F7931E" />
 </p>
 
@@ -34,7 +35,7 @@ Open to **AI / GenAI Engineer**, **AI Automation Engineer**, **Computer Vision /
 | **Classical + Deep Computer Vision** | `PyTorch`, `Ultralytics YOLO` (`v27`, `YOLO11n`), `OpenCV` & vector geometry fusion, visual inspection & quality-control UIs, dataset curation, synthetic-vs-real domain-shift audits, `hard_negatives.jsonl`, per-class AP diagnostics |
 | **GenAI, AI Agents & PLM/APIs** | `Python` + strict `TypeScript` SDKs, technical-document & drawing search, `82` MCP tools, approval-gated LLM/agent gateways (`agent-gateway-stack`), `ENOVIA SmarTeam` PLM & `CATIA V5 R21` COM/API sync, HITL `TP/FP` loops |
 | **Aerospace CAD, 3D B-Rep & Metrology** | `CATIA V5 R21` (`.CATScript` skeletons), `STEP AP242`, `.3dxml`, Rust `SolidCraft` B-Rep, `CadQuery`, `600+` `ASME Y14.5 / AS9102 Rev C` checks (Forms 1–3, Delta FAIR, redline PDF) |
-| **MLOps, Registry & Quantization** | Model lifecycle registry (`sandbox_rejected` → `candidate_verified`, `config_sha256` CI drift gate), `ONNX Runtime` (Mixed `INT8 QDQ` FP32 head, `CoreML` `233 FPS`), `C++17` / `Rust` Kalman tracker (`0.88–0.92 µs/frame`, `209×–218×` vs Python), `vLLM` (`AWQ` / `TP`), `Docker` / `K8s` / `Helm` / `Argo CD` |
+| **MLOps, Registry & Quantization** | Model lifecycle registry (`sandbox_rejected` → `candidate_verified`, `config_sha256` CI drift gate, `MLflow` run export), `ONNX Runtime` (Mixed `INT8 QDQ` FP32 head, `CoreML` `233 FPS`), `C++17` / `Rust` Kalman tracker (`0.88–0.92 µs/frame`, `209×–218×` vs Python), `vLLM` (`AWQ` / `TP`), `Docker` / `K8s` / `Helm` / `Argo CD` |
 
 | Repo | Focus | Key result | Links |
 |---|---|---|---|
@@ -122,7 +123,7 @@ OpenAI-compatible FastAPI gateway + bounded MCP tool-calling agent (including ae
 |---|---|
 | **CAD & 3D** | `STEP AP242`, `3DXML`, `CATIA V5 R21`, `ENOVIA SmarTeam`, `SolidCraft (Rust B-Rep)`, `CadQuery`, `PyMuPDF`, `ezdxf`, `ASME Y14.5 / AS9102 Rev C` |
 | **Vision & ML** | `Python`, `C++17`, `Rust`, `PyTorch`, `Ultralytics YOLO`, `OpenCV`, `Kalman Tracking`, `LLaVA`, `PEFT (LoRA)`, `ChatML SFT`, `Active Learning` |
-| **Serving & Infra** | `ONNX Runtime (FP32 / INT8 / CoreML)`, `vLLM (AWQ / TP)`, `TypeScript (strict SDK)`, `FastAPI`, `Docker`, `Kubernetes / Helm / Argo CD`, `MCP (82 tools)`, `GitHub Actions CI` |
+| **Serving & Infra** | `ONNX Runtime (FP32 / INT8 / CoreML)`, `vLLM (AWQ / TP)`, `TypeScript (strict SDK)`, `FastAPI`, `MLflow`, `Docker`, `Kubernetes / Helm / Argo CD`, `MCP (82 tools)`, `GitHub Actions CI` |
 | **Evaluation** | `SHA-256 Group Splits`, `Hard-Negative Mining`, `Per-Class AP Diagnostics`, `CI Contract Gates`, `scikit-learn` |
 
 All public repos and figures run on open fixtures (**NASA GSFC**, **NIST STEP AP242**, **Open Bandit Dataset**, synthetic harnesses).
