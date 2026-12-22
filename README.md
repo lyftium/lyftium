@@ -32,7 +32,7 @@ Open to **AI / GenAI Engineer**, **AI Automation Engineer**, **Computer Vision /
 
 | Domain | Capabilities & Tooling |
 |---|---|
-| **Classical + Deep Computer Vision** | `PyTorch`, `Ultralytics YOLO` (`v27`, `YOLO11n`), `OpenCV` & vector geometry fusion, visual inspection & quality-control UIs, dataset curation, synthetic-vs-real domain-shift audits, `hard_negatives.jsonl`, per-class AP diagnostics |
+| **Classical + Deep Computer Vision** | `PyTorch`, `Ultralytics YOLO` (`v27`, `YOLO11n`), `OpenCV` & vector geometry fusion, VHR overlapping tiled small-object detection (`+25 pp` recall on `1920²`), visual inspection & NDT/quality-control UIs, dataset curation, `hard_negatives.jsonl`, per-class AP diagnostics |
 | **GenAI, AI Agents & PLM/APIs** | `Python` + strict `TypeScript` SDKs, technical-document & drawing search, `82` MCP tools, approval-gated LLM/agent gateways (`agent-gateway-stack`), `ENOVIA SmarTeam` PLM & `CATIA V5 R21` COM/API sync, HITL `TP/FP` loops |
 | **Aerospace CAD, 3D B-Rep & Metrology** | `CATIA V5 R21` (`.CATScript` skeletons), `STEP AP242`, `.3dxml`, Rust `SolidCraft` B-Rep, `CadQuery`, `600+` `ASME Y14.5 / AS9102 Rev C` checks (Forms 1–3, Delta FAIR, redline PDF) |
 | **MLOps, Registry & Quantization** | Model lifecycle registry (`sandbox_rejected` → `candidate_verified`, `config_sha256` CI drift gate, `MLflow` run export), `ONNX Runtime` (Mixed `INT8 QDQ` FP32 head, `CoreML` `233 FPS`), `C++17` / `Rust` Kalman tracker (`0.88–0.92 µs/frame`, `209×–218×` vs Python), `vLLM` (`AWQ` / `TP`), `Docker` / `K8s` / `Helm` / `Argo CD` |
