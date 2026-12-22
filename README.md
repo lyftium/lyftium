@@ -32,7 +32,7 @@ Data scientist et ingénieur IA · Paris · FR/EN · ouvert à un CDI.
 
 **Data Scientist & Applied AI Engineer** (Liora / Mines Paris - PSL). On 12 synthetic drawings, noisy CPU stubs in [`drawing-review-service`](https://github.com/lyftium/drawing-review-service) fail business-defect recall at `0.8333` versus the `0.95` gate. Prompt-matched LoRA three-shot exact match is base `0.8` versus adapter `0.96`. The gateway six-task real-model tool eval scored `6/6`; that is not a production tool-calling score. Open to **CDI** in Paris. Portfolio: [lyftium.github.io](https://lyftium.github.io).
 
-[`road-damage-yolo-evaluation`](https://github.com/lyftium/road-damage-yolo-evaluation): `YOLO11n` `mAP@50` `0.526` on `402` held-out images; the split is random by image and the same split tunes thresholds, so those threshold results are optimistic.
+[`road-damage-yolo-evaluation`](https://github.com/lyftium/road-damage-yolo-evaluation): `YOLO11n` `mAP@50` `0.526` on `402` held-out images; the 80/20 split is random by image and the same split tunes thresholds, so those threshold results are optimistic. Independent test ([`results/independent_test_summary.json`](https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/results/independent_test_summary.json)): `70/15/15` split, thresholds chosen on val only, test `mAP@50` `0.512` and `mAP@50-95` `0.219` on `302` images.
 
 [`off-policy-bandit-evaluation`](https://github.com/lyftium/off-policy-bandit-evaluation): On `1,374,327` uniform-random rounds, DM produced a narrow 95% bootstrap interval that missed the independently logged BTS click-through rate, while IPW, SNIPW, and DR intervals covered that logged rate; these are offline estimates only, not observed A/B lift.
 
@@ -47,7 +47,7 @@ Public notes also record LLM/RAG/agentic gateways, LoRA fine-tuning against a pr
 | Repo | Finding already on the live README | Limit already on the live README |
 |---|---|---|
 | [`drawing-review-service`](https://github.com/lyftium/drawing-review-service) | Noisy stubs pass `0.9419` detection recall, fail `0.8333` defect recall (gate `0.95`) | Stub CPU backends on 12 synthetic drawings |
-| [`road-damage-yolo-evaluation`](https://github.com/lyftium/road-damage-yolo-evaluation) | `YOLO11n` `mAP@50` `0.526` on `402` held-out images; manhole `0.731` / pothole `0.476` / crack `0.371` | Random image split; same split tunes thresholds; no independent test set |
+| [`road-damage-yolo-evaluation`](https://github.com/lyftium/road-damage-yolo-evaluation) | `YOLO11n` `mAP@50` `0.526` on `402` held-out images; manhole `0.731` / pothole `0.476` / crack `0.371`. Independent test `mAP@50` `0.512` and `mAP@50-95` `0.219` on `302` images | Random 80/20 image split; same split tunes thresholds. Independent `70/15/15` split; thresholds chosen on val only |
 | [`off-policy-bandit-evaluation`](https://github.com/lyftium/off-policy-bandit-evaluation) | On `1,374,327` uniform-random rounds, DM missed logged BTS CTR; IPW / SNIPW / DR covered it | Fashion logs; offline estimates, not A/B lift |
 | [`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack) | Six-task real-model tool eval `6/6`; mock overhead `+1.65 ms` p50 (c=1); hybrid RAG `1.00` R@1 on 24 passages / 20 queries | Tool eval n=6, one 1.5B CPU run; not a production tool-calling score; mock overhead; lexical RAG |
 | [`lora-finetune-recipe`](https://github.com/lyftium/lora-finetune-recipe) | Prompt-matched three-shot base EM `0.8`, adapter `0.96`; unprompted `0.0` vs `0.97`; schema `0.03` vs `0.04` | Synthetic; adapter weights not published; QLoRA 7B not run |
@@ -111,7 +111,7 @@ Neuro-symbolic workbench pairing `YOLO v27`, vector extraction, classical OCR, a
 ## 3. Other experiments & limits
 
 - **[`off-policy-bandit-evaluation`](https://github.com/lyftium/off-policy-bandit-evaluation):** On `1,374,327` uniform-random rounds, DM produced a narrow 95% bootstrap interval that missed the independently logged BTS click-through rate. IPW, SNIPW, and DR intervals covered that logged rate. Offline estimates only, not observed A/B lift. ([Demo](https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md))
-- **[`road-damage-yolo-evaluation`](https://github.com/lyftium/road-damage-yolo-evaluation):** `YOLO11n` `mAP@50` `0.526` on `402` held-out images. Random image split; the same split tunes thresholds, so threshold results are optimistic.
+- **[`road-damage-yolo-evaluation`](https://github.com/lyftium/road-damage-yolo-evaluation):** `YOLO11n` `mAP@50` `0.526` on `402` held-out images. Random 80/20 image split; the same split tunes thresholds, so threshold results are optimistic. Independent test: `70/15/15` split, thresholds chosen on val only, test `mAP@50` `0.512` and `mAP@50-95` `0.219` on `302` images. ([Independent test summary](https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/results/independent_test_summary.json))
 
 Public fixtures only: synthetic harnesses, NASA GSFC, NIST STEP AP242, Open Bandit logs, and public road-damage images. No published adapter weights from the matched LoRA run, the six-task gateway tool eval is not a production tool-calling score, lexical (not neural) retrieval eval, and local Kind transcripts rather than a production cluster.
 
