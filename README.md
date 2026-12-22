@@ -2,9 +2,9 @@
   <img alt="Verification, Perception and Serving of Applied ML - lyftium arXiv cyberpunk CAD header" src="assets/cyber-arxiv-header.svg" width="100%" />
 </p>
 
-**Data scientist & AI engineer · Europe / Remote · FR/EN · open to CDI**
+**Data scientist & AI engineer · Paris · FR/EN · open to CDI**
 
-Data scientist et ingénieur IA · Europe / Remote · FR/EN · ouvert à un CDI.
+Data scientist et ingénieur IA · Paris · FR/EN · ouvert à un CDI.
 
 **Links:** [Portfolio](https://lyftium.github.io) · [`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack) · [`lora-finetune-recipe`](https://github.com/lyftium/lora-finetune-recipe) · [`vllm-serving-benchmark-t4`](https://github.com/lyftium/vllm-serving-benchmark-t4) · [`drawing-review-service`](https://github.com/lyftium/drawing-review-service) · [Kaggle](https://www.kaggle.com/lyftium) · FR / EN
 
@@ -30,20 +30,28 @@ Data scientist et ingénieur IA · Europe / Remote · FR/EN · ouvert à un CDI.
 
 ## About me
 
-**Data Scientist & Applied AI Engineer** (Liora / Mines Paris - PSL). Public notes lead with LLM/RAG/agentic gateways, LoRA fine-tuning against a prompted baseline, vLLM serving on `2×T4`, and a FastAPI drawing-review service with release gates, followed by edge quantization/MLOps, classical + deep computer vision, and aerospace CAD/PLM tooling. Open to **CDI** (Europe / Remote). Portfolio: [lyftium.github.io](https://lyftium.github.io).
+**Data Scientist & Applied AI Engineer** (Liora / Mines Paris - PSL). On 12 synthetic drawings, noisy CPU stubs in [`drawing-review-service`](https://github.com/lyftium/drawing-review-service) fail business-defect recall at `0.8333` versus the `0.95` gate. Open to **CDI** in Paris. Portfolio: [lyftium.github.io](https://lyftium.github.io).
 
-**Abstract.** Serving a model, scoring a fine-tune, retrieving grounded context, and checking engineering drawings each need a measured result and a stated limit. This profile puts four serving/LLM/MLOps repos first: an OpenAI-compatible gateway with allowlisted tools, approval stops, hybrid RAG evaluation, a strict TypeScript SDK, and Helm/Argo CD manifests; a LoRA recipe whose few-shot and adapter scores use different prompts; a one-run vLLM campaign on two Tesla T4 GPUs; and a FastAPI service whose noisy CPU stubs fail a business-defect gate. Edge quantization/tracking/MLflow, aerospace CAD/PLM verification, and offline policy evaluation follow.
+[`road-damage-yolo-evaluation`](https://github.com/lyftium/road-damage-yolo-evaluation): `YOLO11n` `mAP@50` `0.526` on `402` held-out images; the split is random by image and the same split tunes thresholds, so those threshold results are optimistic.
 
-**Keywords:** data science, applied AI, LLM gateway, RAG evaluation, tool calling, LoRA, vLLM, FastAPI, MLflow, ONNX INT8, Kubernetes, Helm, Argo CD
+[`off-policy-bandit-evaluation`](https://github.com/lyftium/off-policy-bandit-evaluation): On `1,374,327` uniform-random rounds, DM produced a narrow 95% bootstrap interval that missed the independently logged BTS click-through rate, while IPW, SNIPW, and DR intervals covered that logged rate; these are offline estimates only, not observed A/B lift.
+
+Public notes also record LLM/RAG/agentic gateways, LoRA fine-tuning against a prompted baseline, vLLM serving on `2×T4`, a FastAPI drawing-review service with release gates, edge quantization/MLOps, classical + deep computer vision, and aerospace CAD/PLM tooling.
+
+**Abstract.** Checking engineering drawings, scoring a detector, evaluating a logged policy, serving a model, scoring a fine-tune, and retrieving grounded context each need a measured result and a stated limit. This profile puts one drawing-review gate fail first: noisy CPU stubs on 12 synthetic drawings fail business-defect recall at `0.8333` versus `0.95`. A `YOLO11n` road-damage probe and an off-policy bandit note follow, then four serving/LLM/MLOps repos: an OpenAI-compatible gateway with allowlisted tools, approval stops, hybrid RAG evaluation, a strict TypeScript SDK, and Helm/Argo CD manifests; a LoRA recipe whose few-shot and adapter scores use different prompts; a one-run vLLM campaign on two Tesla T4 GPUs; and the same FastAPI drawing-review harness. Edge quantization/tracking/MLflow and aerospace CAD/PLM verification follow.
+
+**Keywords:** data science, applied AI, computer vision, object detection, drawing review, off-policy evaluation, LLM gateway, RAG evaluation, tool calling, LoRA, vLLM, FastAPI, MLflow, ONNX INT8, Kubernetes, Helm, Argo CD
 
 ## 1. Selected work
 
 | Repo | Finding already on the live README | Limit already on the live README |
 |---|---|---|
+| [`drawing-review-service`](https://github.com/lyftium/drawing-review-service) | Noisy stubs pass `0.9419` detection recall, fail `0.8333` defect recall (gate `0.95`) | Stub CPU backends on 12 synthetic drawings |
+| [`road-damage-yolo-evaluation`](https://github.com/lyftium/road-damage-yolo-evaluation) | `YOLO11n` `mAP@50` `0.526` on `402` held-out images; manhole `0.731` / pothole `0.476` / crack `0.371` | Random image split; same split tunes thresholds; no independent test set |
+| [`off-policy-bandit-evaluation`](https://github.com/lyftium/off-policy-bandit-evaluation) | On `1,374,327` uniform-random rounds, DM missed logged BTS CTR; IPW / SNIPW / DR covered it | Fashion logs; offline estimates, not A/B lift |
 | [`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack) | Gateway `+1.65 ms` p50 (c=1) / SSE `401 req/s` (c=8); hybrid RAG `1.00` R@1/R@3 & `1.00` OOS refusal (`215 µs` p50); TS SDK; Helm/Argo CD | Mock LLM; lexical BM25+TF-IDF corpus (24 passages, 20 queries) |
 | [`lora-finetune-recipe`](https://github.com/lyftium/lora-finetune-recipe) | Few-shot base exact match `0.80`; LoRA adapter exact match `0.97` | Scores do not share a prompt; not a controlled adapter gain |
 | [`vllm-serving-benchmark-t4`](https://github.com/lyftium/vllm-serving-benchmark-t4) | `Qwen2.5-1.5B-Instruct` AWQ `1.61×` fp16 at 1 sequence and `0.50×` at 128 | One run per cell; not a cluster SLO |
-| [`drawing-review-service`](https://github.com/lyftium/drawing-review-service) | Noisy stubs pass `0.9419` detection recall, fail `0.8333` defect recall (gate `0.95`) | Stub CPU backends on 12 synthetic drawings |
 | [`yolo-onnx-edge-benchmark`](https://github.com/lyftium/yolo-onnx-edge-benchmark) | Mixed INT8 QDQ (FP32 head) `5/5` boxes (`2.46×-3.11×`); CoreML `233 FPS`; VHR tiled `+25 pp`; C++17 `0.88 µs` / Rust `0.92 µs`; MLflow 17-run export | Single-image calibration; KD `+0.17 pp` capacity gap |
 | [`VERICAD`](https://github.com/lyftium/VERICAD) | `CATIA V5 R21` + `SmarTeam` P/N-only BOM; `STEP AP242`; `600+` `ASME Y14.5 / AS9102` checks; `YOLO v27` real-PDF `mAP@50 ≈ 0.80` | Held below `0.82` promotion gate (`n=14`); `LLaVA v6` `F1=0.5827` |
 
