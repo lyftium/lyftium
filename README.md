@@ -2,53 +2,62 @@
   <img alt="Verification, Perception and Serving of Applied ML - lyftium arXiv cyberpunk CAD header" src="assets/cyber-arxiv-header.svg" width="100%" />
 </p>
 
-**Data scientist & AI engineer · Paris · FR/EN · open to CDI**
+**Data scientist & AI engineer · Europe / Remote · FR/EN · open to CDI**
 
-Data scientist et ingénieur IA · Paris · FR/EN · ouvert à un CDI.
+Data scientist et ingénieur IA · Europe / Remote · FR/EN · ouvert à un CDI.
 
 **Links:** [Portfolio](https://lyftium.github.io) · [`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack) · [`lora-finetune-recipe`](https://github.com/lyftium/lora-finetune-recipe) · [`vllm-serving-benchmark-t4`](https://github.com/lyftium/vllm-serving-benchmark-t4) · [`drawing-review-service`](https://github.com/lyftium/drawing-review-service) · [Kaggle](https://www.kaggle.com/lyftium) · FR / EN
 
 <p>
   <img alt="Python" src="https://img.shields.io/badge/Python-0D1117?style=for-the-badge&logo=python&logoColor=00F0FF" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-0D1117?style=for-the-badge&logo=typescript&logoColor=3178C6" />
+  <img alt="C++17" src="https://img.shields.io/badge/C%2B%2B17-0D1117?style=for-the-badge&logo=cplusplus&logoColor=38BDF8" />
+  <img alt="Rust" src="https://img.shields.io/badge/Rust-0D1117?style=for-the-badge&logo=rust&logoColor=DEA584" />
   <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-0D1117?style=for-the-badge&logo=pytorch&logoColor=EE4C2C" />
+  <img alt="OpenCV / YOLO" src="https://img.shields.io/badge/OpenCV%20%2F%20YOLO-0D1117?style=for-the-badge&logo=opencv&logoColor=00F0FF" />
+  <img alt="ONNX Runtime / INT8" src="https://img.shields.io/badge/ONNX%20Runtime%20%2F%20INT8-0D1117?style=for-the-badge&logo=onnx&logoColor=00FF9D" />
+  <img alt="STEP AP242 / B-Rep" src="https://img.shields.io/badge/STEP%20AP242%20%2F%20B--Rep-0D1117?style=for-the-badge&logoColor=FFD21E" />
+  <img alt="CATIA V5 / 3DXML" src="https://img.shields.io/badge/CATIA%20V5%20%2F%203DXML-0D1117?style=for-the-badge&logoColor=00F0FF" />
   <img alt="LoRA / PEFT" src="https://img.shields.io/badge/LoRA%20%2F%20PEFT-0D1117?style=for-the-badge&logo=huggingface&logoColor=FFD21E" />
   <img alt="vLLM" src="https://img.shields.io/badge/vLLM-0D1117?style=for-the-badge&logo=lightning&logoColor=00F0FF" />
+  <img alt="MCP · 82 Tools" src="https://img.shields.io/badge/MCP%20%C2%B7%2082%20Tools-0D1117?style=for-the-badge&logoColor=00FF9D" />
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0D1117?style=for-the-badge&logo=fastapi&logoColor=009688" />
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-0D1117?style=for-the-badge&logo=typescript&logoColor=3178C6" />
   <img alt="Docker" src="https://img.shields.io/badge/Docker-0D1117?style=for-the-badge&logo=docker&logoColor=2496ED" />
   <img alt="Kubernetes / Helm / ArgoCD" src="https://img.shields.io/badge/K8s%20%2F%20Helm%20%2F%20ArgoCD-0D1117?style=for-the-badge&logo=kubernetes&logoColor=326CE5" />
+  <img alt="MLflow" src="https://img.shields.io/badge/MLflow-0D1117?style=for-the-badge&logo=mlflow&logoColor=0194E2" />
   <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-0D1117?style=for-the-badge&logo=scikitlearn&logoColor=F7931E" />
-  <img alt="OpenCV / YOLO" src="https://img.shields.io/badge/OpenCV%20%2F%20YOLO-0D1117?style=for-the-badge&logo=opencv&logoColor=00F0FF" />
 </p>
 
 ## About me
 
-I work as a **data scientist and AI engineer** in Paris. Public notes cover tool-calling gateways, LoRA fine-tuning against a prompted baseline, vLLM serving on `2×T4`, and a FastAPI drawing-review service with release gates. Each finding below is copied from the live repository README, with the limit already published there. Open to **CDI**. Portfolio: [lyftium.github.io](https://lyftium.github.io).
+**Data Scientist & Applied AI Engineer** (Liora / Mines Paris - PSL). Public notes lead with LLM/RAG/agentic gateways, LoRA fine-tuning against a prompted baseline, vLLM serving on `2×T4`, and a FastAPI drawing-review service with release gates, followed by edge quantization/MLOps, classical + deep computer vision, and aerospace CAD/PLM tooling. Open to **CDI** (Europe / Remote). Portfolio: [lyftium.github.io](https://lyftium.github.io).
 
-**Abstract.** Serving a model, scoring a fine-tune, and handing over a drawing-review workflow each need a measured result and a stated limit. This profile note puts four public repositories first: an OpenAI-compatible gateway with an allowlisted tool loop and an approval stop; a LoRA recipe whose few-shot and adapter scores use different prompts; a one-run vLLM campaign on two Tesla T4 GPUs; and a FastAPI service whose noisy CPU stubs fail a business-defect gate. CAD verification, edge vision, and offline policy evaluation follow as a catalogue.
+**Abstract.** Serving a model, scoring a fine-tune, retrieving grounded context, and checking engineering drawings each need a measured result and a stated limit. This profile puts four serving/LLM/MLOps repos first: an OpenAI-compatible gateway with allowlisted tools, approval stops, hybrid RAG evaluation, a strict TypeScript SDK, and Helm/Argo CD manifests; a LoRA recipe whose few-shot and adapter scores use different prompts; a one-run vLLM campaign on two Tesla T4 GPUs; and a FastAPI service whose noisy CPU stubs fail a business-defect gate. Edge quantization/tracking/MLflow, aerospace CAD/PLM verification, and offline policy evaluation follow.
 
-**Keywords:** data science, AI engineering, tool calling, LoRA, vLLM, FastAPI, evaluation gates, Kubernetes
+**Keywords:** data science, applied AI, LLM gateway, RAG evaluation, tool calling, LoRA, vLLM, FastAPI, MLflow, ONNX INT8, Kubernetes, Helm, Argo CD
 
 ## 1. Selected work
 
 | Repo | Finding already on the live README | Limit already on the live README |
 |---|---|---|
-| [`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack) | At concurrency 1 the gateway added `1.65 ms` p50 (non-stream) over an instant mock | Mock LLM; no real-model tool-calling accuracy |
+| [`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack) | Gateway `+1.65 ms` p50 (c=1) / SSE `401 req/s` (c=8); hybrid RAG `1.00` R@1/R@3 & `1.00` OOS refusal (`215 µs` p50); TS SDK; Helm/Argo CD | Mock LLM; lexical BM25+TF-IDF corpus (24 passages, 20 queries) |
 | [`lora-finetune-recipe`](https://github.com/lyftium/lora-finetune-recipe) | Few-shot base exact match `0.80`; LoRA adapter exact match `0.97` | Scores do not share a prompt; not a controlled adapter gain |
 | [`vllm-serving-benchmark-t4`](https://github.com/lyftium/vllm-serving-benchmark-t4) | `Qwen2.5-1.5B-Instruct` AWQ `1.61×` fp16 at 1 sequence and `0.50×` at 128 | One run per cell; not a cluster SLO |
-| [`drawing-review-service`](https://github.com/lyftium/drawing-review-service) | Noisy stubs fail business-defect recall `0.8333` (threshold `0.95`) | Stub CPU backends on 12 synthetic drawings |
+| [`drawing-review-service`](https://github.com/lyftium/drawing-review-service) | Noisy stubs pass `0.9419` detection recall, fail `0.8333` defect recall (gate `0.95`) | Stub CPU backends on 12 synthetic drawings |
+| [`yolo-onnx-edge-benchmark`](https://github.com/lyftium/yolo-onnx-edge-benchmark) | Mixed INT8 QDQ (FP32 head) `5/5` boxes (`2.46×-3.11×`); CoreML `233 FPS`; VHR tiled `+25 pp`; C++17 `0.88 µs` / Rust `0.92 µs`; MLflow 17-run export | Single-image calibration; KD `+0.17 pp` capacity gap |
+| [`VERICAD`](https://github.com/lyftium/VERICAD) | `CATIA V5 R21` + `SmarTeam` P/N-only BOM; `STEP AP242`; `600+` `ASME Y14.5 / AS9102` checks; `YOLO v27` real-PDF `mAP@50 ≈ 0.80` | Held below `0.82` promotion gate (`n=14`); `LLaVA v6` `F1=0.5827` |
 
-### 1.1 [`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack): gateway, allowlisted tools, approval stop
+### 1.1 [`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack): gateway, hybrid RAG eval, TS SDK & GitOps
 
-Two FastAPI services: an OpenAI-compatible gateway and an agent limited to typed, allowlisted tools. The agent stops on an approval-required call. Latency was measured on one Apple M1 Pro against an instant mock. At concurrency 1 the gateway added `1.65 ms` (non-stream; direct p50 `1.03 ms`, gateway p50 `2.67 ms`). These figures are overhead over an instant backend. They are not inference latency, cluster capacity, or tool-calling accuracy of a real model. The recorded cluster check is local Kind with that mock. ([Demo](https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md) · [Evidence](https://github.com/lyftium/agent-gateway-stack/blob/main/docs/evidence/README.md))
+Two FastAPI services: an OpenAI-compatible gateway and a bounded MCP tool-calling agent with an approval stop (`awaiting_approval`) and canonical-JSON SHA-256 idempotency. Measured on one Apple M1 Pro against an instant mock: `+1.65 ms` p50 at concurrency 1 (non-stream), and zero-parse SSE byte forwarding cut concurrency-8 overhead `+16.1 ms` → `+7.78 ms` (`401 req/s`). Includes a read-only `search_engineering_docs` hybrid Okapi BM25 + word/char-ngram TF-IDF (RRF) retriever reaching `1.00` R@1/R@3, `1.00` MRR@5/nDCG@5, and `1.00` out-of-scope refusal (`0.00` false citations, `215.0 µs` p50) over 24 reference passages and 20 labeled queries (calibrated after initial defaults `2.0`/`0.14` missed incidental overlaps), a zero-dep strict `TypeScript` SDK (`ts-client/`), and a hardened `Helm` chart + `Argo CD` GitOps manifest validated with `kubeconform -strict` in CI. Limits: mock LLM, no end-to-end LLM answer faithfulness, lexical rather than neural retrieval. ([Demo](https://github.com/lyftium/agent-gateway-stack/blob/main/docs/DEMO.md) · [RAG Eval](https://github.com/lyftium/agent-gateway-stack/blob/main/results/rag-eval.json) · [TS SDK](https://github.com/lyftium/agent-gateway-stack/tree/main/ts-client) · [Helm](https://github.com/lyftium/agent-gateway-stack/tree/main/deploy/charts/agent-gateway-stack))
 
 ### 1.2 [`lora-finetune-recipe`](https://github.com/lyftium/lora-finetune-recipe): LoRA recipe with a prompted baseline
 
-On one synthetic annotation-to-JSON task (100 held-out examples), few-shot prompting of `Qwen2.5-0.5B-Instruct` reached exact match `0.80`. A LoRA adapter reached exact match `0.97` and JSON validity `1.00`, but that adapter was scored unprompted, where the base model scored exact match `0.00`. The two scores share a test hash and greedy decoding; they do not share a prompt. They do not establish a controlled adapter gain. ([Demo](https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/DEMO.md) · [Prompted baseline](https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/prompted-baseline.md))
+On one synthetic annotation-to-JSON task (100 held-out examples), few-shot prompting of `Qwen2.5-0.5B-Instruct` reached exact match `0.80`. A LoRA adapter reached exact match `0.97` and JSON validity `1.00`, but was scored unprompted, where the base model scored exact match `0.00`. Same test hash and greedy decoding, different prompts: not a controlled adapter gain. Includes checkpoint resume and artifact lineage hashes. ([Demo](https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/DEMO.md) · [Prompted baseline](https://github.com/lyftium/lora-finetune-recipe/blob/main/docs/prompted-baseline.md))
 
 ### 1.3 [`vllm-serving-benchmark-t4`](https://github.com/lyftium/vllm-serving-benchmark-t4): AWQ concurrency inversion on `2×T4`
 
-One exploratory vLLM campaign on two Tesla T4 GPUs. For `Qwen2.5-1.5B-Instruct`, AWQ throughput was `1.61×` fp16 at one sequence (`85.0` versus `52.7` generated tokens/s) and `0.50×` fp16 at 128 sequences (`1,237.3` versus `2,485.1`). A separate 50-prompt exact-match check at 128 sequences scored `0.94` for AWQ and `0.98` for fp16. Each configuration was run once. ([Demo](https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md) · [Kaggle](https://www.kaggle.com/code/lyftium/vllm-serving-benchmark-t4))
+Exploratory vLLM campaign on two Tesla T4 GPUs. For `Qwen2.5-1.5B-Instruct`, AWQ throughput was `1.61×` fp16 at one sequence (`85.0` vs. `52.7` tok/s) and `0.50×` at 128 sequences (`1,237.3` vs. `2,485.1`). A separate 50-prompt exact-match check at 128 sequences scored `0.94` for AWQ and `0.98` for fp16. One run per cell. ([Demo](https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/docs/DEMO.md) · [Kaggle](https://www.kaggle.com/code/lyftium/vllm-serving-benchmark-t4))
 
 <p align="center">
   <img alt="Figure 1: Empirical regimes in vLLM quantization and proxy vs downstream defect evaluation" src="assets/cyber-benchmarks.svg" width="100%" />
@@ -57,13 +66,22 @@ One exploratory vLLM campaign on two Tesla T4 GPUs. For `Qwen2.5-1.5B-Instruct`,
 
 ### 1.4 [`drawing-review-service`](https://github.com/lyftium/drawing-review-service): FastAPI service and evaluation gates
 
-FastAPI service with pluggable inference backends, typed results, a reproducible evaluation harness, and container plus local Kubernetes packaging. The public evaluation uses 12 synthetic drawings and deterministic CPU stubs. Clean stubs pass every recorded release gate. Noisy stubs still pass detection recall (`0.9419` ≥ `0.9`) and OCR character error rate (`0.0233` ≤ `0.05`), and fail business-defect recall (`0.8333`, threshold `0.95`) and the clean-drawing false-alarm gate (`0.75`, threshold `0.1`). These figures test the harness. They are stub-backend results on synthetic pages. Service FastAPI de revue de plans (stubs CPU + Kind local), pas une mesure de qualité modèle réelle. ([Demo](https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md) · [Evidence](https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md))
+FastAPI service with pluggable inference backends, typed results, a reproducible evaluation harness, and container plus local Kubernetes (`Kind`) packaging. On 12 synthetic drawings with deterministic CPU stubs, noisy stubs still pass detection recall (`0.9419` ≥ `0.9`) and OCR CER (`0.0233` ≤ `0.05`), while failing business-defect recall (`0.8333`, threshold `0.95`) and the clean-drawing false-alarm gate (`0.75`, threshold `0.1`). Stub-backend harness results on synthetic pages, not real-model quality. ([Demo](https://github.com/lyftium/drawing-review-service/blob/main/docs/DEMO.md) · [Evidence](https://github.com/lyftium/drawing-review-service/blob/main/docs/evidence/README.md))
 
-## 2. CAD and vision catalogue
+## 2. Edge vision, MLOps & CAD catalogue
 
-### 2.1 [`VERICAD`](https://github.com/lyftium/VERICAD): 2D/3D CAD verification
+### 2.1 [`yolo-onnx-edge-benchmark`](https://github.com/lyftium/yolo-onnx-edge-benchmark): INT8 QDQ, VHR tiling, C++17/Rust tracking, KD & MLflow
 
-Neuro-symbolic workbench pairing `YOLO v27`, vector extraction, classical OCR, and `STEP AP242` / `.3dxml` / Rust `SolidCraft` B-Rep rendering with `600+` deterministic drafting checks and a pure-Python dataset compiler (`vericad-compile`). On evaluated cohorts, `YOLO v27` reaches train peak `mAP@50 ≈ 0.686` and `≈ 0.80` on a frozen real-PDF cohort (`n = 14`), held below the `0.82` promotion threshold. `LLaVA v6` (`LoRA`, `r = 64`) scored aggregate `F1 = 0.5827` (`n = 181`), held below the `0.70` pilot gate. `Donut` (`R-ARX-4`) was stopped in favor of vector + OCR extraction. ([Arch](https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md) · [Tour](https://lyftium.github.io/vericad.html))
+Full-graph MinMax Static INT8 QDQ scored `cosine_sim = 0.9984` at `640×640` while collapsing to `0/5` detections. Keeping the 84 Detect/DFL head nodes in FP32 recovered `5/5` detections (`mean IoU = 0.9707`) at `2.46×` CPU speedup (`3.11×` at `320²`; CoreML `232.9 FPS`). Overlapping VHR `640×640` tiling (`20%` overlap, cross-tile NMS) lifted `1920²` small-object recall from `75%` to `100%` (`+25 pp`, FP32). A 6-state Kalman+IoU tracker runs in `191 µs/frame` (Python/NumPy), `0.875 µs/frame` (`218×`, `C++17 -O3`), and `0.916 µs/frame` (`209×`, `Rust` `forbid(unsafe_code)`) with `0` ID switches through a 3-frame occlusion. A Teacher→Student KD ablation (`601K → 8.55K`, `70.3×` compression, `46.2×` ORT speedup at `35.5 µs`) reports a capacity-gap null result (`+0.17 pp` vs. scratch at `80.7%` retention). CI verifies a `config_sha256` model registry and a 17-run `MLflow` export (`yolo-edge-mlflow`). ([Code](https://github.com/lyftium/yolo-onnx-edge-benchmark) · [MLflow](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/mlflow_runs_export.json) · [Registry](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/model_registry.json))
+
+<p align="center">
+  <img alt="Figure 4: YOLO11n Edge Latency and Mixed-Precision INT8 QDQ Detection Recovery" src="assets/edge-benchmark-chart.svg" width="100%" />
+  <br /><sub><b>Figure 4:</b> <code>YOLO11n</code> latency across CPU FP32, mixed INT8 QDQ, CoreML, and Python/C++17/Rust Kalman tracking budgets.</sub>
+</p>
+
+### 2.2 [`VERICAD`](https://github.com/lyftium/VERICAD): 2D/3D CAD, PLM & metrology verification
+
+Neuro-symbolic workbench pairing `YOLO v27`, vector extraction, classical OCR, and `STEP AP242` / `.3dxml` / Rust `SolidCraft` B-Rep rendering with `600+` `ASME Y14.5 / AS9102 Rev C` checks, live `CATIA V5 R21` COM + `ENOVIA SmarTeam` part-number-only BOM reconciliation, and a pure-Python dataset compiler (`vericad-compile`). On evaluated cohorts, `YOLO v27` reaches train peak `mAP@50 ≈ 0.686` and `≈ 0.80` on frozen real PDFs (`n = 14`, held below the `0.82` gate). `LLaVA v6` (`LoRA r = 64`) scored `F1 = 0.5827` (`n = 181`, below `0.70`). `Donut` (`R-ARX-4`) was stopped in favor of vector + OCR extraction. ([Arch](https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md) · [Tour](https://lyftium.github.io/vericad.html))
 
 <table>
   <tr>
@@ -82,23 +100,12 @@ Neuro-symbolic workbench pairing `YOLO v27`, vector extraction, classical OCR, a
   </tr>
 </table>
 
-### 2.2 [`yolo-onnx-edge-benchmark`](https://github.com/lyftium/yolo-onnx-edge-benchmark): mixed-precision INT8 QDQ
-
-Full-graph MinMax Static INT8 QDQ scored `cosine_sim = 0.9984` at `640×640` while collapsing box decoding to `0/5` detections. Keeping the Detect/DFL head in FP32 recovered `5/5` detections (`mean IoU = 0.9707` at `640²`) at `2.46×` speedup over PyTorch CPU. Calibration uses augmentations of a single image; a production INT8 release needs a larger calibration set. ([Code](https://github.com/lyftium/yolo-onnx-edge-benchmark) · [Registry](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/model_registry.json))
-
-<p align="center">
-  <img alt="Figure 4: YOLO11n Edge Latency and Mixed-Precision INT8 QDQ Detection Recovery" src="assets/edge-benchmark-chart.svg" width="100%" />
-  <br /><sub><b>Figure 4:</b> <code>YOLO11n</code> latency across CPU FP32, mixed INT8 QDQ, and CoreML, and why cosine similarity hides full-graph QDQ collapse.</sub>
-</p>
-
-## 3. Other repos
+## 3. Other experiments & limits
 
 - **[`off-policy-bandit-evaluation`](https://github.com/lyftium/off-policy-bandit-evaluation):** On `1,374,327` uniform-random rounds, DM produced a narrow 95% bootstrap interval that missed the independently logged BTS click-through rate. IPW, SNIPW, and DR intervals covered that logged rate. Offline estimates only, not observed A/B lift. ([Demo](https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/docs/DEMO.md))
-- **[`road-damage-yolo-evaluation`](https://github.com/lyftium/road-damage-yolo-evaluation):** `YOLO11n` `mAP@50` `0.526` on `402` held-out images. The split is random by image; the same held-out split is used for threshold tuning, so those threshold results are optimistic.
+- **[`road-damage-yolo-evaluation`](https://github.com/lyftium/road-damage-yolo-evaluation):** `YOLO11n` `mAP@50` `0.526` on `402` held-out images. Random image split; the same split tunes thresholds, so threshold results are optimistic.
 
-## 4. Limits
-
-Public fixtures only: synthetic harnesses, NASA GSFC, NIST STEP AP242, Open Bandit fashion logs, and public road-damage images. No public retrieval eval, no published adapter weights from the `0.97` LoRA run, and no real-model tool-calling accuracy on the gateway. Kind transcripts are local integration evidence.
+Public fixtures only: synthetic harnesses, NASA GSFC, NIST STEP AP242, Open Bandit logs, and public road-damage images. No published adapter weights from the `0.97` LoRA run, no real-model tool-calling accuracy on the gateway, lexical (not neural) retrieval eval, and local Kind transcripts rather than a production cluster.
 
 ---
 
