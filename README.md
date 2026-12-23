@@ -30,44 +30,48 @@ Data scientist et ingénieur IA · Paris · FR/EN · ouvert à un CDI.
 
 ## About me
 
-I work as a **Data Scientist & Applied AI Engineer** (Liora / Mines Paris - PSL) in Paris. Public work covers VERICAD and aerospace CAD verification, drawing review, computer vision, off-policy evaluation, LLM gateways, LoRA fine-tuning, vLLM serving, edge vision, and road-damage detection. Each published result keeps the limit already stated with it. Open to **CDI** in Paris. Portfolio: [lyftium.github.io](https://lyftium.github.io).
+I work as a **Data Scientist & Applied AI Engineer** (Liora / Mines Paris - PSL) in Paris. VERICAD runs drawing checks on aerospace and mechanical drawings, locally on premise. Public work also covers drawing review, computer vision, off-policy evaluation, LLM gateways, LoRA fine-tuning, vLLM serving, edge vision, and road-damage detection. Each published result keeps the limit already stated with it. Open to **CDI** in Paris. Portfolio: [lyftium.github.io](https://lyftium.github.io).
 
-**Abstract.** Verifying aerospace CAD, checking engineering drawings, scoring a detector, evaluating a logged policy, serving a model, scoring a fine-tune, and retrieving grounded context each need a measured result and a stated limit. The table and later sections keep those published figures and limits.
+**Abstract.** VERICAD runs drawing checks on aerospace and mechanical drawings locally on premise. Checking engineering drawings, scoring a detector, evaluating a logged policy, serving a model, scoring a fine-tune, and retrieving grounded context each need a measured result and a stated limit. The table and later sections keep those published figures and limits.
 
-**Keywords:** aerospace CAD verification, VERICAD, data science, applied AI, computer vision, object detection, drawing review, off-policy evaluation, LLM gateway, RAG evaluation, tool calling, LoRA, vLLM, FastAPI, MLflow, ONNX INT8, Kubernetes, Helm, Argo CD
+**Keywords:** VERICAD, drawing checks, aerospace drawings, mechanical drawings, on-prem, data science, applied AI, computer vision, object detection, drawing review, off-policy evaluation, LLM gateway, RAG evaluation, tool calling, LoRA, vLLM, FastAPI, MLflow, ONNX INT8, Kubernetes, Helm, Argo CD
 
-Public notes also record aerospace CAD/PLM tooling, LLM/RAG/agentic gateways, LoRA fine-tuning against a prompted baseline, vLLM serving on `2×T4`, a FastAPI drawing-review service with release gates, edge quantization/MLOps, classical + deep computer vision, and road-damage detection.
+Public notes also record local on-prem VERICAD drawing checks, LLM/RAG/agentic gateways, LoRA fine-tuning against a prompted baseline, vLLM serving on `2×T4`, a FastAPI drawing-review service with release gates, edge quantization/MLOps, classical + deep computer vision, and road-damage detection.
 
 ## 1. Selected work
 
 | Repo | Finding already on the live README | Limit already on the live README |
 |---|---|---|
-| [`VERICAD`](https://github.com/lyftium/VERICAD) | `CATIA V5 R21` + `SmarTeam` P/N-only BOM; `STEP AP242`; `600+` `ASME Y14.5 / AS9102` checks; `YOLO v27` real-PDF `mAP@50 ≈ 0.80`. NASA page-92 agent loop n=1, pass `0/1`. Merged rerun n=1, pass `0/1`: turn 1 copied `{"bbox":[0.10,0.20,0.40,0.55]}`; parser accepted that box; turn 2 returned item numbers `1`-`14`, not the 14 gold part numbers | Held below `0.82` promotion gate (`n=14`); `LLaVA v6` `F1=0.5827`. NASA loop is not a YOLO / LLaVA score and not a production CAD-agent score. Rerun is not a YOLO / LLaVA / NIST STEP / production CAD-agent score and does not rewrite the first `0/1` |
+| [`VERICAD`](https://github.com/lyftium/VERICAD) | Local on-prem drawing checks for aerospace and mechanical drawings. | Runs locally on premise. |
 | [`off-policy-bandit-evaluation`](https://github.com/lyftium/off-policy-bandit-evaluation) | On `1,374,327` uniform-random rounds, DM missed logged BTS CTR; IPW / SNIPW / DR covered it. SQL on the same logs: `random/all` CTR `0.0034693344`, `bts/all` CTR `0.0049532256` | Fashion logs; offline estimates, not A/B lift. SQL rates are descriptive log summaries |
 | [`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack) | Six-task real-model tool eval `6/6`; mock overhead `+1.65 ms` p50 (c=1); hybrid RAG `1.00` R@1 on 24 passages / 20 queries (lexical, tiny). SciFact n=300: `hybrid_rrf` R@1 `0.5267`, nDCG@10 `0.6561`. Review page at `http://localhost:8000/` is vanilla HTML/CSS/JS | Tool eval n=6, one 1.5B CPU run; not a production tool-calling score; mock overhead; lexical RAG. SciFact is ranking, not a production RAG score. Compose demo uses a keyword mock; approval records an intent and does not execute a job |
 | [`lora-finetune-recipe`](https://github.com/lyftium/lora-finetune-recipe) | Prompt-matched three-shot base EM `0.8`, adapter `0.96`; unprompted `0.0` vs `0.97`; schema `0.03` vs `0.04` | Synthetic; adapter weights not published; QLoRA 7B not run |
 | [`vllm-serving-benchmark-t4`](https://github.com/lyftium/vllm-serving-benchmark-t4) | Original 1.5B AWQ `1.61×` fp16 at 1 sequence and `0.50×` at 128; later Kaggle repeats `1.45×` to `1.52×` and `0.50×` to `0.51×` | Original cells one run; repeats are a separate campaign; not a cluster SLO |
-| [`yolo-onnx-edge-benchmark`](https://github.com/lyftium/yolo-onnx-edge-benchmark) | Mixed INT8 QDQ (FP32 head) `5/5` boxes (`2.46×-3.11×`); CoreML `233 FPS`; VHR tiled `+25 pp`; C++17 `0.88 µs` / Rust `0.92 µs`; MLflow 17-run export | Single-image calibration; KD `+0.17 pp` capacity gap |
+| [`yolo-onnx-edge-benchmark`](https://github.com/lyftium/yolo-onnx-edge-benchmark) | Full-graph INT8 QDQ `0/5` detections at `640×640`; mixed INT8 QDQ (FP32 head) `5/5` boxes (`2.46×-3.11×`); CoreML `232.88 FPS`; VHR tiled `+25 pp`; C++17 `0.88 µs` / Rust `0.92 µs`; MLflow 17-run export | Single-image calibration; KD `+0.17 pp` capacity gap |
 | [`drawing-review-service`](https://github.com/lyftium/drawing-review-service) | Noisy stubs pass `0.9419` detection recall, fail `0.8333` defect recall (gate `0.95`). Held-out tool-calling check `12/12` on n=12, seed 22: retrieved each drawing and called `apply_published_rules`. Tesseract 5.3.4 OCR CER `0.2045`, business-defect recall `0.5`, release gate Fail | Stub CPU backends on 12 synthetic drawings. Generator region text, not YOLO, OCR, or a VLM; not a production agent score. Tesseract used stub localization, not YOLO |
 | [`road-damage-yolo-evaluation`](https://github.com/lyftium/road-damage-yolo-evaluation) | `YOLO11n` `mAP@50` `0.526` on `402` held-out images; manhole `0.731` / pothole `0.476` / crack `0.371`. Independent test `mAP@50` `0.512` and `mAP@50-95` `0.219` on `302` images | Random 80/20 image split; same split tunes thresholds. Independent `70/15/15` split; thresholds chosen on val only |
 
-### 1.1 [`VERICAD`](https://github.com/lyftium/VERICAD): 2D/3D CAD, PLM & metrology verification
+### 1.1 [`VERICAD`](https://github.com/lyftium/VERICAD): local on-prem drawing checks
 
-Neuro-symbolic workbench pairing `YOLO v27`, vector extraction, classical OCR, and `STEP AP242` / `.3dxml` / Rust `SolidCraft` B-Rep rendering with `600+` `ASME Y14.5 / AS9102 Rev C` checks, live `CATIA V5 R21` COM + `ENOVIA SmarTeam` part-number-only BOM reconciliation, and a pure-Python dataset compiler (`vericad-compile`). On evaluated cohorts, `YOLO v27` reaches train peak `mAP@50 ≈ 0.686` and `≈ 0.80` on frozen real PDFs (`n = 14`, held below the `0.82` gate). `LLaVA v6` (`LoRA r = 64`) scored `F1 = 0.5827` (`n = 181`, below `0.70`). `Donut` (`R-ARX-4`) was stopped in favor of vector + OCR extraction. A NASA page-92 agent loop on `Qwen2-VL-2B-Instruct` Q4_K_M, CPU, page 92 of `NASA_GSFC-X-673-64-1F.pdf`, is n=1, pass `0/1`. Turn-1 box `[454, 234, 545, 319]` failed the frozen `[0, 1]` parser, so part-number turn 2 never ran. Not a YOLO / LLaVA score, not a NIST STEP score, not a production CAD-agent score. A merged rerun used the same `Qwen2-VL-2B-Instruct` Q4_K_M, CPU, page 92, a new frozen rule, and a prompt that asked for normalized `[0, 1]` boxes. The parser was unchanged. That rerun is n=1, pass `0/1`. Turn 1 copied `{"bbox":[0.10,0.20,0.40,0.55]}`. The parser accepted that box. Turn 2 returned item numbers `1`-`14`, not the 14 gold part numbers. Not a YOLO / LLaVA score, not a NIST STEP score, not a production CAD-agent score. The rerun does not rewrite the first `0/1`. ([Arch](https://github.com/lyftium/VERICAD/blob/main/docs/CAD_AI_ARCHITECTURE.md) · [Tour](https://lyftium.github.io/vericad.html) · [NASA page-92](https://github.com/lyftium/VERICAD/blob/main/results/nasa-p092-qwen2vl-2b-q4.json) · [NASA page-92 rerun](https://github.com/lyftium/VERICAD/blob/main/results/nasa-p092-qwen2vl-2b-q4-rerun.json))
+<p align="center">
+  <img alt="VERICAD" src="assets/vericad-logo.svg" width="280" />
+</p>
+
+VERICAD runs drawing checks on aerospace and mechanical drawings, locally on premise. The public repository publishes a pure-Python dataset compiler (`vericad-compile`), workbench screenshots, and evaluation notes. ([Repo](https://github.com/lyftium/VERICAD) · [Tour](https://lyftium.github.io/vericad.html))
 
 <table>
   <tr>
     <td width="50%" valign="top">
       <a href="https://lyftium.github.io/vericad.html">
-        <img alt="VERICAD 2D NASA Annotated Drawing and Crop Inspector" src="assets/vericad-2d-showcase.png" />
+        <img alt="VERICAD 2D annotated drawing and crop inspector" src="assets/vericad-2d-showcase.png" />
       </a>
-      <br /><sub><b>Figure 2:</b> Sheet localization and cropped evidence audit on public assembly <code>NASA GSFC-X-673</code>.</sub>
+      <br /><sub><b>Figure 2:</b> Sheet localization and cropped evidence audit on an aerospace drawing.</sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://lyftium.github.io/vericad.html">
         <img alt="VERICAD 2D-3D Comparison and SolidCraft B-Rep Studio" src="assets/vericad-3d-showcase.png" />
       </a>
-      <br /><sub><b>Figure 3:</b> 2D and 3D <code>STEP AP242</code> B-Rep topology and PMI cross-check on public fixture <code>nist_ctc_02_asme1_ap242-e2.stp</code>.</sub>
+      <br /><sub><b>Figure 3:</b> 2D and 3D <code>STEP AP242</code> B-Rep topology and PMI cross-check on a mechanical CAD model.</sub>
     </td>
   </tr>
 </table>
@@ -113,7 +117,7 @@ Full-graph MinMax Static INT8 QDQ scored `cosine_sim = 0.9984` at `640×640` whi
 
 [`road-damage-yolo-evaluation`](https://github.com/lyftium/road-damage-yolo-evaluation): `YOLO11n` `mAP@50` `0.526` on `402` held-out images; the 80/20 split is random by image and the same split tunes thresholds, so those threshold results are optimistic. Independent test ([`results/independent_test_summary.json`](https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/results/independent_test_summary.json)): `70/15/15` split, thresholds chosen on val only, test `mAP@50` `0.512` and `mAP@50-95` `0.219` on `302` images.
 
-Public fixtures only: synthetic harnesses, NASA GSFC, NIST STEP AP242, Open Bandit logs, and public road-damage images. No published adapter weights from the matched LoRA run, the six-task gateway tool eval is not a production tool-calling score, the held-out drawing-agent check is not a production agent score, Tesseract OCR on stub-localized crops is not a YOLO score, the NASA page-92 agent loop is n=1 pass `0/1`, the merged NASA page-92 rerun is n=1 pass `0/1` and does not rewrite the first `0/1`, the 24-passage lexical `1.00` is tiny, SciFact ranking is not a production RAG score, SQL log CTRs are descriptive summaries, and local Kind transcripts rather than a production cluster.
+Public fixtures only: synthetic harnesses, Open Bandit logs, and public road-damage images. No published adapter weights from the matched LoRA run, the six-task gateway tool eval is not a production tool-calling score, the held-out drawing-agent check is not a production agent score, Tesseract OCR on stub-localized crops is not a YOLO score, the 24-passage lexical `1.00` is tiny, SciFact ranking is not a production RAG score, SQL log CTRs are descriptive summaries, and local Kind transcripts rather than a production cluster.
 
 ---
 
