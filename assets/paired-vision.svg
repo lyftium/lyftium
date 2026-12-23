@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 306" role="img">
+<title>YOLO11n • mixed INT8 compared with FP32 on the same images</title>
+<rect width="960" height="306" rx="16" fill="#0c2135"/>
+<g font-family="Arial, sans-serif" fill="white">
+<text x="40" y="48" font-size="20" fill="#84ead3" letter-spacing="2">YOLO11n  /  MIXED INT8 vs FP32</text>
+<text x="40" y="99" font-size="34" font-weight="bold">How often did the match count change?</text>
+<rect x="40.00" y="132" width="242.34" height="32" fill="#ffb36b"/>
+<text x="40" y="209" fill="#ffb36b" font-size="25" font-weight="bold">141 images</text><text x="40" y="240" fill="#ffb36b" font-size="22">fewer matches</text>
+<rect x="282.34" y="132" width="598.12" height="32" fill="#bfd1df"/>
+<text x="342" y="209" fill="#bfd1df" font-size="25" font-weight="bold">348 images</text><text x="342" y="240" fill="#bfd1df" font-size="22">same count</text>
+<rect x="880.47" y="132" width="39.53" height="32" fill="#84ead3"/>
+<text x="644" y="209" fill="#84ead3" font-size="25" font-weight="bold">23 images</text><text x="644" y="240" fill="#84ead3" font-size="22">more matches</text>
+<text x="40" y="286" font-size="21" fill="#cfdfed">512 COCO images · Same count can still mean different objects.</text></g></svg>
