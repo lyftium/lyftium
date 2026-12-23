@@ -11,6 +11,7 @@ An assembly drawing can show two labels for a part that needs four copies. I bui
 | Try it in your browser | What to look for | Source |
 |---|---|---|
 | [Inspect part 13](https://lyftium.github.io/vericad.html) | Two labels, four nuts. Check the drawing against the parts list. | [Python extractor](https://github.com/lyftium/VERICAD/blob/main/bench/nasa_trace.py) |
+| [Inspect 1,322 solar cells](https://lyftium.github.io/#inspection) | Move the cutoff to see how many defects slip through and how many healthy cells get flagged. | [Training and evaluation](https://github.com/lyftium/industrial-vision-benchmark) |
 | [Replay an approval request](https://lyftium.github.io/agent.html#approval-cfd) | A model proposes a simulation. The tool stops for approval. | [FastAPI services](https://github.com/lyftium/agent-gateway-stack/tree/main/src/agent_stack) |
 | [Compare 512 images](https://lyftium.github.io/#per-image) | Find the cases where faster inference missed more objects. | [Evaluation code](https://github.com/lyftium/yolo-onnx-edge-benchmark/tree/main/src/yolo_edge_bench) |
 
