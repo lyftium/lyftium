@@ -20,13 +20,13 @@ I bring an aircraft designer’s perspective to machine learning. I build comput
 
 ## Featured project · [VERICAD](https://github.com/lyftium/VERICAD)
 
-**Two callouts, four nuts.** On a NASA assembly drawing, counting the labels gives the wrong quantity. I built a local review workbench that connects drawing callouts to the parts list, shows the evidence and leaves the decision to the engineer.
+I built a local drawing review tool that pairs computer vision with engineering checks. The engineer sees the exact source crop, can reject a proposed location and can turn that correction into a training example.
 
 [Explore all 14 parts](https://lyftium.github.io/vericad.html) · [Reproduce the PDF extraction](https://github.com/lyftium/VERICAD#reproduce-the-example) · [Inspect the training data compiler](https://github.com/lyftium/VERICAD/tree/main/src/vericad_active_learning)
 
-[![VERICAD highlights a possible thread issue and shows the source on the right](assets/vericad-2d-showcase.png)](https://lyftium.github.io/vericad.html#interface)
+[![VERICAD shows an exploded mechanism and a proposed review region](assets/vericad-2d-showcase.png)](https://lyftium.github.io/vericad.html#interface)
 
-**Inside the workbench** · [Inspect the two labels for item 13](https://lyftium.github.io/vericad.html#checklist) · [See the 3D viewer](https://lyftium.github.io/vericad.html#model)
+**Inside the workbench** · [Check a shuttle dimension](https://lyftium.github.io/vericad.html#shuttle) · [Inspect the two labels for item 13](https://lyftium.github.io/vericad.html#checklist) · [See the 3D viewer](https://lyftium.github.io/vericad.html#model)
 
 <details>
 <summary>View the STEP inspection workspace</summary>
