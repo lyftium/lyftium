@@ -2,7 +2,7 @@
 
 **Data scientist & AI engineer · Paris · FR/EN · Open to CDI**
 
-[Portfolio](https://lyftium.github.io/) · [Interactive VERICAD demo](https://lyftium.github.io/vericad.html) · [Public Python code](https://github.com/lyftium/VERICAD) · [Kaggle](https://www.kaggle.com/lyftium)
+[contact@lyftium.com](mailto:contact@lyftium.com) · [Portfolio](https://lyftium.github.io/) · [Interactive VERICAD demo](https://lyftium.github.io/vericad.html) · [Public Python code](https://github.com/lyftium/VERICAD) · [Kaggle](https://www.kaggle.com/lyftium)
 
 ## About me
 
@@ -14,7 +14,7 @@ I bring an aircraft designer’s perspective to machine learning. I build comput
 
 | Area | Engineering question | Inspect |
 |---|---|---|
-| [Applied AI](https://lyftium.github.io/#applied-ai) | When should an agent stop for approval? | [FastAPI services and six tool cases](https://github.com/lyftium/agent-gateway-stack) |
+| [Applied AI demo](https://lyftium.github.io/agent.html) | When should an agent stop for approval? | [FastAPI services and six tool cases](https://github.com/lyftium/agent-gateway-stack) |
 | [Computer vision](https://lyftium.github.io/#vision) | Can an INT8 export be fast and still lose every detection? | [YOLO benchmark and regression tests](https://github.com/lyftium/yolo-onnx-edge-benchmark) |
 | [ML platforms](https://lyftium.github.io/#ml-platform) | How do reviewer corrections become training data? | [Dataset compiler](https://github.com/lyftium/VERICAD#open-source-compiler) · [GPU serving](https://github.com/lyftium/vllm-serving-benchmark-t4) |
 
