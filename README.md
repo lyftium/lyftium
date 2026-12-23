@@ -24,22 +24,16 @@ I bring an aircraft designer’s perspective to machine learning. I build comput
 
 [Explore all 14 parts](https://lyftium.github.io/vericad.html) · [Reproduce the PDF extraction](https://github.com/lyftium/VERICAD#reproduce-the-example) · [Inspect the training data compiler](https://github.com/lyftium/VERICAD/tree/main/src/vericad_active_learning)
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://lyftium.github.io/vericad.html">
-        <img alt="VERICAD 2D annotated drawing and crop inspector" src="assets/vericad-2d-showcase.png" />
-      </a>
-      <br /><sub>Sheet localization and cropped evidence audit on an aerospace drawing.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://lyftium.github.io/vericad.html">
-        <img alt="VERICAD 2D-3D Comparison and SolidCraft B-Rep Studio" src="assets/vericad-3d-showcase.png" />
-      </a>
-      <br /><sub>2D and 3D <code>STEP AP242</code> B-Rep topology and PMI cross-check on a mechanical CAD model.</sub>
-    </td>
-  </tr>
-</table>
+[![VERICAD highlights a possible thread issue and shows the source on the right](assets/vericad-2d-showcase.png)](https://lyftium.github.io/vericad.html#interface)
+
+**Inside the workbench** · [Inspect the two labels for item 13](https://lyftium.github.io/vericad.html#checklist) · [See the 3D viewer](https://lyftium.github.io/vericad.html#model)
+
+<details>
+<summary>View the STEP inspection workspace</summary>
+
+![SolidCraft inside VERICAD showing a separate public STEP housing and its geometry](assets/vericad-3d-showcase.png)
+
+</details>
 
 **My stack** · Python, PyTorch, OpenCV, YOLO, OCR, STEP AP242, CATIA V5, FastAPI and MLflow.
 
