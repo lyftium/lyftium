@@ -2,7 +2,7 @@
 
 **Data scientist & AI engineer · Paris · FR/EN · Open to CDI**
 
-[contact@lyftium.com](mailto:contact@lyftium.com) · [Portfolio](https://lyftium.github.io/) · [Interactive VERICAD demo](https://lyftium.github.io/vericad.html) · [Public Python code](https://github.com/lyftium/VERICAD) · [Kaggle](https://www.kaggle.com/lyftium)
+[contact@lyftium.com](mailto:contact@lyftium.com) · [Portfolio](https://lyftium.github.io/) · [One-page PDF](https://lyftium.github.io/lyftium.pdf) · [Interactive VERICAD demo](https://lyftium.github.io/vericad.html) · [Public Python code](https://github.com/lyftium/VERICAD) · [Kaggle](https://www.kaggle.com/lyftium)
 
 ## About me
 
