@@ -42,7 +42,7 @@ Public notes also record local on-prem VERICAD drawing checks, LLM/RAG/agentic g
 
 | Repo | Finding already on the live README | Limit already on the live README |
 |---|---|---|
-| [`VERICAD`](https://github.com/lyftium/VERICAD) | Local on-prem drawing checks for aerospace and mechanical drawings. | Public repo publishes the compiler, screenshots, and evaluation notes. YOLO and LLaVA figures on that README have no result file, so they are not quoted here as measured results. |
+| [`VERICAD`](https://github.com/lyftium/VERICAD) | Local on-prem drawing checks for aerospace and mechanical drawings. | Runs locally on premise. |
 | [`off-policy-bandit-evaluation`](https://github.com/lyftium/off-policy-bandit-evaluation) | On `1,374,327` uniform-random rounds, DM missed logged BTS CTR; IPW / SNIPW / DR covered it. SQL on the same logs: `random/all` CTR `0.0034693344`, `bts/all` CTR `0.0049532256` | Fashion logs; offline estimates, not A/B lift. SQL rates are descriptive log summaries |
 | [`agent-gateway-stack`](https://github.com/lyftium/agent-gateway-stack) | Six-task real-model tool eval `6/6`; mock overhead `+1.65 ms` p50 (c=1); hybrid RAG `1.00` R@1 on 24 passages / 20 queries (lexical, tiny). SciFact n=300: `hybrid_rrf` R@1 `0.5267`, nDCG@10 `0.6561`. Review page at `http://localhost:8000/` is vanilla HTML/CSS/JS | Tool eval n=6, one 1.5B CPU run; not a production tool-calling score; mock overhead; lexical RAG. SciFact is ranking, not a production RAG score. Compose demo uses a keyword mock; approval records an intent and does not execute a job |
 | [`lora-finetune-recipe`](https://github.com/lyftium/lora-finetune-recipe) | Prompt-matched three-shot base EM `0.8`, adapter `0.96`; unprompted `0.0` vs `0.97`; schema `0.03` vs `0.04` | Synthetic; adapter weights not published; QLoRA 7B not run |
@@ -53,7 +53,11 @@ Public notes also record local on-prem VERICAD drawing checks, LLM/RAG/agentic g
 
 ### 1.1 [`VERICAD`](https://github.com/lyftium/VERICAD): local on-prem drawing checks
 
-VERICAD runs drawing checks on aerospace and mechanical drawings, locally on premise. The public repository publishes a pure-Python dataset compiler (`vericad-compile`), workbench screenshots, and evaluation notes. YOLO v27 and LLaVA v6 figures printed on the VERICAD README have no result file on that public tree, so they are not quoted here as measured results. ([Repo](https://github.com/lyftium/VERICAD) · [Tour](https://lyftium.github.io/vericad.html))
+<p align="center">
+  <img alt="VERICAD" src="assets/vericad-logo.svg" width="280" />
+</p>
+
+VERICAD runs drawing checks on aerospace and mechanical drawings, locally on premise. The public repository publishes a pure-Python dataset compiler (`vericad-compile`), workbench screenshots, and evaluation notes. ([Repo](https://github.com/lyftium/VERICAD) · [Tour](https://lyftium.github.io/vericad.html))
 
 <table>
   <tr>
@@ -113,7 +117,7 @@ Full-graph MinMax Static INT8 QDQ scored `cosine_sim = 0.9984` at `640×640` whi
 
 [`road-damage-yolo-evaluation`](https://github.com/lyftium/road-damage-yolo-evaluation): `YOLO11n` `mAP@50` `0.526` on `402` held-out images; the 80/20 split is random by image and the same split tunes thresholds, so those threshold results are optimistic. Independent test ([`results/independent_test_summary.json`](https://github.com/lyftium/road-damage-yolo-evaluation/blob/main/results/independent_test_summary.json)): `70/15/15` split, thresholds chosen on val only, test `mAP@50` `0.512` and `mAP@50-95` `0.219` on `302` images.
 
-Public fixtures only: synthetic harnesses, Open Bandit logs, and public road-damage images. No published adapter weights from the matched LoRA run, the six-task gateway tool eval is not a production tool-calling score, the held-out drawing-agent check is not a production agent score, Tesseract OCR on stub-localized crops is not a YOLO score, the 24-passage lexical `1.00` is tiny, SciFact ranking is not a production RAG score, SQL log CTRs are descriptive summaries, and local Kind transcripts rather than a production cluster. VERICAD YOLO and LLaVA figures on that README have no result file, so they are not quoted here as measured results.
+Public fixtures only: synthetic harnesses, Open Bandit logs, and public road-damage images. No published adapter weights from the matched LoRA run, the six-task gateway tool eval is not a production tool-calling score, the held-out drawing-agent check is not a production agent score, Tesseract OCR on stub-localized crops is not a YOLO score, the 24-passage lexical `1.00` is tiny, SciFact ranking is not a production RAG score, SQL log CTRs are descriptive summaries, and local Kind transcripts rather than a production cluster.
 
 ---
 
