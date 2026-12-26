@@ -1,12 +1,14 @@
 # Computer vision and applied AI
 
-**Aerospace engineer and data scientist · Paris · French and English · Open to CDI**
+**Aerospace engineer and data scientist · Flexible on location · French and English · Open to CDI**
 
 [Portfolio](https://lyftium.github.io/) · [En français](https://lyftium.github.io/fr.html) · [One-page PDF](https://lyftium.github.io/lyftium.pdf) · [contact@lyftium.com](mailto:contact@lyftium.com)
 
 ## About me
 
-I design aircraft components in CATIA and build software to review engineering drawings. I’m interested in the mistakes that survive a good benchmark score. A detector that looked almost identical to its reference in a tensor comparison missed all five reference boxes on a test image. That led me to evaluate 512 labelled images one by one.
+I'm an aerospace engineer building computer vision systems and AI agents. I use my experience designing aircraft components in CATIA to build tools that check engineering drawings and CAD models, and I develop object tracking and inference pipelines for systems with limited computing power.
+
+I also fine-tune language models and build agents that use tools under human supervision. I'm looking for a permanent role in computer vision or applied AI engineering and I'm flexible on location.
 
 Python · C++17 · ONNX Runtime · TensorRT · FastAPI · React · TypeScript · vLLM
 
@@ -95,6 +97,6 @@ I scored the base model and the LoRA adapter on the same 100 synthetic held-out 
 
 </details>
 
-**En français** · Ingénieur aéronautique formé à la data science chez Liora / Mines Paris - PSL, je recherche un CDI en ingénierie IA ou en vision par ordinateur à Paris.
+**En français** · Ingénieur aéronautique formé à la data science chez Liora / Mines Paris - PSL, je recherche un CDI en ingénierie IA ou en vision par ordinateur et je suis flexible sur le lieu de travail.
 
 [Contact](mailto:contact@lyftium.com) · [Kaggle](https://www.kaggle.com/lyftium) · [Portfolio](https://lyftium.github.io/)
