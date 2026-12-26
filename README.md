@@ -1,6 +1,6 @@
 # Computer vision and applied AI
 
-**Aircraft designer and data scientist · Paris · French and English · Open to CDI**
+**Aerospace engineer and data scientist · Paris · French and English · Open to CDI**
 
 [Portfolio](https://lyftium.github.io/) · [En français](https://lyftium.github.io/fr.html) · [One-page PDF](https://lyftium.github.io/lyftium.pdf) · [contact@lyftium.com](mailto:contact@lyftium.com)
 
@@ -22,7 +22,7 @@ In C++17, mixed INT8 finished within a 16.67 ms budget on 495 of 512 images, and
 
 [Explore individual cases](https://lyftium.github.io/experiments.html#per-image) · [Read the paired evaluation and confidence intervals](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/paired-coco.md) · [Native C++ replay](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/native.md)
 
-[Replay object tracking](https://lyftium.github.io/case-tracking.html) · On four synthetic sequences, appearance cues reduced identity switches from 23 to 6. [Benchmark and limits](https://github.com/lyftium/edge-uav-tracker-rt)
+[Try the 3D tracking and navigation demos](https://lyftium.github.io/demos/perception/index.html) · [Replay object tracking](https://lyftium.github.io/case-tracking.html) · On four synthetic sequences, appearance cues reduced identity switches from 23 to 6. [Benchmark and limits](https://github.com/lyftium/edge-uav-tracker-rt)
 
 ### 2. [GPU serving](https://github.com/lyftium/vllm-serving-benchmark-t4) · Throughput under load
 
@@ -95,6 +95,6 @@ I scored the base model and the LoRA adapter on the same 100 synthetic held-out 
 
 </details>
 
-**En français** · Concepteur aéronautique formé à la data science chez Liora / Mines Paris - PSL, je recherche un CDI en ingénierie IA ou en vision par ordinateur à Paris.
+**En français** · Ingénieur aéronautique formé à la data science chez Liora / Mines Paris - PSL, je recherche un CDI en ingénierie IA ou en vision par ordinateur à Paris.
 
 [Contact](mailto:contact@lyftium.com) · [Kaggle](https://www.kaggle.com/lyftium) · [Portfolio](https://lyftium.github.io/)
