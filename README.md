@@ -2,7 +2,9 @@
 
 **Data scientist & AI engineer · Paris · French and English · Open to CDI**
 
-[Portfolio](https://lyftium.github.io/) · [One-page PDF](https://lyftium.github.io/lyftium.pdf) · [contact@lyftium.com](mailto:contact@lyftium.com)
+[Portfolio](https://lyftium.github.io/) · [Reviewer paths](https://lyftium.github.io/#reviewers) · [One-page PDF](https://lyftium.github.io/lyftium.pdf) · [contact@lyftium.com](mailto:contact@lyftium.com)
+
+Python · C++17 · PyTorch · ONNX Runtime · TensorRT · vLLM · FastAPI · Kubernetes
 
 ## About me
 
