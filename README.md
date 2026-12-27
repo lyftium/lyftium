@@ -47,7 +47,7 @@ In C++17, mixed INT8 finished within a 16.67 ms budget on 495 of 512 images, and
 
 [Watch the 4-aircraft formation replay](https://lyftium.github.io/#flight) (300 frames @ 30 FPS, 1,200 YOLO11n detections, 4/4 persistent track IDs) · [Explore individual cases](https://lyftium.github.io/experiments.html#per-image) · [Paired evaluation](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/paired-coco.md) · [Native C++ replay](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/native.md)
 
-[3D tracking and navigation demos](https://lyftium.github.io/demos/perception/index.html) · [Tracking study](https://lyftium.github.io/case-tracking.html) · On four synthetic sequences, appearance cues reduced identity switches from 23 to 6. A pure-Python [VIO front-end](https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/vio_frontend_receipt.json) (Brown-Conrady calibration, seeded RANSAC, optical obstruction detection) reached 2.5e-7 px undistortion RMSE, 0.9992/1.0 RANSAC precision/recall under 40% outliers, 40/40 obstruction accuracy (0 FN), and 0.669 ms p50 latency on synthetic inputs.
+[3D tracking and navigation demos](https://lyftium.github.io/demos/perception/index.html) · [Tracking study](https://lyftium.github.io/case-tracking.html) · On four synthetic sequences, appearance cues reduced identity switches from 23 to 6. A pure-Python [VIO front-end](https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/vio_frontend_receipt.json) (Brown-Conrady calibration, seeded RANSAC, optical obstruction detection) reached 2.5e-7 px undistortion RMSE, 0.9992/1.0 RANSAC precision/recall under 40% outliers, 40/40 obstruction accuracy (0 FN), and 0.669 ms p50 latency on synthetic inputs. The matching zero-crate Rust core ([`rust_vio_receipt.json`](https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/rust_vio_receipt.json), `#![forbid(unsafe_code)]`) reached 8e-8 px RMSE, 30/0/0/10 obstruction TP/FP/FN/TN, and **9.88 µs** p50 (p95 14.88 µs, p99 44.58 µs) on synthetic CPU microbenchmarks.
 
 ### 3. [GPU serving](https://github.com/lyftium/vllm-serving-benchmark-t4) · Throughput under load
 
@@ -63,7 +63,7 @@ I separated model access from tool execution. In [six recorded Qwen2.5 requests]
 
 [Replay incompatible units](https://lyftium.github.io/agent.html#convert-cross-qty) · [TypeScript client](https://github.com/lyftium/agent-gateway-stack/tree/main/ts-client) · [Retrieval evaluation](https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json)
 
-[Compare retrievers in React](https://lyftium.github.io/agent.html#retrievers) · On 300 SciFact queries, hybrid fusion led on nDCG@10 (0.6561). TF-IDF led on recall@10 (0.8067). [Source](https://github.com/lyftium/lyftium.github.io/blob/main/ui/retrieval.jsx)
+[Compare retrievers in React](https://lyftium.github.io/agent.html#retrievers) · On 300 SciFact queries, hybrid fusion led on nDCG@10 (0.6561). TF-IDF led on recall@10 (0.8067). A deterministic [citation-grounding verifier](https://github.com/lyftium/agent-gateway-stack/blob/main/results/citation-grounding-eval.json) scored 24/24 (0.0 false-accept/false-reject, p50 **38.0 µs**, p95 75.0 µs) on synthetic cases over the 24-passage corpus. [Source](https://github.com/lyftium/lyftium.github.io/blob/main/ui/retrieval.jsx)
 
 <details>
 <summary>Drawing review API and fine-tuning experiments</summary>
