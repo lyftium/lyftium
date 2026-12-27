@@ -1,22 +1,24 @@
-# Computer vision and applied AI
+# Aerospace engineering and computer vision
 
-**Aerospace engineer and data scientist · Flexible on location · French and English · Open to CDI**
+**Open to a permanent role in computer vision · Flexible on location · English and French**
 
 [Website](https://lyftium.github.io/) · [En français](https://lyftium.github.io/fr.html) · [One-page PDF](https://lyftium.github.io/lyftium.pdf) · [contact@lyftium.com](mailto:contact@lyftium.com)
 
 ## About me
 
-I'm an aerospace engineer and data scientist building production computer vision systems, low-latency inference pipelines and supervised AI agents. Designing aircraft components in CATIA led me to build VERICAD, which links 2D engineering drawings to parts lists and 3D models so engineers can audit every flagged issue.
+I design aircraft structures in CATIA V5. When I review an assembly drawing, I often need to trace a tiny numbered callout back to a row in the parts list. I built [VERICAD](https://lyftium.github.io/vericad.html) to make that check easier.
 
-My work spans embedded perception (tracking, sensor fusion and INT8 quantization in C++17 and Rust), GPU LLM serving (vLLM, AWQ), prompt-matched LoRA fine-tuning, hybrid retrieval and conformal risk control. I'm looking for a permanent role in computer vision, inference or applied AI engineering and I'm flexible on location.
+My work as a data scientist follows the same principle. I want to know **which prediction failed and why**. I build perception tools in Python and C++, inspect individual errors, and benchmark the cost of running models on CPUs and GPUs.
 
-Python · C++17 · Rust · PyTorch · ONNX Runtime · TensorRT · vLLM · MLflow · FastAPI · Docker / Kubernetes · React · TypeScript
+- **Tracking** · [Step through 10 classification errors](https://lyftium.github.io/#flight) in an air show recording. Select **Errors** in the player.
+- **Evaluation** · [Compare two trackers](https://lyftium.github.io/case-tracking.html#identity) on identical inputs. Adding appearance cues reduced identity switches from 23 to 6 across four synthetic scenes.
+- **Inference** · [Set a frame budget](https://lyftium.github.io/experiments.html#frame-budget) and see which images finish on time.
 
 ## Selected work
 
 ### 1. [VERICAD](https://github.com/lyftium/VERICAD) · Drawing review
 
-On a public assembly drawing, item 13 appears twice. The parts list calls for four nuts. I built VERICAD so engineers can compare the drawing and the parts list side by side. Deterministic ASME Y14.5 GD&T syntax/datum validation, 2D↔3D STEP feature comparison, and AS9102 Delta-FAI revision scoping run ahead of any vision-language model while leaving approval with the engineer.
+On a public assembly drawing, **item 13 appears twice, but the parts list calls for four nuts**. A label can refer to several identical parts. VERICAD shows both sources so the engineer can decide whether anything is missing.
 
 [Inspect item 13](https://lyftium.github.io/vericad.html) · [Verification layers](https://lyftium.github.io/vericad.html#checks-explorer) · [Try a CAD check](https://lyftium.github.io/demos/vericad/index.html) · [Explore the 19 labels](https://github.com/lyftium/VERICAD#reproduce-the-example)
 
@@ -33,15 +35,28 @@ The public repository includes my [dataset compiler](https://github.com/lyftium/
 
 ![SolidCraft inside VERICAD inspecting a separate public STEP housing](assets/vericad-3d-showcase.png)
 
-The housing and the drawing above are independent examples. [Inspect the 3D viewer and geometry](https://lyftium.github.io/vericad.html#model).
+Other checks cover geometric tolerances, 2D and STEP feature comparisons, and revision review. The housing and the drawing above are independent examples. [Inspect the 3D viewer and geometry](https://lyftium.github.io/vericad.html#model).
 
 </details>
 
-### 2. [Computer vision](https://github.com/lyftium/yolo-onnx-edge-benchmark) · CPU latency and missed detections
+### 2. [Aircraft tracking](https://lyftium.github.io/#flight) · What the camera can measure
+
+In ten seconds of air show footage, YOLO11n returned 1,200 airplane detections. The tracker kept four IDs. On 10 of 80 crops, CLIP ranked a propeller plane above a fighter jet. [Inspect the recorded predictions](https://lyftium.github.io/case-tracking.html#flight-study) and the limits of a moving camera.
+
+For ground speed and altitude, I built a separate replay of two civil aircraft recorded on the same clock. The image links to the interactive view.
+
+[![Boeing 787 and TBM 900 flight paths with recorded ground speed in knots and altitude in feet](assets/recorded-flights.png)](https://lyftium.github.io/#telemetry)
+
+[Flight data and attribution](https://github.com/lyftium/lyftium.github.io/blob/main/FLIGHT.md#paired-flight-data) · [Tracking code](https://github.com/lyftium/edge-uav-tracker-rt) · [3D sensor fusion](https://lyftium.github.io/case-tracking.html#fusion)
+
+### 3. [Computer vision](https://github.com/lyftium/yolo-onnx-edge-benchmark) · CPU latency and missed detections
 
 I compared three YOLO11n exports on the same 512 COCO images. Keeping the detection head in FP32 reduced median CPU inference from **23.03 to 14.76 ms** compared with the FP32 model. The mixed model matched **175 fewer objects** at the same threshold.
 
 [![Mixed INT8 matched fewer objects on 141 images, the same number on 348 and more on 23](assets/paired-vision.svg)](https://lyftium.github.io/experiments.html#per-image)
+
+<details>
+<summary>CPU and GPU timing, tracking, and visual odometry benchmarks</summary>
 
 In C++17, mixed INT8 finished within a 16.67 ms budget on 495 of 512 images, and FP32 on none. On a Tesla T4, allowing FP16 in TensorRT cut the median from 1.70 to 1.38 ms while p95 rose from 1.71 to 2.48 ms. On 12,000 timed tracker frames (6 targets, 3-frame occlusion), native Kalman tracking ran at **0.875 µs** p50 in C++17 and **0.916 µs** p50 in Rust (`forbid(unsafe_code)`), both with **0 ID switches**, alongside a synthetic EO/IR [knowledge-distillation receipt](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/distillation_benchmark.json) (**70.3×** param compression, **46.2×** ORT speedup, `35.52 µs` p50, `+0.17 pp` acc / `−0.25 pp` macro-F1 vs scratch) and an [MLflow run export](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/mlflow_runs_export.json).
 
@@ -49,7 +64,9 @@ In C++17, mixed INT8 finished within a 16.67 ms budget on 495 of 512 images, and
 
 [3D tracking and navigation demos](https://lyftium.github.io/demos/perception/index.html) · [Tracking study](https://lyftium.github.io/case-tracking.html) · On four synthetic sequences, appearance cues reduced identity switches from 23 to 6. A pure-Python [VIO front-end](https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/vio_frontend_receipt.json) (Brown-Conrady calibration, seeded RANSAC, optical obstruction detection) reached 2.5e-7 px undistortion RMSE, 0.9992/1.0 RANSAC precision/recall under 40% outliers, 40/40 obstruction accuracy (0 FN), and 0.669 ms p50 latency on synthetic inputs. The matching zero-crate Rust core ([`rust_vio_receipt.json`](https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/rust_vio_receipt.json), `#![forbid(unsafe_code)]`) reached 8e-8 px RMSE, 30/0/0/10 obstruction TP/FP/FN/TN, and **9.88 µs** p50 (p95 14.88 µs, p99 44.58 µs) on synthetic CPU microbenchmarks. A zero-allocation C++17 header ([`cpp/vio_ekf_core.hpp`](https://github.com/lyftium/edge-uav-tracker-rt/blob/main/cpp/vio_ekf_core.hpp), [`cpp_vio_ekf_receipt.json`](https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/cpp_vio_ekf_receipt.json), `-O3 -Werror`) pairs Newton-Raphson undistortion (8.76e-10 px RMSE), calibrated stereo triangulation (`B=0.12 m`, 95.0% in ±2σ), and a 6-state Joseph-form GNSS-spoof-gated EKF (200/200 45 m spoofs rejected, 9/400 clean false rejects, **0.217 m** vs 23.188 m ungated RMSE, **0.417 µs** p50 step latency on synthetic CPU; not flight hardware).
 
-### 3. [GPU serving](https://github.com/lyftium/vllm-serving-benchmark-t4) · Throughput under load
+</details>
+
+### 4. [GPU serving](https://github.com/lyftium/vllm-serving-benchmark-t4) · Throughput under load
 
 I benchmarked Qwen2.5-1.5B-Instruct on two Tesla T4 GPUs. AWQ reached 1.61 times FP16 throughput at one sequence, but 0.50 times at 128 sequences. Three later repeats gave 1.45 to 1.52 times and 0.50 to 0.51 times.
 
@@ -103,6 +120,6 @@ I scored the base model and the LoRA adapter on the same 100 synthetic held-out 
 
 </details>
 
-**En français** · Ingénieur aéronautique formé à la data science chez Liora / Mines Paris - PSL, je recherche un CDI en ingénierie IA ou en vision par ordinateur et je suis flexible sur le lieu de travail.
+**En français** · Ingénieur en conception de structures aéronautiques et data scientist, je cherche un CDI en vision par ordinateur. Je travaille notamment sur le suivi vidéo, la relecture de plans et les performances des modèles sur CPU et GPU.
 
 [Contact](mailto:contact@lyftium.com) · [Kaggle](https://www.kaggle.com/lyftium) · [Website](https://lyftium.github.io/)
