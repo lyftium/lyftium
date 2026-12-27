@@ -10,7 +10,7 @@ I'm an aerospace engineer and data scientist building production computer vision
 
 My work spans embedded perception (tracking, sensor fusion and INT8 quantization in C++17 and Rust), GPU LLM serving (vLLM, AWQ), prompt-matched LoRA fine-tuning, hybrid retrieval and conformal risk control. I'm looking for a permanent role in computer vision, inference or applied AI engineering and I'm flexible on location.
 
-Python · C++17 · Rust · PyTorch · ONNX Runtime · TensorRT · vLLM · FastAPI · Docker / Kubernetes · React · TypeScript
+Python · C++17 · Rust · PyTorch · ONNX Runtime · TensorRT · vLLM · MLflow · FastAPI · Docker / Kubernetes · React · TypeScript
 
 ## Selected work
 
@@ -43,11 +43,11 @@ I compared three YOLO11n exports on the same 512 COCO images. Keeping the detect
 
 [![Mixed INT8 matched fewer objects on 141 images, the same number on 348 and more on 23](assets/paired-vision.svg)](https://lyftium.github.io/experiments.html#per-image)
 
-In C++17, mixed INT8 finished within a 16.67 ms budget on 495 of 512 images, and FP32 on none. On a Tesla T4, allowing FP16 in TensorRT cut the median from 1.70 to 1.38 ms while p95 rose from 1.71 to 2.48 ms. A Rust Kalman tracker updated six targets with a median of 0.916 µs per frame and no ID switches.
+In C++17, mixed INT8 finished within a 16.67 ms budget on 495 of 512 images, and FP32 on none. On a Tesla T4, allowing FP16 in TensorRT cut the median from 1.70 to 1.38 ms while p95 rose from 1.71 to 2.48 ms. On 12,000 timed tracker frames (6 targets, 3-frame occlusion), native Kalman tracking ran at **0.875 µs** p50 in C++17 and **0.916 µs** p50 in Rust (`forbid(unsafe_code)`), both with **0 ID switches**, alongside an [MLflow run export](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/mlflow_runs_export.json).
 
-[Explore individual cases](https://lyftium.github.io/experiments.html#per-image) · [Read the paired evaluation and confidence intervals](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/paired-coco.md) · [Native C++ replay](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/native.md)
+[Watch the 4-aircraft formation replay](https://lyftium.github.io/#flight) (300 frames @ 30 FPS, 1,200 YOLO11n detections, 4/4 persistent track IDs) · [Explore individual cases](https://lyftium.github.io/experiments.html#per-image) · [Paired evaluation](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/paired-coco.md) · [Native C++ replay](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/native.md)
 
-[Try the 3D tracking and navigation demos](https://lyftium.github.io/demos/perception/index.html) · [Replay object tracking](https://lyftium.github.io/case-tracking.html) · On four synthetic sequences, appearance cues reduced identity switches from 23 to 6. [Benchmark and limits](https://github.com/lyftium/edge-uav-tracker-rt)
+[3D tracking and navigation demos](https://lyftium.github.io/demos/perception/index.html) · [Tracking study](https://lyftium.github.io/case-tracking.html) · On four synthetic sequences, appearance cues reduced identity switches from 23 to 6. A pure-Python [VIO front-end](https://github.com/lyftium/edge-uav-tracker-rt/blob/main/results/vio_frontend_receipt.json) (Brown-Conrady calibration, seeded RANSAC, optical obstruction detection) reached 2.5e-7 px undistortion RMSE, 0.9992/1.0 RANSAC precision/recall under 40% outliers, 40/40 obstruction accuracy (0 FN), and 0.669 ms p50 latency on synthetic inputs.
 
 ### 3. [GPU serving](https://github.com/lyftium/vllm-serving-benchmark-t4) · Throughput under load
 
