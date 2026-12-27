@@ -2,7 +2,7 @@
 
 **Aerospace engineer and data scientist · Flexible on location · French and English · Open to CDI**
 
-[Portfolio](https://lyftium.github.io/) · [En français](https://lyftium.github.io/fr.html) · [One-page PDF](https://lyftium.github.io/lyftium.pdf) · [contact@lyftium.com](mailto:contact@lyftium.com)
+[Website](https://lyftium.github.io/) · [En français](https://lyftium.github.io/fr.html) · [One-page PDF](https://lyftium.github.io/lyftium.pdf) · [contact@lyftium.com](mailto:contact@lyftium.com)
 
 ## About me
 
@@ -43,7 +43,7 @@ I compared three YOLO11n exports on the same 512 COCO images. Keeping the detect
 
 [![Mixed INT8 matched fewer objects on 141 images, the same number on 348 and more on 23](assets/paired-vision.svg)](https://lyftium.github.io/experiments.html#per-image)
 
-In C++17, mixed INT8 finished within a 16.67 ms budget on 495 of 512 images, and FP32 on none. On a Tesla T4, allowing FP16 in TensorRT cut the median from 1.70 to 1.38 ms while p95 rose from 1.71 to 2.48 ms. On 12,000 timed tracker frames (6 targets, 3-frame occlusion), native Kalman tracking ran at **0.875 µs** p50 in C++17 and **0.916 µs** p50 in Rust (`forbid(unsafe_code)`), both with **0 ID switches**, alongside an [MLflow run export](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/mlflow_runs_export.json).
+In C++17, mixed INT8 finished within a 16.67 ms budget on 495 of 512 images, and FP32 on none. On a Tesla T4, allowing FP16 in TensorRT cut the median from 1.70 to 1.38 ms while p95 rose from 1.71 to 2.48 ms. On 12,000 timed tracker frames (6 targets, 3-frame occlusion), native Kalman tracking ran at **0.875 µs** p50 in C++17 and **0.916 µs** p50 in Rust (`forbid(unsafe_code)`), both with **0 ID switches**, alongside a synthetic EO/IR [knowledge-distillation receipt](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/distillation_benchmark.json) (**70.3×** param compression, **46.2×** ORT speedup, `35.52 µs` p50, `+0.17 pp` acc / `−0.25 pp` macro-F1 vs scratch) and an [MLflow run export](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/results/mlflow_runs_export.json).
 
 [Watch the 4-aircraft formation replay](https://lyftium.github.io/#flight) (300 frames @ 30 FPS, 1,200 YOLO11n detections, 4/4 persistent track IDs) · [Explore individual cases](https://lyftium.github.io/experiments.html#per-image) · [Paired evaluation](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/paired-coco.md) · [Native C++ replay](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/native.md)
 
@@ -63,7 +63,7 @@ I separated model access from tool execution. In [six recorded Qwen2.5 requests]
 
 [Replay incompatible units](https://lyftium.github.io/agent.html#convert-cross-qty) · [TypeScript client](https://github.com/lyftium/agent-gateway-stack/tree/main/ts-client) · [Retrieval evaluation](https://github.com/lyftium/agent-gateway-stack/blob/main/results/scifact-rag-eval.json)
 
-[Compare retrievers in React](https://lyftium.github.io/agent.html#retrievers) · On 300 SciFact queries, hybrid fusion led on nDCG@10 (0.6561). TF-IDF led on recall@10 (0.8067). A deterministic [citation-grounding verifier](https://github.com/lyftium/agent-gateway-stack/blob/main/results/citation-grounding-eval.json) scored 24/24 (0.0 false-accept/false-reject, p50 **38.0 µs**, p95 75.0 µs) on synthetic cases over the 24-passage corpus. [Source](https://github.com/lyftium/lyftium.github.io/blob/main/ui/retrieval.jsx)
+[Compare retrievers in React](https://lyftium.github.io/agent.html#retrievers) · On 300 SciFact queries, hybrid fusion led on nDCG@10 (0.6561). TF-IDF led on recall@10 (0.8067). A deterministic [citation-grounding verifier](https://github.com/lyftium/agent-gateway-stack/blob/main/results/citation-grounding-eval.json) scored 24/24 (0.0 false-accept/false-reject, p50 **38.0 µs**, p95 75.0 µs) on synthetic cases over the 24-passage corpus. A [governance & drift module](https://github.com/lyftium/agent-gateway-stack/blob/main/results/governance_drift_receipt.json) adds RBAC (10/10), a SHA-256 hash-chained SQLite audit log (496.0 µs p50 write, tamper detected), FinOps cutoff enforcement, and PSI latency drift detection (normal 0.049 `ok` vs shifted 6.479 `alert`). [Source](https://github.com/lyftium/lyftium.github.io/blob/main/ui/retrieval.jsx)
 
 <details>
 <summary>Drawing review API and fine-tuning experiments</summary>
@@ -87,7 +87,7 @@ I scored the base model and the LoRA adapter on the same 100 synthetic held-out 
 | Project | What I learned |
 |---|---|
 | [Aero NDT anomaly eval](https://github.com/lyftium/aero-ndt-anomaly-eval) | On synthetic surface-defect patches (90 defects per split), split-conformal risk control kept 0 false negatives in-distribution (1.76% abstention) and escalated 66.47% under combined OOD shift. |
-| [Agentic CAD verifier](https://github.com/lyftium/agentic-cad-verifier) | Deterministic geometry/DFM verifier and bounded numerical repair loop lifted 24 synthetic parametric STEP tasks from 6/24 (mean reward 0.5812) to 24/24 (1.0). |
+| [Agentic CAD verifier](https://github.com/lyftium/agentic-cad-verifier) | Deterministic geometry/DFM verifier and bounded repair loop lifted 24 synthetic STEP tasks from 6/24 (reward 0.5812) to 24/24 (1.0); [frontier eval](https://github.com/lyftium/agentic-cad-verifier/blob/main/results/frontier_cad_agent_eval.json) adds 6 adversarial infeasible specs (6/6 abstained, 0 false accepts vs 6 for zero-shot). |
 | [Off-policy evaluation](https://github.com/lyftium/off-policy-bandit-evaluation) | A narrow confidence interval still missed the independently logged click rate. |
 | [Road damage detection](https://github.com/lyftium/road-damage-yolo-evaluation) | On 302 separate test images, cracks were harder to detect than manholes. The split was random by image. |
 | [Solar cell inspection](https://github.com/lyftium/industrial-vision-benchmark) | At 224 pixels, a classifier caught 95.5% of defects on a new cell material but flagged 793 of 920 healthy cells. |
@@ -105,4 +105,4 @@ I scored the base model and the LoRA adapter on the same 100 synthetic held-out 
 
 **En français** · Ingénieur aéronautique formé à la data science chez Liora / Mines Paris - PSL, je recherche un CDI en ingénierie IA ou en vision par ordinateur et je suis flexible sur le lieu de travail.
 
-[Contact](mailto:contact@lyftium.com) · [Kaggle](https://www.kaggle.com/lyftium) · [Portfolio](https://lyftium.github.io/)
+[Contact](mailto:contact@lyftium.com) · [Kaggle](https://www.kaggle.com/lyftium) · [Website](https://lyftium.github.io/)
