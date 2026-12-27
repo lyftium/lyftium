@@ -16,9 +16,9 @@ Python · C++17 · Rust · PyTorch · ONNX Runtime · TensorRT · vLLM · MLflow
 
 ### 1. [VERICAD](https://github.com/lyftium/VERICAD) · Drawing review
 
-On a public assembly drawing, item 13 appears twice. The parts list calls for four nuts. I built VERICAD so engineers can compare the drawing and the parts list side by side.
+On a public assembly drawing, item 13 appears twice. The parts list calls for four nuts. I built VERICAD so engineers can compare the drawing and the parts list side by side. Deterministic ASME Y14.5 GD&T syntax/datum validation, 2D↔3D STEP feature comparison, and AS9102 Delta-FAI revision scoping run ahead of any vision-language model while leaving approval with the engineer.
 
-[Inspect item 13](https://lyftium.github.io/vericad.html) · [Try a CAD check](https://lyftium.github.io/demos/vericad/index.html) · [Explore the 19 labels](https://github.com/lyftium/VERICAD#reproduce-the-example)
+[Inspect item 13](https://lyftium.github.io/vericad.html) · [Verification layers](https://lyftium.github.io/vericad.html#checks-explorer) · [Try a CAD check](https://lyftium.github.io/demos/vericad/index.html) · [Explore the 19 labels](https://github.com/lyftium/VERICAD#reproduce-the-example)
 
 In the workbench below, the orange box marks an estimated location. The reviewer can inspect the enlarged detail, reject an incorrect location and use that correction as a negative training example.
 
