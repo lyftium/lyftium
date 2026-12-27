@@ -6,26 +6,26 @@
 
 ## About me
 
-I design aircraft structures in CATIA V5. Here’s a question I built [VERICAD](https://lyftium.github.io/vericad.html) to help answer. **If a drawing shows two labels for four nuts, are two nuts missing?**
+I design aircraft structures in CATIA V5. One question behind [VERICAD](https://lyftium.github.io/vericad.html) is easy to picture. **A drawing has two labels for four nuts. Are two missing?**
 
-One label can refer to several parts. I want the engineer to see the drawing detail and the parts list together before deciding. That same question about evidence drives my work on AI. I write tests for when a CAD agent should stop, and I look at the frames where a tracker confuses two objects.
+A single label can cover several parts. I built a tool that puts the drawing and the parts list side by side so an engineer can check. I bring the same approach to AI evaluation, from testing whether an agent recognises impossible instructions to finding the video frames where a classifier gets the aircraft type wrong.
 
 | Selected work | What you can check |
 |---|---|
-| [VERICAD](https://github.com/lyftium/VERICAD) | [Inspect item 13](https://lyftium.github.io/vericad.html) on a public assembly drawing. |
+| [VERICAD](https://github.com/lyftium/VERICAD) | [Inspect item 13](https://lyftium.github.io/vericad.html#assembly) on a public assembly drawing. |
 | [CAD agent evaluation](https://github.com/lyftium/agentic-cad-verifier) | [See how six impossible requests](https://lyftium.github.io/case-cad-repair.html#evaluation) break a tie between two repair methods. |
 | [Agent gateway](https://github.com/lyftium/agent-gateway-stack) | [Replay six tool calls](https://lyftium.github.io/agent.html), including one that needs approval. |
 | [Aircraft tracking](https://github.com/lyftium/edge-uav-tracker-rt) | [Inspect ten classification errors](https://lyftium.github.io/#flight) in an air show replay. Select **Errors**. |
-| [vLLM serving](https://github.com/lyftium/vllm-serving-benchmark-t4) | [Find out why concurrency matters](https://lyftium.github.io/experiments.html#ml-platform) when choosing a model format. |
-| [LoRA fine-tuning](https://github.com/lyftium/lora-finetune-recipe) | [Compare the same prompts](https://github.com/lyftium/lora-finetune-recipe/blob/main/BENCHMARK.md) before and after training. |
+| [vLLM serving](https://github.com/lyftium/vllm-serving-benchmark-t4) | [Compare 1 and 128 concurrent sequences](https://lyftium.github.io/experiments.html#ml-platform) on a Tesla T4. |
+| [LoRA fine-tuning](https://github.com/lyftium/lora-finetune-recipe) | [Isolate the effect of training](https://lyftium.github.io/#adaptation) with and without prompt examples. |
 
 ## Inside VERICAD
 
-VERICAD is a local aerospace CAD & drawing studio that links drawing callouts to parts lists, checks ASME Y14.5 GD&T and 2D↔3D STEP tolerances, audits CATIA V5 drawings into `.CATScript` macros, and exports AS9102 Form 3 packages, with zero cloud uploads.
+I built VERICAD to run locally. It connects drawing callouts to parts lists, checks geometric tolerances and compares drawing features with 3D STEP geometry. Engineers can review proposed CATIA V5 macros and prepare AS9102 inspection reports.
 
 [![Unified Aero ML GD&T review and CATIA V5 Drafter Assistant in VERICAD Dark Precision Mode](assets/vericad-aero-ml.png)](https://lyftium.github.io/vericad.html#aero-ml)
 
-[Launch live browser CAD studio](https://lyftium.github.io/demos/vericad/index.html) · [Explore VERICAD](https://lyftium.github.io/vericad.html) · [GD&T & CATIA view](https://lyftium.github.io/vericad.html#aero-ml) · [3D B-Rep view](https://lyftium.github.io/vericad.html#model)
+[Try the browser demo](https://lyftium.github.io/demos/vericad/index.html) · [Explore VERICAD](https://lyftium.github.io/vericad.html) · [GD&T & CATIA view](https://lyftium.github.io/vericad.html#aero-ml) · [3D B-Rep view](https://lyftium.github.io/vericad.html#model)
 
 My [Python extractor](https://github.com/lyftium/VERICAD#reproduce-the-example) matched 14 part numbers on one sheet using fixed PDF regions. New layouts and scans need separate tests. The [dataset compiler](https://github.com/lyftium/VERICAD#open-source-compiler), tests and public fixtures are open. The full workbench is private.
 
