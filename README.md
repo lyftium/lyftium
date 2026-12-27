@@ -21,7 +21,7 @@ One label can refer to several parts. I want the engineer to see the drawing det
 
 ## Inside VERICAD
 
-VERICAD is a local aerospace CAD & drawing studio that links drawing callouts to parts lists, checks ASME Y14.5 GD&T and 2D↔3D STEP tolerances, audits CATIA V5 drawings into `.CATScript` macros, and exports AS9102 Form 3 packages — with zero cloud uploads.
+VERICAD is a local aerospace CAD & drawing studio that links drawing callouts to parts lists, checks ASME Y14.5 GD&T and 2D↔3D STEP tolerances, audits CATIA V5 drawings into `.CATScript` macros, and exports AS9102 Form 3 packages, with zero cloud uploads.
 
 [![Unified Aero ML GD&T review and CATIA V5 Drafter Assistant in VERICAD Dark Precision Mode](assets/vericad-aero-ml.png)](https://lyftium.github.io/vericad.html#aero-ml)
 
@@ -30,13 +30,15 @@ VERICAD is a local aerospace CAD & drawing studio that links drawing callouts to
 My [Python extractor](https://github.com/lyftium/VERICAD#reproduce-the-example) matched 14 part numbers on one sheet using fixed PDF regions. New layouts and scans need separate tests. The [dataset compiler](https://github.com/lyftium/VERICAD#open-source-compiler), tests and public fixtures are open. The full workbench is private.
 
 <details>
-<summary>Inspect the STEP workspace</summary>
+<summary>Inspect the 2D drawing and STEP workspaces</summary>
 
 ![VERICAD](assets/vericad-logo.svg)
 
+[![VERICAD 2D drawing annotation and correction card review](assets/vericad-2d-showcase.png)](https://lyftium.github.io/vericad.html)
+
 [![SolidCraft in VERICAD with a separate public STEP housing](assets/vericad-3d-showcase.png)](https://lyftium.github.io/vericad.html#model)
 
-The housing and the drawing above are independent examples.
+The housing and the drawings above are independent examples.
 
 </details>
 
