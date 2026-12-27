@@ -21,9 +21,11 @@ One label can refer to several parts. I want the engineer to see the drawing det
 
 ## Inside VERICAD
 
-I built a local workbench that connects drawing callouts to parts lists and compares drawing features with 3D geometry. The orange box below is a proposed location. If it’s wrong, the reviewer can reject it and save that example for training.
+VERICAD is a local aerospace CAD & drawing studio that links drawing callouts to parts lists, checks ASME Y14.5 GD&T and 2D↔3D STEP tolerances, audits CATIA V5 drawings into `.CATScript` macros, and exports AS9102 Form 3 packages — with zero cloud uploads.
 
-[![VERICAD highlights an assembly detail and shows a magnified view for the reviewer](assets/vericad-2d-showcase.png)](https://lyftium.github.io/vericad.html#interface)
+[![Unified Aero ML GD&T review and CATIA V5 Drafter Assistant in VERICAD Dark Precision Mode](assets/vericad-aero-ml.png)](https://lyftium.github.io/vericad.html#aero-ml)
+
+[Launch live browser CAD studio](https://lyftium.github.io/demos/vericad/index.html) · [Explore VERICAD](https://lyftium.github.io/vericad.html) · [GD&T & CATIA view](https://lyftium.github.io/vericad.html#aero-ml) · [3D B-Rep view](https://lyftium.github.io/vericad.html#model)
 
 My [Python extractor](https://github.com/lyftium/VERICAD#reproduce-the-example) matched 14 part numbers on one sheet using fixed PDF regions. New layouts and scans need separate tests. The [dataset compiler](https://github.com/lyftium/VERICAD#open-source-compiler), tests and public fixtures are open. The full workbench is private.
 
