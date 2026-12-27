@@ -6,11 +6,11 @@
 
 ## About me
 
-I'm an aerospace engineer building computer vision systems and AI agents. I use my experience designing aircraft components in CATIA to build tools that check engineering drawings and CAD models, and I develop object tracking and inference pipelines for systems with limited computing power.
+I'm an aerospace engineer and data scientist building production computer vision systems, low-latency inference pipelines and supervised AI agents. Designing aircraft components in CATIA led me to build VERICAD, which links 2D engineering drawings to parts lists and 3D models so engineers can audit every flagged issue.
 
-I also fine-tune language models and build agents that use tools under human supervision. I'm looking for a permanent role in computer vision or applied AI engineering and I'm flexible on location.
+My work spans embedded perception (tracking, sensor fusion and INT8 quantization in C++17 and Rust), GPU LLM serving (vLLM, AWQ), prompt-matched LoRA fine-tuning, hybrid retrieval and conformal risk control. I'm looking for a permanent role in computer vision, inference or applied AI engineering and I'm flexible on location.
 
-Python · C++17 · ONNX Runtime · TensorRT · FastAPI · React · TypeScript · vLLM
+Python · C++17 · Rust · PyTorch · ONNX Runtime · TensorRT · vLLM · FastAPI · Docker / Kubernetes · React · TypeScript
 
 ## Selected work
 
@@ -82,6 +82,8 @@ I scored the base model and the LoRA adapter on the same 100 synthetic held-out 
 
 | Project | What I learned |
 |---|---|
+| [Aero NDT anomaly eval](https://github.com/lyftium/aero-ndt-anomaly-eval) | On synthetic surface-defect patches (90 defects per split), split-conformal risk control kept 0 false negatives in-distribution (1.76% abstention) and escalated 66.47% under combined OOD shift. |
+| [Agentic CAD verifier](https://github.com/lyftium/agentic-cad-verifier) | Deterministic geometry/DFM verifier and bounded numerical repair loop lifted 24 synthetic parametric STEP tasks from 6/24 (mean reward 0.5812) to 24/24 (1.0). |
 | [Off-policy evaluation](https://github.com/lyftium/off-policy-bandit-evaluation) | A narrow confidence interval still missed the independently logged click rate. |
 | [Road damage detection](https://github.com/lyftium/road-damage-yolo-evaluation) | On 302 separate test images, cracks were harder to detect than manholes. The split was random by image. |
 | [Solar cell inspection](https://github.com/lyftium/industrial-vision-benchmark) | At 224 pixels, a classifier caught 95.5% of defects on a new cell material but flagged 793 of 920 healthy cells. |
