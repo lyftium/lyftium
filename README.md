@@ -14,27 +14,13 @@ Python · C++17 · Rust · PyTorch · ONNX Runtime · TensorRT · vLLM · FastAP
 
 ## Selected work
 
-### 1. [Computer vision](https://github.com/lyftium/yolo-onnx-edge-benchmark) · CPU latency and missed detections
+### 1. [VERICAD](https://github.com/lyftium/VERICAD) · Drawing review
 
-I compared three YOLO11n exports on the same 512 COCO images. Keeping the detection head in FP32 reduced median CPU inference from **23.03 to 14.76 ms** compared with the FP32 model. The mixed model matched **175 fewer objects** at the same threshold.
+On a public assembly drawing, item 13 appears twice. The parts list calls for four nuts. I built VERICAD so engineers can compare the drawing and the parts list side by side.
 
-[![Mixed INT8 matched fewer objects on 141 images, the same number on 348 and more on 23](assets/paired-vision.svg)](https://lyftium.github.io/experiments.html#per-image)
+[Inspect item 13](https://lyftium.github.io/vericad.html) · [Try a CAD check](https://lyftium.github.io/demos/vericad/index.html) · [Explore the 19 labels](https://github.com/lyftium/VERICAD#reproduce-the-example)
 
-In C++17, mixed INT8 finished within a 16.67 ms budget on 495 of 512 images, and FP32 on none. On a Tesla T4, allowing FP16 in TensorRT cut the median from 1.70 to 1.38 ms while p95 rose from 1.71 to 2.48 ms. A Rust Kalman tracker updated six targets with a median of 0.916 µs per frame and no ID switches.
-
-[Explore individual cases](https://lyftium.github.io/experiments.html#per-image) · [Read the paired evaluation and confidence intervals](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/paired-coco.md) · [Native C++ replay](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/native.md)
-
-[Try the 3D tracking and navigation demos](https://lyftium.github.io/demos/perception/index.html) · [Replay object tracking](https://lyftium.github.io/case-tracking.html) · On four synthetic sequences, appearance cues reduced identity switches from 23 to 6. [Benchmark and limits](https://github.com/lyftium/edge-uav-tracker-rt)
-
-### 2. [GPU serving](https://github.com/lyftium/vllm-serving-benchmark-t4) · Throughput under load
-
-I benchmarked Qwen2.5-1.5B-Instruct on two Tesla T4 GPUs. AWQ reached 1.61 times FP16 throughput at one sequence, but 0.50 times at 128 sequences. Three later repeats gave 1.45 to 1.52 times and 0.50 to 0.51 times.
-
-[Raw results](https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/results.json) · [Repeat measurements](https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json)
-
-### 3. [VERICAD](https://github.com/lyftium/VERICAD) · Drawing review
-
-I built the local workbench below. The orange box marks an estimated location. The reviewer can inspect the enlarged detail, reject an incorrect location and use that correction as a negative training example.
+In the workbench below, the orange box marks an estimated location. The reviewer can inspect the enlarged detail, reject an incorrect location and use that correction as a negative training example.
 
 [![VERICAD shows the proposed region on an exploded mechanical drawing next to its magnified detail](assets/vericad-2d-showcase.png)](https://lyftium.github.io/vericad.html#interface)
 
@@ -50,6 +36,24 @@ The public repository includes my [dataset compiler](https://github.com/lyftium/
 The housing and the drawing above are independent examples. [Inspect the 3D viewer and geometry](https://lyftium.github.io/vericad.html#model).
 
 </details>
+
+### 2. [Computer vision](https://github.com/lyftium/yolo-onnx-edge-benchmark) · CPU latency and missed detections
+
+I compared three YOLO11n exports on the same 512 COCO images. Keeping the detection head in FP32 reduced median CPU inference from **23.03 to 14.76 ms** compared with the FP32 model. The mixed model matched **175 fewer objects** at the same threshold.
+
+[![Mixed INT8 matched fewer objects on 141 images, the same number on 348 and more on 23](assets/paired-vision.svg)](https://lyftium.github.io/experiments.html#per-image)
+
+In C++17, mixed INT8 finished within a 16.67 ms budget on 495 of 512 images, and FP32 on none. On a Tesla T4, allowing FP16 in TensorRT cut the median from 1.70 to 1.38 ms while p95 rose from 1.71 to 2.48 ms. A Rust Kalman tracker updated six targets with a median of 0.916 µs per frame and no ID switches.
+
+[Explore individual cases](https://lyftium.github.io/experiments.html#per-image) · [Read the paired evaluation and confidence intervals](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/paired-coco.md) · [Native C++ replay](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/native.md)
+
+[Try the 3D tracking and navigation demos](https://lyftium.github.io/demos/perception/index.html) · [Replay object tracking](https://lyftium.github.io/case-tracking.html) · On four synthetic sequences, appearance cues reduced identity switches from 23 to 6. [Benchmark and limits](https://github.com/lyftium/edge-uav-tracker-rt)
+
+### 3. [GPU serving](https://github.com/lyftium/vllm-serving-benchmark-t4) · Throughput under load
+
+I benchmarked Qwen2.5-1.5B-Instruct on two Tesla T4 GPUs. AWQ reached 1.61 times FP16 throughput at one sequence, but 0.50 times at 128 sequences. Three later repeats gave 1.45 to 1.52 times and 0.50 to 0.51 times.
+
+[Raw results](https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/results.json) · [Repeat measurements](https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json)
 
 ## Applications and evaluation
 
