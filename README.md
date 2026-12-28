@@ -1,31 +1,22 @@
-# Aerospace engineer & data scientist
-
-**Open to permanent roles in applied AI and computer vision** · French and English · Flexible on location
+# Computer vision and applied AI for aerospace
 
 [Website](https://lyftium.github.io/) · [En français](https://lyftium.github.io/fr.html) · [One-page PDF](https://lyftium.github.io/lyftium.pdf) · [contact@lyftium.com](mailto:contact@lyftium.com)
 
 ## About me
 
-I design aircraft structures in CATIA V5. One question behind [VERICAD](https://lyftium.github.io/vericad.html) is easy to picture. **A drawing has two labels for four nuts. Are two missing?**
+I design aircraft structures in **CATIA V5**. Checking a single design change can take me through several drawing views, a parts list and a 3D model. I built [VERICAD](https://github.com/lyftium/VERICAD) to bring those checks into one local workspace.
 
-A single label can cover several parts. I built a tool that puts the drawing and the parts list side by side so an engineer can check. I bring the same approach to AI evaluation, from testing whether an agent recognises impossible instructions to finding the video frames where a classifier gets the aircraft type wrong.
+I write **Python and C++** for computer vision and build tests for AI agents. In my [CAD benchmark](https://lyftium.github.io/case-cad-repair.html#evaluation), two methods solved all 24 feasible tasks on synthetic parts. To tell them apart, I added six requests with conflicting requirements. Only one method stopped on all six.
 
-| Selected work | What you can check |
-|---|---|
-| [VERICAD](https://github.com/lyftium/VERICAD) | [Inspect item 13](https://lyftium.github.io/vericad.html#assembly) on a public assembly drawing. |
-| [CAD agent evaluation](https://github.com/lyftium/agentic-cad-verifier) | [See how six impossible requests](https://lyftium.github.io/case-cad-repair.html#evaluation) break a tie between two repair methods. |
-| [Agent gateway](https://github.com/lyftium/agent-gateway-stack) | [Replay six tool calls](https://lyftium.github.io/agent.html), including one that needs approval. |
-| [Aircraft tracking](https://github.com/lyftium/edge-uav-tracker-rt) | [Inspect ten classification errors](https://lyftium.github.io/#flight) in an air show replay. Select **Errors**. |
-| [vLLM serving](https://github.com/lyftium/vllm-serving-benchmark-t4) | [Compare 1 and 128 concurrent sequences](https://lyftium.github.io/experiments.html#ml-platform) on a Tesla T4. |
-| [LoRA fine-tuning](https://github.com/lyftium/lora-finetune-recipe) | [Isolate the effect of training](https://lyftium.github.io/#adaptation) with and without prompt examples. |
+I’m looking for a **permanent role in applied AI or computer vision**. I work in English and French and am flexible on location.
 
-## Inside VERICAD
+[Try VERICAD](https://lyftium.github.io/demos/vericad/index.html) · [Watch the aircraft tracker](https://lyftium.github.io/#flight) · [Replay an AI tool call](https://lyftium.github.io/agent.html)
 
-I built VERICAD to run locally. It connects drawing callouts to parts lists, checks geometric tolerances and compares drawing features with 3D STEP geometry. Engineers can review proposed CATIA V5 macros and prepare AS9102 inspection reports.
+## VERICAD
 
-[![Unified Aero ML GD&T review and CATIA V5 Drafter Assistant in VERICAD Dark Precision Mode](assets/vericad-aero-ml.png)](https://lyftium.github.io/vericad.html#aero-ml)
+[![VERICAD shows a geometric tolerance check beside a proposed CATIA V5 drafting macro](assets/vericad-aero-ml.png)](https://lyftium.github.io/vericad.html#aero-ml)
 
-[Try the browser demo](https://lyftium.github.io/demos/vericad/index.html) · [Explore VERICAD](https://lyftium.github.io/vericad.html) · [GD&T & CATIA view](https://lyftium.github.io/vericad.html#aero-ml) · [3D B-Rep view](https://lyftium.github.io/vericad.html#model)
+On this [assembly drawing](https://lyftium.github.io/vericad.html#assembly), item 13 appears twice, but the parts list calls for four nuts. A label can refer to more than one part. VERICAD shows both sources so the reviewer can check the count. It also compares drawing features with [3D STEP geometry](https://lyftium.github.io/vericad.html#model) and prepares CATIA V5 macros for review.
 
 My [Python extractor](https://github.com/lyftium/VERICAD#reproduce-the-example) matched 14 part numbers on one sheet using fixed PDF regions. New layouts and scans need separate tests. The [dataset compiler](https://github.com/lyftium/VERICAD#open-source-compiler), tests and public fixtures are open. The full workbench is private.
 
@@ -42,17 +33,28 @@ The housing and the drawings above are independent examples.
 
 </details>
 
-## Four experiments that changed a decision
+## Selected projects
+
+| Project | Result to explore |
+|---|---|
+| [CAD agent evaluation](https://github.com/lyftium/agentic-cad-verifier) | [How six impossible tasks changed the ranking](https://lyftium.github.io/case-cad-repair.html#evaluation) in a synthetic benchmark. |
+| [Agent gateway](https://github.com/lyftium/agent-gateway-stack) | [Which tool calls ran, failed or needed approval](https://lyftium.github.io/agent.html) in six recorded requests. |
+| [Visual tracking](https://github.com/lyftium/edge-uav-tracker-rt) | [Why identity swaps fell from 23 to 6](https://lyftium.github.io/case-tracking.html#identity) across four synthetic scenes. |
+| [vLLM serving](https://github.com/lyftium/vllm-serving-benchmark-t4) | [When quantization slowed inference](https://lyftium.github.io/experiments.html#ml-platform) on a Tesla T4. |
+| [LoRA fine-tuning](https://github.com/lyftium/lora-finetune-recipe) | [How prompt examples changed the measured gain](https://lyftium.github.io/#adaptation) on 100 synthetic cases. |
+
+<details>
+<summary>Methods, results and limitations</summary>
 
 ### 1. When should a CAD agent stop?
 
-I tested four deterministic strategies on synthetic STEP parts. Two solved **24 of 24** feasible tasks. I then added six contradictory requests, including a plate locked at 1.2 mm with a 2 mm minimum thickness. Only the method with a feasibility check stopped on **all six**. The program receives the constraints directly.
+One test fixes a plate’s thickness at 1.2 mm and requires a minimum of 2 mm. Changing the thickness would violate the first instruction. I compared four deterministic strategies on synthetic STEP parts to see which would flag the conflict before editing. The program receives the constraints directly.
 
-[Compare all four strategies](https://lyftium.github.io/case-cad-repair.html#evaluation) · [Benchmark code](https://github.com/lyftium/agentic-cad-verifier/blob/main/src/agentic_cad/frontier_eval.py) · [Results](https://github.com/lyftium/agentic-cad-verifier/blob/main/results/frontier_cad_agent_eval.json)
+[Compare all four strategies](https://lyftium.github.io/case-cad-repair.html#evaluation) · [CAD verifier](https://github.com/lyftium/agentic-cad-verifier) · [Results](https://github.com/lyftium/agentic-cad-verifier/blob/main/results/frontier_cad_agent_eval.json)
 
 ### 2. Which actions can a model take?
 
-I built a FastAPI gateway with a TypeScript client. In six recorded Qwen2.5 requests, three calls succeeded, two failed input checks and one paused for human approval. Approval records the decision without starting a job.
+I built a [FastAPI gateway](https://github.com/lyftium/agent-gateway-stack) with a TypeScript client. In six recorded Qwen2.5 requests, three calls succeeded, two failed input checks and one paused for human approval. Approval records the decision without starting a job.
 
 [Replay a units error](https://lyftium.github.io/agent.html#convert-cross-qty) · [Read the access rules](https://lyftium.github.io/agent.html#governance) · [Compare retrieval on 300 SciFact queries](https://lyftium.github.io/agent.html#retrievers)
 
@@ -68,14 +70,13 @@ For ground speed and altitude I use separate, recorded flight data. The image op
 
 ### 4. What does a faster model miss?
 
-On 512 COCO images, mixed INT8 reduced median YOLO11n CPU inference time from **23.03 to 14.76 ms**. At the same threshold it matched **175 fewer objects** than FP32.
+I benchmarked [YOLO11n](https://github.com/lyftium/yolo-onnx-edge-benchmark) on 512 COCO images. Mixed INT8 reduced median CPU inference time from **23.03 to 14.76 ms**. At the same threshold it matched **175 fewer objects** than FP32.
 
 [![Mixed INT8 matched fewer objects on 141 images, the same number on 348 and more on 23](assets/paired-vision.svg)](https://lyftium.github.io/experiments.html#per-image)
 
 [Set a frame budget](https://lyftium.github.io/experiments.html#frame-budget) · [Paired evaluation](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/paired-coco.md) · [C++ replay](https://github.com/lyftium/yolo-onnx-edge-benchmark/blob/main/docs/native.md)
 
-<details>
-<summary>GPU serving, fine-tuning and inspection benchmarks</summary>
+### Additional benchmarks
 
 - [vLLM on Tesla T4](https://github.com/lyftium/vllm-serving-benchmark-t4) · AWQ throughput was 1.61 times FP16 at one sequence and 0.50 times at 128. [Repeated runs](https://github.com/lyftium/vllm-serving-benchmark-t4/blob/main/repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json) confirmed the reversal.
 - [LoRA](https://github.com/lyftium/lora-finetune-recipe/blob/main/BENCHMARK.md) · With three prompt examples, exact match rose from 80% to 96% on 100 synthetic cases. With only the schema, it rose from 3% to 4%.
@@ -90,6 +91,6 @@ On 512 COCO images, mixed INT8 reduced median YOLO11n CPU inference time from **
 
 </details>
 
-**En français** · Je conçois des structures d’avion sous CATIA V5. J’ai créé VERICAD pour faciliter la relecture des plans. Je cherche un CDI en IA appliquée ou en vision par ordinateur, avec un intérêt particulier pour l’évaluation des agents et le suivi vidéo.
+**En français** · Ingénieur en conception aéronautique et data scientist, je développe des outils pour faciliter la relecture de plans et évaluer les agents de CAO. Je recherche un CDI en IA appliquée ou en vision par ordinateur. [Voir mon parcours](https://lyftium.github.io/fr.html#about).
 
 [Contact](mailto:contact@lyftium.com) · [Kaggle](https://www.kaggle.com/lyftium) · [Website](https://lyftium.github.io/)
