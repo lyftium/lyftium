@@ -1,4 +1,4 @@
-# Computer vision and applied AI for aerospace
+<h1><img src="assets/mark.svg" alt="" width="28" height="25" align="absmiddle">&nbsp; Aerospace AI, CAD verification &amp; computer vision</h1>
 
 [Website](https://lyftium.github.io/) · [En français](https://lyftium.github.io/fr.html) · [One-page PDF](https://lyftium.github.io/lyftium.pdf) · [contact@lyftium.com](mailto:contact@lyftium.com)
 
@@ -6,11 +6,17 @@
 
 I design aircraft structures in **CATIA V5**. On a drawing, a hole can look fine from the front. A section view shows how little material is left underneath. That second check is what drew me to computer vision and AI evaluation.
 
-I built [VERICAD](https://lyftium.github.io/vericad.html#assembly) for drawing review. I also test when a CAD assistant should stop and how often a video tracker loses an object's identity. I write **Python and C++** and work in French and English.
+I build tests meant to break my own tools. When my CAD checker flagged six conflicting requests, I noticed only those six carried a populated constraints field, so I built [six paired controls](https://lyftium.github.io/case-cad-repair.html#controls) to test geometry instead of shortcuts. When a fixed-region parser lost 286 parts-list rows on shifted columns, I rebuilt it around header matching ([layout study](https://lyftium.github.io/vericad.html#layout)). When appearance cues cut tracking identity switches from 138 to 69 across 40 sequences, I still published the four sequences that got worse ([tracking audit](https://lyftium.github.io/case-tracking.html#identity)).
 
-I focus on **applied AI, CAD verification, and computer vision** for aerospace engineering. I work in English and French and am flexible on location.
+Everything runs locally so proprietary CAD and drawings never leave the workstation:
 
-[Try VERICAD](https://lyftium.github.io/demos/vericad/index.html) · [Watch the aircraft tracker](https://lyftium.github.io/#flight) · [Replay an AI tool call](https://lyftium.github.io/agent.html)
+- **Drawing & CAD review ([VERICAD](https://lyftium.github.io/vericad.html)):** PDF callout-to-BOM checks, ASME Y14.5 GD&T, STEP AP242 semantic PMI, QIF 3.0 XML, ASCII DXF `DimFake` audit, 1D tolerance stack-ups, AS9102 Delta-FAI, and synthetic T4 TrOCR (`4.2% to 95.8%` EM).
+- **CAD agents & RLVR ([agentic-cad-verifier](https://github.com/lyftium/agentic-cad-verifier)):** 36-task STEP AP214 suite, 144 zero-leakage SFT/RLVR/GRPO trajectories (surfacing the upstream `CTRL-005` clevis geometry failure), 5-tool MCP stdio server, and provider-agnostic LLM eval harness.
+- **Agents, serving & perception:** [FastAPI / TypeScript RAG gateway](https://lyftium.github.io/agent.html) (`0.6561` nDCG@10 on SciFact, `24/24` citation grounding, RBAC, hash-chained SQLite audit, PSI drift), real-time C++17 / Rust multi-object tracking and 6-state EKF, plus Tesla T4 vLLM and LoRA benchmarks.
+
+**Stack:** Python, C++17, Rust, PyTorch, ONNX Runtime, TensorRT, vLLM, FastAPI, TypeScript, CATIA V5, Build123d, STEP/DXF/QIF. English and French.
+
+[Try VERICAD (5-workflow studio)](https://lyftium.github.io/demos/vericad/index.html) · [Watch the aircraft tracker](https://lyftium.github.io/#flight) · [Replay an AI tool call](https://lyftium.github.io/agent.html)
 
 ## VERICAD
 
@@ -39,8 +45,8 @@ In a separate [layout experiment](https://lyftium.github.io/vericad.html#layout)
 
 | Project | Result to explore |
 |---|---|
-| [CAD agent evaluation](https://github.com/lyftium/agentic-cad-verifier) | [How six impossible tasks changed the ranking](https://lyftium.github.io/case-cad-repair.html#evaluation) in a synthetic benchmark. |
-| [Agent gateway](https://github.com/lyftium/agent-gateway-stack) | [Which tool calls ran, failed or needed approval](https://lyftium.github.io/agent.html) in six recorded requests. |
+| [CAD agent evaluation](https://github.com/lyftium/agentic-cad-verifier) | [How six impossible tasks and six matched controls changed the ranking](https://lyftium.github.io/case-cad-repair.html#controls), plus 144 zero-leakage SFT/GRPO trajectories and a 5-tool MCP server. |
+| [Agent gateway](https://github.com/lyftium/agent-gateway-stack) | [Which tool calls ran, failed or needed approval](https://lyftium.github.io/agent.html), plus [RBAC, hash-chained audit and PSI drift](https://lyftium.github.io/agent.html#governance). |
 | [Visual tracking](https://github.com/lyftium/edge-uav-tracker-rt) | [How TrackEval counted 138 vs. 69 identity switches](https://lyftium.github.io/case-tracking.html#identity) across 40 synthetic sequences. Four got worse. |
 | [vLLM serving](https://github.com/lyftium/vllm-serving-benchmark-t4) | [When quantization slowed inference](https://lyftium.github.io/experiments.html#ml-platform) on a Tesla T4. |
 | [LoRA fine-tuning](https://github.com/lyftium/lora-finetune-recipe) | [How prompt examples changed the measured gain](https://lyftium.github.io/#adaptation) on 100 synthetic cases. |
