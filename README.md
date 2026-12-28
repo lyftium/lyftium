@@ -4,11 +4,11 @@
 
 ## About me
 
-I design aircraft structures in **CATIA V5**. Checking a single design change can take me through several drawing views, a parts list and a 3D model. I built [VERICAD](https://github.com/lyftium/VERICAD) to bring those checks into one local workspace.
+I design aircraft structures in **CATIA V5**. On a drawing, a hole can look fine from the front. A section view shows how little material is left underneath. That second check is what drew me to computer vision and AI evaluation.
 
-I write **Python and C++** for computer vision and build tests for AI agents. In my [CAD benchmark](https://lyftium.github.io/case-cad-repair.html#evaluation), two methods solved all 24 feasible tasks on synthetic parts. To tell them apart, I added six requests with conflicting requirements. Only one method stopped on all six.
+I built [VERICAD](https://lyftium.github.io/vericad.html#assembly) for drawing review. I also test when a CAD assistant should stop and how often a video tracker loses an object's identity. I write **Python and C++** and work in French and English.
 
-I’m looking for a **permanent role in applied AI or computer vision**. I work in English and French and am flexible on location.
+I’m looking for a **permanent role in applied AI or computer vision** and am flexible on location.
 
 [Try VERICAD](https://lyftium.github.io/demos/vericad/index.html) · [Watch the aircraft tracker](https://lyftium.github.io/#flight) · [Replay an AI tool call](https://lyftium.github.io/agent.html)
 
@@ -33,13 +33,15 @@ The housing and the drawings above are independent examples.
 
 </details>
 
+In a separate [layout experiment](https://lyftium.github.io/vericad.html#layout), my original parser missed all 286 parts-list rows on 80 synthetic PDFs. I switched to matching column headers and recovered all 286 on those same layouts. The test now checks for missing and duplicated callout IDs.
+
 ## Selected projects
 
 | Project | Result to explore |
 |---|---|
 | [CAD agent evaluation](https://github.com/lyftium/agentic-cad-verifier) | [How six impossible tasks changed the ranking](https://lyftium.github.io/case-cad-repair.html#evaluation) in a synthetic benchmark. |
 | [Agent gateway](https://github.com/lyftium/agent-gateway-stack) | [Which tool calls ran, failed or needed approval](https://lyftium.github.io/agent.html) in six recorded requests. |
-| [Visual tracking](https://github.com/lyftium/edge-uav-tracker-rt) | [Why identity swaps fell from 23 to 6](https://lyftium.github.io/case-tracking.html#identity) across four synthetic scenes. |
+| [Visual tracking](https://github.com/lyftium/edge-uav-tracker-rt) | [How TrackEval counted 138 vs. 69 identity switches](https://lyftium.github.io/case-tracking.html#identity) across 40 synthetic sequences. Four got worse. |
 | [vLLM serving](https://github.com/lyftium/vllm-serving-benchmark-t4) | [When quantization slowed inference](https://lyftium.github.io/experiments.html#ml-platform) on a Tesla T4. |
 | [LoRA fine-tuning](https://github.com/lyftium/lora-finetune-recipe) | [How prompt examples changed the measured gain](https://lyftium.github.io/#adaptation) on 100 synthetic cases. |
 
@@ -49,6 +51,8 @@ The housing and the drawings above are independent examples.
 ### 1. When should a CAD agent stop?
 
 One test fixes a plate’s thickness at 1.2 mm and requires a minimum of 2 mm. Changing the thickness would violate the first instruction. I compared four deterministic strategies on synthetic STEP parts to see which would flag the conflict before editing. The program receives the constraints directly.
+
+Only the conflicting tasks originally had a populated constraints field. I added [six matched controls](https://lyftium.github.io/case-cad-repair.html#controls) to see if the checker could distinguish them without that shortcut. On these twelve inputs, geometry checks got 12 decisions right. Field presence alone got six.
 
 [Compare all four strategies](https://lyftium.github.io/case-cad-repair.html#evaluation) · [CAD verifier](https://github.com/lyftium/agentic-cad-verifier) · [Results](https://github.com/lyftium/agentic-cad-verifier/blob/main/results/frontier_cad_agent_eval.json)
 
