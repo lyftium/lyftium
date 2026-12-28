@@ -8,7 +8,7 @@ I design aircraft structures in **CATIA V5**. Checking a single design change ca
 
 I write **Python and C++** for computer vision and build tests for AI agents. In my [CAD benchmark](https://lyftium.github.io/case-cad-repair.html#evaluation), two methods solved all 24 feasible tasks on synthetic parts. To tell them apart, I added six requests with conflicting requirements. Only one method stopped on all six.
 
-I’m looking for a **permanent role in applied AI or computer vision**. I work in English and French and am flexible on location.
+I focus on **applied AI, CAD verification, and computer vision** for aerospace engineering. I work in English and French and am flexible on location.
 
 [Try VERICAD](https://lyftium.github.io/demos/vericad/index.html) · [Watch the aircraft tracker](https://lyftium.github.io/#flight) · [Replay an AI tool call](https://lyftium.github.io/agent.html)
 
@@ -18,7 +18,7 @@ I’m looking for a **permanent role in applied AI or computer vision**. I work 
 
 On this [assembly drawing](https://lyftium.github.io/vericad.html#assembly), item 13 appears twice, but the parts list calls for four nuts. A label can refer to more than one part. VERICAD shows both sources so the reviewer can check the count. It also compares drawing features with [3D STEP geometry](https://lyftium.github.io/vericad.html#model) and prepares CATIA V5 macros for review.
 
-My [Python extractor](https://github.com/lyftium/VERICAD#reproduce-the-example) matched 14 part numbers on one sheet using fixed PDF regions. New layouts and scans need separate tests. The [dataset compiler](https://github.com/lyftium/VERICAD#open-source-compiler), tests and public fixtures are open. The full workbench is private.
+My [Python extractor](https://github.com/lyftium/VERICAD#reproduce-the-example) matched 14 part numbers on one sheet using fixed PDF regions. New layouts and scans need separate tests. On synthetic degraded multi-font skewed crops (Tesla T4), fine-tuned TrOCR lifted exact match from **4.2% to 95.8%** over Tesseract ([Stage-2.6 receipt](https://github.com/lyftium/VERICAD/blob/main/results/stage2_hard_ocr_t4.json)). The [dataset compiler](https://github.com/lyftium/VERICAD#open-source-compiler), 6 pure-Python `vericad_checks` modules (`gdt_fcf`, `ap242_pmi`, `qif_export`, `dxf_audit`, `delta_fai`, `stackup`), tests and public fixtures are open. The full workbench is private.
 
 <details>
 <summary>Inspect the 2D drawing and STEP workspaces</summary>
@@ -50,7 +50,7 @@ The housing and the drawings above are independent examples.
 
 One test fixes a plate’s thickness at 1.2 mm and requires a minimum of 2 mm. Changing the thickness would violate the first instruction. I compared four deterministic strategies on synthetic STEP parts to see which would flag the conflict before editing. The program receives the constraints directly.
 
-[Compare all four strategies](https://lyftium.github.io/case-cad-repair.html#evaluation) · [CAD verifier](https://github.com/lyftium/agentic-cad-verifier) · [Results](https://github.com/lyftium/agentic-cad-verifier/blob/main/results/frontier_cad_agent_eval.json)
+[Compare all four strategies](https://lyftium.github.io/case-cad-repair.html#evaluation) · [CAD verifier](https://github.com/lyftium/agentic-cad-verifier) · [Results](https://github.com/lyftium/agentic-cad-verifier/blob/main/results/frontier_cad_agent_eval.json) · [144 SFT/GRPO trajectories](https://github.com/lyftium/agentic-cad-verifier/blob/main/results/cad_rlvr_trajectories_receipt.json) · [LLM eval harness](https://github.com/lyftium/agentic-cad-verifier/blob/main/results/llm_eval_harness_receipt.json)
 
 ### 2. Which actions can a model take?
 
@@ -91,6 +91,6 @@ I benchmarked [YOLO11n](https://github.com/lyftium/yolo-onnx-edge-benchmark) on 
 
 </details>
 
-**En français** · Ingénieur en conception aéronautique et data scientist, je développe des outils pour faciliter la relecture de plans et évaluer les agents de CAO. Je recherche un CDI en IA appliquée ou en vision par ordinateur. [Voir mon parcours](https://lyftium.github.io/fr.html#about).
+**En français** · Ingénieur en conception aéronautique et data scientist, je développe des outils pour faciliter la relecture de plans et évaluer les agents de CAO (IA appliquée et vision par ordinateur). [Voir mon parcours](https://lyftium.github.io/fr.html#about).
 
 [Contact](mailto:contact@lyftium.com) · [Kaggle](https://www.kaggle.com/lyftium) · [Website](https://lyftium.github.io/)
