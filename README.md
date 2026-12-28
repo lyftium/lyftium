@@ -12,9 +12,9 @@ Everything runs locally so proprietary CAD and drawings never leave the workstat
 
 - **Drawing & CAD review ([VERICAD](https://lyftium.github.io/vericad.html)):** PDF callout-to-BOM checks, ASME Y14.5 GD&T, STEP AP242 semantic PMI, QIF 3.0 XML, ASCII DXF `DimFake` audit, 1D tolerance stack-ups, AS9102 Delta-FAI, and synthetic T4 TrOCR (`4.2% to 95.8%` EM).
 - **CAD agents & RLVR ([agentic-cad-verifier](https://github.com/lyftium/agentic-cad-verifier)):** 36-task STEP AP214 suite, 144 zero-leakage SFT/RLVR/GRPO trajectories (surfacing the upstream `CTRL-005` clevis geometry failure), 5-tool MCP stdio server, and provider-agnostic LLM eval harness.
-- **Agents, serving & perception:** [FastAPI / TypeScript RAG gateway](https://lyftium.github.io/agent.html) (`0.6561` nDCG@10 on SciFact, `24/24` citation grounding, RBAC, hash-chained SQLite audit, PSI drift), real-time C++17 / Rust multi-object tracking and 6-state EKF, plus Tesla T4 vLLM and LoRA benchmarks.
+- **Agents, serving & perception:** [FastAPI / TypeScript RAG gateway](https://lyftium.github.io/agent.html) (`0.6561` nDCG@10 on SciFact, `24/24` citation grounding, RBAC, hash-chained SQLite audit, PSI drift, Helm v2 + Argo CD GitOps), real-time C++17 / Rust multi-object tracking and 6-state EKF, VHR tiled detection & distillation, plus Tesla T4 vLLM and LoRA benchmarks.
 
-**Stack:** Python, C++17, Rust, PyTorch, ONNX Runtime, TensorRT, vLLM, FastAPI, TypeScript, CATIA V5, Build123d, STEP/DXF/QIF. English and French.
+**Stack:** Python, C++17, Rust, TypeScript, SQL, PyTorch, ONNX Runtime, TensorRT, vLLM, FastAPI, Docker, Kubernetes (Helm, Argo CD), CATIA V5, Build123d, STEP/DXF/QIF. English and French.
 
 [Try VERICAD (5-workflow studio)](https://lyftium.github.io/demos/vericad/index.html) · [Watch the aircraft tracker](https://lyftium.github.io/#flight) · [Replay an AI tool call](https://lyftium.github.io/agent.html)
 
@@ -46,8 +46,9 @@ In a separate [layout experiment](https://lyftium.github.io/vericad.html#layout)
 | Project | Result to explore |
 |---|---|
 | [CAD agent evaluation](https://github.com/lyftium/agentic-cad-verifier) | [How six impossible tasks and six matched controls changed the ranking](https://lyftium.github.io/case-cad-repair.html#controls), plus 144 zero-leakage SFT/GRPO trajectories and a 5-tool MCP server. |
-| [Agent gateway](https://github.com/lyftium/agent-gateway-stack) | [Which tool calls ran, failed or needed approval](https://lyftium.github.io/agent.html), plus [RBAC, hash-chained audit and PSI drift](https://lyftium.github.io/agent.html#governance). |
-| [Visual tracking](https://github.com/lyftium/edge-uav-tracker-rt) | [How TrackEval counted 138 vs. 69 identity switches](https://lyftium.github.io/case-tracking.html#identity) across 40 synthetic sequences. Four got worse. |
+| [Agent gateway](https://github.com/lyftium/agent-gateway-stack) | [Which tool calls ran, failed or needed approval](https://lyftium.github.io/agent.html), plus [RBAC, hash-chained audit, PSI drift](https://lyftium.github.io/agent.html#governance), strict TypeScript SDK and Helm v2 / Argo CD GitOps. |
+| [Visual tracking](https://github.com/lyftium/edge-uav-tracker-rt) | [How TrackEval counted 138 vs. 69 identity switches](https://lyftium.github.io/case-tracking.html#identity) across 40 synthetic sequences (four got worse), plus C++17 spoof-gated VIO/EKF (`0.417 µs`). |
+| [Edge detection, KD & VHR tiling](https://github.com/lyftium/yolo-onnx-edge-benchmark) | 512-image COCO mixed INT8 (`-36%` latency, `175` fewer matches), `1920x1920` VHR tiling (`0.75 -> 1.00` recall), `70.3x` KD (`46.2x` speedup), and T4 YOLO11n vs. RT-DETR-L. |
 | [vLLM serving](https://github.com/lyftium/vllm-serving-benchmark-t4) | [When quantization slowed inference](https://lyftium.github.io/experiments.html#ml-platform) on a Tesla T4. |
 | [LoRA fine-tuning](https://github.com/lyftium/lora-finetune-recipe) | [How prompt examples changed the measured gain](https://lyftium.github.io/#adaptation) on 100 synthetic cases. |
 
@@ -92,6 +93,7 @@ I benchmarked [YOLO11n](https://github.com/lyftium/yolo-onnx-edge-benchmark) on 
 - [LoRA](https://github.com/lyftium/lora-finetune-recipe/blob/main/BENCHMARK.md) · With three prompt examples, exact match rose from 80% to 96% on 100 synthetic cases. With only the schema, it rose from 3% to 4%.
 - [Drawing review API](https://github.com/lyftium/drawing-review-service/blob/main/BENCHMARK.md) · The detector missed my 90% recall threshold on 12 held-out synthetic drawings. I kept the failed check in the report.
 - [Surface inspection](https://github.com/lyftium/aero-ndt-anomaly-eval) · A change in synthetic test conditions pushed the fraction of cases sent for review from 1.76% to 66.47%.
+- [Off-policy & SQL analytics](https://github.com/lyftium/off-policy-bandit-evaluation) · DM, IPW, SNIPW and doubly robust estimators plus [SQL summaries](https://github.com/lyftium/off-policy-bandit-evaluation/blob/main/sql/RESULTS.md) over 1.37M Open Bandit logs.
 
 ![GPU serving under load and defect detection on synthetic drawings](assets/cyber-benchmarks.svg)
 
