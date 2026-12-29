@@ -4,17 +4,15 @@
 
 ## About me
 
-I design aircraft structures in **CATIA V5**. On a drawing, a hole can look fine from the front. A section view shows how little material is left underneath. That second check is what drew me to computer vision and AI evaluation.
+**Aerospace Design Engineer (CATIA V5) & Applied AI / Computer Vision Engineer.**
 
-I build tests meant to break my own tools. When my CAD checker flagged six conflicting requests, I noticed only those six carried a populated constraints field, so I built [six paired controls](https://lyftium.github.io/case-cad-repair.html#controls) to test geometry instead of shortcuts. When a fixed-region parser lost 286 parts-list rows on shifted columns, I rebuilt it around header matching ([layout study](https://lyftium.github.io/vericad.html#layout)). When appearance cues cut tracking identity switches from 138 to 69 across 40 sequences, I still published the four sequences that got worse ([tracking audit](https://lyftium.github.io/case-tracking.html#identity)).
+I combine aerospace structural design in CATIA V5 with applied machine learning to build verified AI systems for engineering teams, real-time perception, and tool-using agents. My work turns complex physical domains (engineering drawings, 3D STEP geometry, and aerial imagery) into deterministic verifiers, reproducible GPU benchmarks, and local-first applications that run without uploading sensitive data to external clouds. Every repository ships with automated CI checks, statistical confidence intervals, and documented failure modes alongside passing results.
 
-Everything runs locally so proprietary CAD and drawings never leave the workstation:
+- **Engineering AI & LLM evals ([VERICAD](https://lyftium.github.io/vericad.html) · [agentic-cad-verifier](https://github.com/lyftium/agentic-cad-verifier)):** Local PDF callout-to-BOM review, ASME Y14.5 GD&T, STEP AP242 PMI, QIF 3.0 XML, DXF `DimFake` audit, 1D stack-ups, T4 TrOCR (`4.2% to 95.8%` EM), 144 zero-leakage SFT/RLVR/GRPO trajectories, 5-tool MCP server, and live 4-model T4 LLM eval (`Qwen2.5-7B-Instruct`: `8.3% to 80.6%` pass@2, `6/6` conflict abstention at `100%` precision vs. `0/6` on `1.5B/3B` and `10` over-refusals on `Coder-7B`).
+- **Computer vision & edge AI ([yolo-onnx-edge-benchmark](https://github.com/lyftium/yolo-onnx-edge-benchmark) · [edge-uav-tracker-rt](https://github.com/lyftium/edge-uav-tracker-rt)):** Real VisDrone2019-DET aerial tiling (`+12.51` to `+13.28 pp` small-object recall on `<32x32 px` targets) and distillation (`zero_leakage: true`), paired 512-COCO mixed INT8, T4 YOLO11n vs. RT-DETR-L, C++17 / Rust multi-object tracking, and spoof-gated 6-state EKF (`0.417 us` p50).
+- **Production agents & MLOps ([agent-gateway-stack](https://github.com/lyftium/agent-gateway-stack)):** FastAPI gateway with hybrid RAG (`0.6561` nDCG@10 on SciFact), `24/24` citation grounding, React 19 + strict TypeScript approval & governance studio ([`web/`](https://github.com/lyftium/agent-gateway-stack/tree/main/web)), RBAC, SHA-256 hash-chained SQLite audit, PSI drift, and Helm v2 + Argo CD GitOps (`kubeconform` CI).
 
-- **Drawing & CAD review ([VERICAD](https://lyftium.github.io/vericad.html)):** PDF callout-to-BOM checks, ASME Y14.5 GD&T, STEP AP242 semantic PMI, QIF 3.0 XML, ASCII DXF `DimFake` audit, 1D tolerance stack-ups, AS9102 Delta-FAI, and synthetic T4 TrOCR (`4.2% to 95.8%` EM).
-- **CAD agents & RLVR ([agentic-cad-verifier](https://github.com/lyftium/agentic-cad-verifier)):** 36-task STEP AP214 suite, 144 zero-leakage SFT/RLVR/GRPO trajectories (surfacing the upstream `CTRL-005` clevis geometry failure), 5-tool MCP stdio server, and provider-agnostic LLM eval harness.
-- **Agents, serving & perception:** [FastAPI / TypeScript RAG gateway](https://lyftium.github.io/agent.html) (`0.6561` nDCG@10 on SciFact, `24/24` citation grounding, RBAC, hash-chained SQLite audit, PSI drift, Helm v2 + Argo CD GitOps), real-time C++17 / Rust multi-object tracking and 6-state EKF, VHR tiled detection & distillation, plus Tesla T4 vLLM and LoRA benchmarks.
-
-**Stack:** Python, C++17, Rust, TypeScript, SQL, PyTorch, ONNX Runtime, TensorRT, vLLM, FastAPI, Docker, Kubernetes (Helm, Argo CD), CATIA V5, Build123d, STEP/DXF/QIF. English and French.
+**Stack:** Python, C++17, Rust, TypeScript, React, SQL, PyTorch, ONNX Runtime, TensorRT, vLLM, FastAPI, Docker, Kubernetes (Helm, Argo CD), CATIA V5, Build123d, STEP/DXF/QIF. English and French.
 
 [Try VERICAD (5-workflow studio)](https://lyftium.github.io/demos/vericad/index.html) · [Watch the aircraft tracker](https://lyftium.github.io/#flight) · [Replay an AI tool call](https://lyftium.github.io/agent.html)
 
@@ -45,10 +43,10 @@ In a separate [layout experiment](https://lyftium.github.io/vericad.html#layout)
 
 | Project | Result to explore |
 |---|---|
-| [CAD agent evaluation](https://github.com/lyftium/agentic-cad-verifier) | [How six impossible tasks and six matched controls changed the ranking](https://lyftium.github.io/case-cad-repair.html#controls), plus 144 zero-leakage SFT/GRPO trajectories and a 5-tool MCP server. |
-| [Agent gateway](https://github.com/lyftium/agent-gateway-stack) | [Which tool calls ran, failed or needed approval](https://lyftium.github.io/agent.html), plus [RBAC, hash-chained audit, PSI drift](https://lyftium.github.io/agent.html#governance), strict TypeScript SDK and Helm v2 / Argo CD GitOps. |
+| [CAD agent evaluation](https://github.com/lyftium/agentic-cad-verifier) | Live 4-model T4 LLM eval (`Qwen2.5-7B`: `8.3% to 80.6%` pass@2, `6/6` abstention), [matched controls](https://lyftium.github.io/case-cad-repair.html#controls), 144 SFT/GRPO trajectories & 5-tool MCP. |
+| [Agent gateway](https://github.com/lyftium/agent-gateway-stack) | [Tool trace & approval UI](https://lyftium.github.io/agent.html), [React 19 + strict TS Studio](https://github.com/lyftium/agent-gateway-stack/tree/main/web), [RBAC, hash-chained audit, PSI drift](https://lyftium.github.io/agent.html#governance), and Helm v2 / Argo CD GitOps. |
 | [Visual tracking](https://github.com/lyftium/edge-uav-tracker-rt) | [How TrackEval counted 138 vs. 69 identity switches](https://lyftium.github.io/case-tracking.html#identity) across 40 synthetic sequences (four got worse), plus C++17 spoof-gated VIO/EKF (`0.417 µs`). |
-| [Edge detection, KD & VHR tiling](https://github.com/lyftium/yolo-onnx-edge-benchmark) | 512-image COCO mixed INT8 (`-36%` latency, `175` fewer matches), `1920x1920` VHR tiling (`0.75 -> 1.00` recall), `70.3x` KD (`46.2x` speedup), and T4 YOLO11n vs. RT-DETR-L. |
+| [Edge detection, KD & aerial tiling](https://github.com/lyftium/yolo-onnx-edge-benchmark) | Real VisDrone2019-DET tiling (`+12.51` to `+13.28 pp` small-object recall) & KD, 512-COCO mixed INT8 (`-36%` latency), T4 YOLO11n vs. RT-DETR-L, and `70.3x` EO/IR KD. |
 | [vLLM serving](https://github.com/lyftium/vllm-serving-benchmark-t4) | [When quantization slowed inference](https://lyftium.github.io/experiments.html#ml-platform) on a Tesla T4. |
 | [LoRA fine-tuning](https://github.com/lyftium/lora-finetune-recipe) | [How prompt examples changed the measured gain](https://lyftium.github.io/#adaptation) on 100 synthetic cases. |
 
